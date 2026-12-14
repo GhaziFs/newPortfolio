@@ -118,7 +118,7 @@ const Services: React.FC = () => {
     >
       <div className="container mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">
+          <span className="bg-clip-text text-transparent bg-linear-to-r/srgb from-teal-400 to-blue-500">
             Services I Offer
           </span>
         </h2>

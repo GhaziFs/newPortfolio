@@ -20,9 +20,9 @@ const Hero: React.FC = () => {
         <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full filter blur-3xl animate-blob animation-delay-4000"></div>
 
         <div className="container mx-auto px-6 text-center z-10">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight animate-fadeInUp opacity-0">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight md:leading-none animate-fadeInUp opacity-0">
                 <span className="block mb-2">Hello there! 👋 I'm Ghazi</span>
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">
+                <span className="bg-clip-text text-transparent bg-linear-to-r/srgb from-teal-400 to-blue-500">
                     Passionate & Creative Web Developer
                 </span>
             </h1>

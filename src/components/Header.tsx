@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import logo from '../imgs/gsLogo.png';
+import logo from '../assets/gsLogo.png';
 
 const navLinks = [
   { href: '#about', label: 'About' },

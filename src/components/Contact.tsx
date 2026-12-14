@@ -48,7 +48,7 @@ const Contact: React.FC = () => {
     >
       <div className="container mx-auto px-6 text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">
+          <span className="bg-clip-text text-transparent bg-linear-to-r/srgb from-teal-400 to-blue-500">
             Get In Touch
           </span>
         </h2>

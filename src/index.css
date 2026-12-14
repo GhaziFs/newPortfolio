@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-poppins: 'Poppins', sans-serif;
+
+  /* Tailwind 3 palette values: Tailwind 4 ships slightly different shades. */
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-teal-300: #5eead4;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-purple-500: #a855f7;
+  --color-pink-400: #f472b6;
+}
+
+/* The native cursor is hidden because CustomCursor draws its own. */
+body,
+a,
+button {
+  cursor: none;
+}

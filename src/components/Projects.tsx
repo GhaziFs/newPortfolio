@@ -1,16 +1,16 @@
 import React, { useRef, useEffect, useState } from 'react';
 import type { Project } from '../types';
-import qoute from '../imgs/qoute.png';
-import knowledgeX from '../imgs/kx.png';
-import jathwah from '../imgs/Jathwah.2a2058d77e1d329762a6.png'; 
-import kerneltcs from '../imgs/ker.png'; 
-import daralrahmah from '../imgs/daralrahmah.svg';
-import alkashaf from '../imgs/alkashaf.png';
-import discoverMakkah from '../imgs/discoverMakkah.png';
-import story from '../imgs/story.png';
-import todo from '../imgs/todo.png';
-import report from '../imgs/report.png';
-import wadiMakkah from '../imgs/wadiMakkah.png';
+import qoute from '../assets/qoute.png';
+import knowledgeX from '../assets/kx.png';
+import jathwah from '../assets/Jathwah.2a2058d77e1d329762a6.png'; 
+import kerneltcs from '../assets/ker.png'; 
+import daralrahmah from '../assets/daralrahmah.svg';
+import alkashaf from '../assets/alkashaf.png';
+import discoverMakkah from '../assets/discoverMakkah.png';
+import story from '../assets/story.png';
+import todo from '../assets/todo.png';
+import report from '../assets/report.png';
+import wadiMakkah from '../assets/wadiMakkah.png';
 
 
 // Icons for Projects
@@ -235,7 +235,7 @@ const Projects: React.FC = () => {
     >
       <div className="container mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">
+          <span className="bg-clip-text text-transparent bg-linear-to-r/srgb from-teal-400 to-blue-500">
             My Projects
           </span>
         </h2>

@@ -1,8 +1,8 @@
 import React, { useRef, useEffect, useState } from 'react';
 import type { Testimonial } from '../types';
 
-import ayaman from "../imgs/AyamanAvatar.e721099550b5f9e0e6f4.png";
-import knowldgex from "../imgs/logoPrev.7f160c313d700b48045c.jpg";
+import ayaman from "../assets/AyamanAvatar.e721099550b5f9e0e6f4.png";
+import knowldgex from "../assets/logoPrev.7f160c313d700b48045c.jpg";
 
 const testimonialsData: Testimonial[] = [
   {
@@ -67,7 +67,7 @@ const Testimonials: React.FC = () => {
     >
       <div className="container mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">
+          <span className="bg-clip-text text-transparent bg-linear-to-r/srgb from-teal-400 to-blue-500">
             What My Clients Say
           </span>
         </h2>

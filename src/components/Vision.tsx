@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
-import ghaziDev from '../imgs/ghaziDev.jpg';
-import id from '../imgs/id.jpg';
-import design1 from  '../imgs/design.jpg';
+import ghaziDev from '../assets/ghaziDev.jpg';
+import id from '../assets/id.jpg';
+import design1 from  '../assets/design.jpg';
 
 const visionData = [
    {
@@ -57,7 +57,7 @@ const Vision: React.FC = () => {
     >
       <div className="container mx-auto px-6 text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">
+          <span className="bg-clip-text text-transparent bg-linear-to-r/srgb from-teal-400 to-blue-500">
              Vision
           </span>
         </h2>
