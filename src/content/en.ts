@@ -1,0 +1,165 @@
+// Original English copy. Every other language must match this shape (see index.ts).
+export const en = {
+  meta: {
+    title: 'GhaziDev',
+  },
+  header: {
+    logoAlt: 'Logo',
+    nav: {
+      about: 'About',
+      vision: 'Vision',
+      services: 'Services',
+      projects: 'Projects',
+      testimonials: 'Clients',
+      contact: 'Contact',
+    },
+  },
+  hero: {
+    greeting: "Hello there! 👋 I'm Ghazi",
+    headline: 'Passionate & Creative Web Developer',
+    description:
+      'A passionate and creative web developer with a sharp eye for design and a love for crafting digital experiences that leave a lasting impression, constantly honing my skills and staying on top of industry trends.',
+    cta: 'View My Work',
+  },
+  vision: {
+    title: 'Vision',
+    subtitle: 'A glimpse into my creative journey',
+    items: {
+      identity: {
+        title: 'Identity',
+        description: 'Developer: Ghazi',
+      },
+      process: {
+        title: 'Core Process',
+        description: 'Analysis, Planning, Design',
+      },
+      drive: {
+        title: 'Driving Force',
+        description: 'Passion, creativity, achievement',
+      },
+    },
+  },
+  services: {
+    title: 'Services I Offer',
+    items: {
+      frontend: {
+        title: 'Frontend',
+        description: 'Building modern, responsive, and scalable web applications.',
+      },
+      uiux: {
+        title: 'UI/UX',
+        description:
+          'Designing intuitive user interfaces and bringing them to life with clean, efficient code and pixel-perfect attention to detail.',
+      },
+      performance: {
+        title: 'Performance',
+        description:
+          'Analyzing and improving website performance to ensure fast load times and a smooth user experience, enhancing user engagement.',
+      },
+      support: {
+        title: 'Support',
+        description:
+          'Providing ongoing support, updates, and communication to ensure your digital product continues to evolve, resolve issues, and stay aligned with your goals.',
+      },
+      hosting: {
+        title: 'Hosting & Domain',
+        description:
+          'Setting up and managing reliable hosting and domain services with smooth configuration, security enhancements, and continuous monitoring.',
+      },
+    },
+  },
+  projects: {
+    title: 'My Projects',
+    subtitle:
+      'Here are some of my previous projects and work! Do you have some questions about these projects? Feel free to contact me.',
+    visitLink: 'Visit Project',
+    repoLink: 'GitHub',
+    items: {
+      discoverMakkah: {
+        title: 'Discover Makkah',
+        description:
+          'A graduation project website to guide visitors in Makkah, with instructions, services, APIs for weather, time, currency, and a helpful chatbot.',
+      },
+      jathwah: {
+        title: 'Jathwah',
+        description:
+          'A client website for the Jathwah team, detailing their mission, services, portfolio, and contact information.',
+      },
+      darAlrahmah: {
+        title: 'Dar Alrahamah',
+        description:
+          'A uniquely designed client website for Dar Al-Rahma Real Estate, showcasing their offerings, projects, stats, and services.',
+      },
+      alkashaf: {
+        title: 'Alkashaf',
+        description:
+          'An intelligent lexicon blog website that reveals word meanings across over 35000 entries, compiled from major Arabic dictionaries.',
+      },
+      knowledgeX: {
+        title: 'KnowledgeX',
+        description:
+          "A bilingual (Arabic/English) client website explaining the company's identity, offerings, and programs.",
+      },
+      quote: {
+        title: 'Get your quote',
+        description:
+          'A personal project that generates random quotes from influential people, with an option to share on social media.',
+      },
+      osul: {
+        title: 'Osul website',
+        description:
+          'A real estate project in Saudi Arabia developed with the Kerneltics team, where I served as project manager and front-end developer.',
+      },
+      photographer: {
+        title: 'Photographer portfolio',
+        description:
+          'A professional portfolio website for a photographer, developed with the Kerneltics team where I acted as PM and front-end developer.',
+      },
+      reports: {
+        title: 'Page for displaying reports',
+        description:
+          'A contribution to the Nusuk Cards project for the Hajj season, creating a clear, attractive, and fast report visualization page.',
+      },
+      todo: {
+        title: 'To do list',
+        description:
+          'A personal task management project (To-Do-List) with add, edit, delete functionality, separating tasks into completed and unfinished.',
+      },
+      wadiMakkah: {
+        title: 'Wadi Makkah page',
+        description:
+          'A training project to design and create the Wadi Makkah company website pages with new ideas and a suitable design.',
+      },
+      story: {
+        title: 'Share your story',
+        description:
+          'A platform for users to publish their creative stories with a title and name. A like system highlights the most popular entries.',
+      },
+    },
+  },
+  testimonials: {
+    title: 'What My Clients Say',
+    items: {
+      ayman: {
+        quote:
+          '"I recently had the pleasure of working with Ghazi to design and program our website, and we couldn\'t be more impressed with the results. His attention to detail, creativity, and technical expertise reflect through every step of the process. In addition to offer valuable insights and suggestions to our website."',
+        name: 'Ayman Alsharif',
+        title: 'Jathwah CEO',
+      },
+      salwa: {
+        quote:
+          '"I would like to highly recommend Ghazi as an outstanding front-end developer. I had the pleasure of working with him on a project, and he demonstrated exceptional skills in designing and developing user interfaces. Ghazi has a deep understanding of user experience design principles and has the ability to transform complex ideas into smooth, user-friendly interfaces. His attention to detail and ability to work under pressure made him a valuable asset to our team."',
+        name: 'Salwa Ibrahim',
+        title: 'KnowledgeX team',
+      },
+    },
+  },
+  contact: {
+    title: 'Get In Touch',
+    description:
+      "I'm currently open to new opportunities and collaborations. If you have a project in mind or just want to say hello, feel free to reach out. Let's build something amazing together!",
+    cta: 'Say Hello',
+    linkedInLabel: 'LinkedIn',
+    copyright: 'Ghazi. All rights reserved.',
+  },
+};

@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-poppins: 'Poppins', sans-serif;
+  /* Temporary: the final typeface comes with the visual identity. */
+  --font-sans: 'IBM Plex Sans Arabic', sans-serif;
 
   /* Tailwind 3 palette values: Tailwind 4 ships slightly different shades. */
   --color-gray-200: #e5e7eb;

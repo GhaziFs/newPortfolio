@@ -1,4 +1,7 @@
 import React from 'react';
+import { content } from '../content';
+
+const { hero } = content;
 
 const Hero: React.FC = () => {
   const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -15,22 +18,22 @@ const Hero: React.FC = () => {
   return (
     <section id="about" className="min-h-screen flex items-center justify-center bg-gray-900 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-gray-700/20 [mask-image:linear-gradient(to_bottom,white_20%,transparent_100%)]"></div>
-        <div className="absolute top-0 left-0 w-96 h-96 bg-teal-500/20 rounded-full filter blur-3xl animate-blob"></div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/20 rounded-full filter blur-3xl animate-blob animation-delay-2000"></div>
-        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full filter blur-3xl animate-blob animation-delay-4000"></div>
+        <div className="absolute top-0 start-0 w-96 h-96 bg-teal-500/20 rounded-full filter blur-3xl animate-blob"></div>
+        <div className="absolute top-0 end-0 w-96 h-96 bg-blue-500/20 rounded-full filter blur-3xl animate-blob animation-delay-2000"></div>
+        <div className="absolute bottom-0 start-1/4 w-96 h-96 bg-purple-500/20 rounded-full filter blur-3xl animate-blob animation-delay-4000"></div>
 
         <div className="container mx-auto px-6 text-center z-10">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight md:leading-none animate-fadeInUp opacity-0">
-                <span className="block mb-2">Hello there! 👋 I'm Ghazi</span>
-                <span className="bg-clip-text text-transparent bg-linear-to-r/srgb from-teal-400 to-blue-500">
-                    Passionate & Creative Web Developer
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 leading-snug animate-fadeInUp opacity-0">
+                <span className="block mb-2">{hero.greeting}</span>
+                <span className="bg-clip-text text-transparent bg-linear-to-l/srgb from-teal-400 to-blue-500">
+                    {hero.headline}
                 </span>
             </h1>
             <p className="text-lg md:text-xl max-w-3xl mx-auto text-gray-300 mb-8 animate-fadeInUp opacity-0 animation-delay-300">
-                A passionate and creative web developer with a sharp eye for design and a love for crafting digital experiences that leave a lasting impression, constantly honing my skills and staying on top of industry trends.
+                {hero.description}
             </p>
             <a href="#projects" onClick={handleSmoothScroll} className="bg-teal-500 text-white font-bold py-3 px-8 rounded-full hover:bg-teal-600 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-500/20 animate-fadeInUp opacity-0 animation-delay-600">
-                View My Work
+                {hero.cta}
             </a>
         </div>
         <style>{`

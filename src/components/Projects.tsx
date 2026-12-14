@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import type { Project } from '../types';
+import { content } from '../content';
 import qoute from '../assets/qoute.png';
 import knowledgeX from '../assets/kx.png';
 import jathwah from '../assets/Jathwah.2a2058d77e1d329762a6.png'; 
@@ -33,51 +34,47 @@ const AIIcon = () => (
 );
 
 
+const { projects } = content;
+
 const projectsData: Project[] = [
   {
     image: discoverMakkah ,
-    title: 'Discover Makkah',
-    description: 'A graduation project website to guide visitors in Makkah, with instructions, services, APIs for weather, time, currency, and a helpful chatbot.',
+    ...projects.items.discoverMakkah,
     tags: [],
     liveUrl: 'https://drive.google.com/drive/folders/1xyuEE6HOsnqzjFXB77P6gjvvcFxkHGdx',
     repoUrl: '#',
   },
   {
     image: jathwah ,
-    title: 'Jathwah',
-    description: 'A client website for the Jathwah team, detailing their mission, services, portfolio, and contact information.',
+    ...projects.items.jathwah,
     tags: [],
     liveUrl: 'https://www.jathwah.sa/',
     repoUrl: '#',
   },
   {
     image: daralrahmah ,
-    title: 'Dar Alrahamah',
-    description: 'A uniquely designed client website for Dar Al-Rahma Real Estate, showcasing their offerings, projects, stats, and services.',
+    ...projects.items.darAlrahmah,
     tags: [],
     liveUrl: 'https://drconsultancy.sa/',
     repoUrl: '#',
   },
   {
     image: alkashaf ,
-    title: 'Alkashaf',
-    description: "An intelligent lexicon blog website that reveals word meanings across over 35000 entries, compiled from major Arabic dictionaries.",
+    ...projects.items.alkashaf,
     tags: [],
     liveUrl: 'https://blogs.alkashaf.com/',
     repoUrl: '#',
   },
   {
     image: knowledgeX ,
-    title: 'KnowledgeX',
-    description: 'A bilingual (Arabic/English) client website explaining the company\'s identity, offerings, and programs.',
+    ...projects.items.knowledgeX,
     tags: [],
     liveUrl: 'https://knowlegextest.vercel.app/',
     repoUrl: '#',
   },
   {
     image: qoute ,
-    title: 'Get your quote',
-    description: 'A personal project that generates random quotes from influential people, with an option to share on social media.',
+    ...projects.items.quote,
     tags: [],
     liveUrl: 'https://get-quote-test.netlify.app/',
     repoUrl: '#',
@@ -86,32 +83,28 @@ const projectsData: Project[] = [
   
   {
     image: kerneltcs ,
-    title: 'Osul website',
-    description: 'A real estate project in Saudi Arabia developed with the Kerneltics team, where I served as project manager and front-end developer.',
+    ...projects.items.osul,
     tags: [],
     liveUrl: 'https://osol.kerneltics.com/',
     repoUrl: '#',
   },
   {
     image: kerneltcs ,
-    title: 'Photographer portfolio',
-    description: 'A professional portfolio website for a photographer, developed with the Kerneltics team where I acted as PM and front-end developer.',
+    ...projects.items.photographer,
     tags: [],
     liveUrl: 'https://photographer.kerneltics.com/',
     repoUrl: '#',
   },
   {
     image: report ,
-    title: 'Page for displaying reports',
-    description: 'A contribution to the Nusuk Cards project for the Hajj season, creating a clear, attractive, and fast report visualization page.',
+    ...projects.items.reports,
     tags: [],
     liveUrl: 'https://reports1.vercel.app/',
     repoUrl: '#',
   },
   {
     image: todo ,
-    title: 'To do list',
-    description: 'A personal task management project (To-Do-List) with add, edit, delete functionality, separating tasks into completed and unfinished.',
+    ...projects.items.todo,
     tags: [],
     liveUrl: 'https://ghazi-todo-app-tset.netlify.app/',
     repoUrl: '#',
@@ -120,8 +113,7 @@ const projectsData: Project[] = [
  
   {
     image: wadiMakkah ,
-    title: 'Wadi Makkah page',
-    description: 'A training project to design and create the Wadi Makkah company website pages with new ideas and a suitable design.',
+    ...projects.items.wadiMakkah,
     tags: [],
     liveUrl: 'https://summertrainner.wmitproj.com/#',
     repoUrl: '#',
@@ -129,8 +121,7 @@ const projectsData: Project[] = [
 
   {
     image: story ,
-    title: 'Share your story',
-    description: 'A platform for users to publish their creative stories with a title and name. A like system highlights the most popular entries.',
+    ...projects.items.story,
     tags: [],
     liveUrl: '#https://github.com/Ghazi18',
     repoUrl: '#',
@@ -182,15 +173,15 @@ const ProjectCard: React.FC<{ project: Project; isVisible: boolean; index: numbe
           <span key={tag} className="bg-teal-500/10 text-teal-300 text-xs font-semibold px-2.5 py-1 rounded-full">{tag}</span>
         ))}
       </div>
-      <div className="flex items-center space-x-4 mt-auto">
+      <div className="flex items-center gap-4 mt-auto">
         {project.liveUrl && (
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 text-gray-300 hover:text-teal-400 transition-colors">
-            <ExternalLinkIcon /> <span>Visit Project</span>
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-300 hover:text-teal-400 transition-colors">
+            <ExternalLinkIcon /> <span>{projects.visitLink}</span>
           </a>
         )}
         {project.repoUrl && (
-          <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 text-gray-300 hover:text-teal-400 transition-colors">
-            <GithubIcon /> <span>GitHub</span>
+          <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-300 hover:text-teal-400 transition-colors">
+            <GithubIcon /> <span>{projects.repoLink}</span>
           </a>
         )}
       </div>
@@ -235,12 +226,12 @@ const Projects: React.FC = () => {
     >
       <div className="container mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-          <span className="bg-clip-text text-transparent bg-linear-to-r/srgb from-teal-400 to-blue-500">
-            My Projects
+          <span className="bg-clip-text text-transparent bg-linear-to-l/srgb from-teal-400 to-blue-500">
+            {projects.title}
           </span>
         </h2>
         <p className="text-center text-gray-400 max-w-3xl mx-auto mb-12">
-          Here are some of my previous projects and work! Do you have some questions about these projects? Feel free to contact me.
+          {projects.subtitle}
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projectsData.map((project, index) => (

@@ -24,7 +24,7 @@ function App() {
   }, []);
 
   return (
-    <div className="bg-gray-900 text-gray-200 font-poppins antialiased relative z-0">
+    <div className="bg-gray-900 text-gray-200 font-sans antialiased relative z-0">
       <CustomCursor />
       <div 
         className="pointer-events-none fixed inset-0 z-[-1] transition duration-300" 

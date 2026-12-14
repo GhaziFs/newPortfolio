@@ -47,9 +47,10 @@ const CustomCursor: React.FC = () => {
     return (
         <>
             <div
+                dir="ltr" // clientX is measured from the left edge
                 className="pointer-events-none fixed z-[9999] rounded-full mix-blend-difference transition-transform duration-300"
                 style={{
-                    left: `${delayedPosition.x}px`,
+                    insetInlineStart: `${delayedPosition.x}px`,
                     top: `${delayedPosition.y}px`,
                     transform: `translate(-50%, -50%) scale(${isHovering ? 2.5 : 1})`,
                     width: '32px',
@@ -59,9 +60,10 @@ const CustomCursor: React.FC = () => {
                 }}
             />
             <div
+                dir="ltr" // clientX is measured from the left edge
                 className="pointer-events-none fixed z-[9999] rounded-full bg-teal-400"
                 style={{
-                    left: `${position.x}px`,
+                    insetInlineStart: `${position.x}px`,
                     top: `${position.y}px`,
                     width: '8px',
                     height: '8px',

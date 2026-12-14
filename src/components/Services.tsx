@@ -1,5 +1,8 @@
 import React, { useRef, useEffect, useState } from 'react';
 import type { Service } from '../types';
+import { content } from '../content';
+
+const { services } = content;
 
 const WebDevIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -46,28 +49,23 @@ const HostingIcon = () => (
 const servicesData: Service[] = [
  {
   icon: <WebDevIcon />,
-  title: 'Frontend ',
-  description: 'Building modern, responsive, and scalable web applications.',
+  ...services.items.frontend,
 },
 {
   icon: <UiUxIcon />,
-  title: 'UI/UX',
-  description: 'Designing intuitive user interfaces and bringing them to life with clean, efficient code and pixel-perfect attention to detail.',
+  ...services.items.uiux,
 },
 {
   icon: <PerformanceIcon />,
-  title: 'Performance ',
-  description: 'Analyzing and improving website performance to ensure fast load times and a smooth user experience, enhancing user engagement.',
+  ...services.items.performance,
 },
 {
   icon: <SupportIcon />,
-  title: ' Support',
-  description: 'Providing ongoing support, updates, and communication to ensure your digital product continues to evolve, resolve issues, and stay aligned with your goals.',
+  ...services.items.support,
 },
 {
   icon: <HostingIcon />,
-  title: 'Hosting & Domain ',
-  description: 'Setting up and managing reliable hosting and domain services with smooth configuration, security enhancements, and continuous monitoring.',
+  ...services.items.hosting,
 }
 
 ];
@@ -118,8 +116,8 @@ const Services: React.FC = () => {
     >
       <div className="container mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-          <span className="bg-clip-text text-transparent bg-linear-to-r/srgb from-teal-400 to-blue-500">
-            Services I Offer
+          <span className="bg-clip-text text-transparent bg-linear-to-l/srgb from-teal-400 to-blue-500">
+            {services.title}
           </span>
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

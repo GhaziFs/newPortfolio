@@ -1,20 +1,19 @@
 import React, { useRef, useEffect, useState } from 'react';
 import type { Testimonial } from '../types';
+import { content } from '../content';
 
 import ayaman from "../assets/AyamanAvatar.e721099550b5f9e0e6f4.png";
 import knowldgex from "../assets/logoPrev.7f160c313d700b48045c.jpg";
 
+const { testimonials } = content;
+
 const testimonialsData: Testimonial[] = [
   {
-    quote: "I recently had the pleasure of working with Ghazi to design and program our website, and we couldn't be more impressed with the results. His attention to detail, creativity, and technical expertise reflect through every step of the process. In addition to offer valuable insights and suggestions to our website.",
-    name: 'Ayman Alsharif',
-    title: 'Jathwah CEO',
+    ...testimonials.items.ayman,
     avatar: ayaman,
   },
   {
-    quote: "I would like to highly recommend Ghazi as an outstanding front-end developer. I had the pleasure of working with him on a project, and he demonstrated exceptional skills in designing and developing user interfaces. Ghazi has a deep understanding of user experience design principles and has the ability to transform complex ideas into smooth, user-friendly interfaces. His attention to detail and ability to work under pressure made him a valuable asset to our team.",
-    name: 'Salwa Ibrahim',
-    title: 'KnowledgeX team',
+    ...testimonials.items.salwa,
     avatar: knowldgex,
   },
 ];
@@ -25,7 +24,7 @@ const TestimonialCard: React.FC<{ testimonial: Testimonial; isVisible: boolean; 
       style={{ transitionDelay: `${index * 150}ms` }}
     >
         <img src={testimonial.avatar} alt={testimonial.name} className="w-20 h-20 rounded-full mb-4 border-2 border-teal-400" />
-        <p className="text-gray-300 italic mb-6 flex-grow">"{testimonial.quote}"</p>
+        <p className="text-gray-300 mb-6 flex-grow">{testimonial.quote}</p>
         <div>
           <div className="font-bold text-white">{testimonial.name}</div>
           <div className="text-sm text-teal-400">{testimonial.title}</div>
@@ -67,8 +66,8 @@ const Testimonials: React.FC = () => {
     >
       <div className="container mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-          <span className="bg-clip-text text-transparent bg-linear-to-r/srgb from-teal-400 to-blue-500">
-            What My Clients Say
+          <span className="bg-clip-text text-transparent bg-linear-to-l/srgb from-teal-400 to-blue-500">
+            {testimonials.title}
           </span>
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

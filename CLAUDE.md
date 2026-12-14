@@ -36,9 +36,9 @@
 - `src/main.tsx` ثم `src/App.tsx`: نقطة الدخول وترتيب الأقسام
 - `src/components/`: مكوّن لكل قسم
 - `src/assets/`: الصور والشعارات
-- `src/index.css`: Tailwind وألوان الموقع وخطه
+- `src/index.css`: Tailwind وألوان الموقع وخطه (IBM Plex Sans Arabic مؤقتاً)
 - `src/types.ts`: الأنواع المشتركة
-- `src/content/`: النصوص. يُنشأ في المرحلة 2، والنصوص حتى ذلك الحين داخل المكونات.
+- `src/content/`: كل النصوص. `ar.ts` النص المعروض، و`en.ts` النص الإنجليزي الأصلي، و`index.ts` يحدد اللغة المعروضة ونوع `SiteContent` الذي يجب أن تطابقه كل لغة. الروابط والصور تبقى في المكونات.
 
 ## قواعد العمل
 
@@ -51,12 +51,13 @@
 ### نبرة المحتوى
 
 - عربية سعودية بسيطة وودية، مثل شخص يكلّم عميلاً باحترام وبدون رسمية زائدة.
+- **العناوين والأزرار** بلهجة سعودية خفيفة، و**الأوصاف الطويلة** بعربية بيضاء سهلة.
 - أسماء التقنيات تبقى بالإنجليزية (React، Figma).
 - آراء العملاء تُترجم بعربية بسيطة وأمينة، وليس باللهجة، لأنها كلام منسوب لأشخاص حقيقيين.
 
 ### الكود
 
-1. **اللغة والاتجاه:** الموقع عربي، والوسم الجذر هو `<html lang="ar" dir="rtl">` (يُطبّق في المرحلة 2).
+1. **اللغة والاتجاه:** الموقع عربي، والوسم الجذر هو `<html lang="ar" dir="rtl">`.
 2. **CSS logical properties فقط**، دون left/right:
    - في CSS: `margin-inline-start` و `padding-inline-end` و `inset-inline-start` و `border-start-start-radius` و `text-align: start`.
    - في Tailwind: `ms-` `me-` `ps-` `pe-` `start-` `end-` `border-s` `border-e` `rounded-s` `rounded-e` `text-start` `text-end`، بدلاً من `ml-` `mr-` `pl-` `pr-` `left-` `right-` `border-l` `border-r` `rounded-l` `rounded-r` `text-left` `text-right`.

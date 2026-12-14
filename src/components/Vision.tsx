@@ -1,24 +1,24 @@
 import React, { useRef, useEffect, useState } from 'react';
+import { content } from '../content';
 import ghaziDev from '../assets/ghaziDev.jpg';
 import id from '../assets/id.jpg';
 import design1 from  '../assets/design.jpg';
 
+const { vision } = content;
+
 const visionData = [
    {
         image: ghaziDev,
-        title: 'Identity',
-        description: 'Developer: Ghazi'
+        ...vision.items.identity
     },
     {
         image: design1,
-        title: 'Core Process',
-        description: 'Analysis, Planning, Design'
+        ...vision.items.process
     },
    
     {
         image: id,
-        title: 'Driving Force',
-        description: 'Passion, creativity, achievement'
+        ...vision.items.drive
     }
 ];
 
@@ -57,12 +57,12 @@ const Vision: React.FC = () => {
     >
       <div className="container mx-auto px-6 text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          <span className="bg-clip-text text-transparent bg-linear-to-r/srgb from-teal-400 to-blue-500">
-             Vision
+          <span className="bg-clip-text text-transparent bg-linear-to-l/srgb from-teal-400 to-blue-500">
+             {vision.title}
           </span>
         </h2>
         <p className="text-lg md:text-xl text-gray-400 mb-12">
-            A glimpse into my creative journey
+            {vision.subtitle}
         </p>
         <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-8 text-center">
             {visionData.map((item, index) => (

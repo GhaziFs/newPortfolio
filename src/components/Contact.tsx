@@ -1,4 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
+import { content } from '../content';
+
+const { contact } = content;
 
 const EmailIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -48,27 +51,27 @@ const Contact: React.FC = () => {
     >
       <div className="container mx-auto px-6 text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          <span className="bg-clip-text text-transparent bg-linear-to-r/srgb from-teal-400 to-blue-500">
-            Get In Touch
+          <span className="bg-clip-text text-transparent bg-linear-to-l/srgb from-teal-400 to-blue-500">
+            {contact.title}
           </span>
         </h2>
         <p className="text-gray-300 max-w-2xl mx-auto mb-8">
-          I'm currently open to new opportunities and collaborations. If you have a project in mind or just want to say hello, feel free to reach out. Let's build something amazing together!
+          {contact.description}
         </p>
         <a href="mailto:suruji.188@gmail.com" className="inline-block bg-teal-500 text-white font-bold py-3 px-8 rounded-full hover:bg-teal-600 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-500/20 mb-8">
-          Say Hello
+          {contact.cta}
         </a>
         <div className="flex justify-center items-center flex-wrap gap-x-8 gap-y-4 mb-12">
-            <a href="mailto:suruji.188@gmail.com" className="flex items-center space-x-3 text-gray-300 hover:text-teal-400 transition-colors duration-300 group">
+            <a href="mailto:suruji.188@gmail.com" className="flex items-center gap-3 text-gray-300 hover:text-teal-400 transition-colors duration-300 group">
                 <EmailIcon />
                 <span className="group-hover:underline">suruji.188@gmail.com</span>
             </a>
-            <a href="#" className="text-gray-400 hover:text-teal-400 transition-colors" aria-label="LinkedIn">
+            <a href="#" className="text-gray-400 hover:text-teal-400 transition-colors" aria-label={contact.linkedInLabel}>
                 <LinkedInIcon />
             </a>
         </div>
         <div className="border-t border-gray-800 pt-6">
-          <p className="text-gray-500 text-sm">© {new Date().getFullYear()} Ghazi. All rights reserved.</p>
+          <p className="text-gray-500 text-sm">© {new Date().getFullYear()} {contact.copyright}</p>
         </div>
       </div>
     </footer>
