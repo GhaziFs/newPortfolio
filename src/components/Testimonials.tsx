@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import type { Testimonial } from '../types';
 import { content } from '../content';
+import { bidi } from '../lib/bidi';
 
 import ayaman from "../assets/AyamanAvatar.e721099550b5f9e0e6f4.png";
 import knowldgex from "../assets/logoPrev.7f160c313d700b48045c.jpg";
@@ -24,10 +25,10 @@ const TestimonialCard: React.FC<{ testimonial: Testimonial; isVisible: boolean; 
       style={{ transitionDelay: `${index * 150}ms` }}
     >
         <img src={testimonial.avatar} alt={testimonial.name} className="w-20 h-20 rounded-full mb-4 border-2 border-teal-400" />
-        <p className="text-gray-300 mb-6 flex-grow">{testimonial.quote}</p>
+        <p className="text-gray-300 mb-6 flex-grow">{bidi(testimonial.quote)}</p>
         <div>
-          <div className="font-bold text-white">{testimonial.name}</div>
-          <div className="text-sm text-teal-400">{testimonial.title}</div>
+          <div className="font-bold text-white">{bidi(testimonial.name)}</div>
+          <div className="text-sm text-teal-400">{bidi(testimonial.title)}</div>
         </div>
     </div>
 );
@@ -67,7 +68,7 @@ const Testimonials: React.FC = () => {
       <div className="container mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
           <span className="bg-clip-text text-transparent bg-linear-to-l/srgb from-teal-400 to-blue-500">
-            {testimonials.title}
+            {bidi(testimonials.title)}
           </span>
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

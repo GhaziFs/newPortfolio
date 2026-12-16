@@ -1,5 +1,6 @@
 import React from 'react';
 import { content } from '../content';
+import { bidi } from '../lib/bidi';
 
 const { hero } = content;
 
@@ -24,16 +25,16 @@ const Hero: React.FC = () => {
 
         <div className="container mx-auto px-6 text-center z-10">
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 leading-snug animate-fadeInUp opacity-0">
-                <span className="block mb-2">{hero.greeting}</span>
+                <span className="block mb-2">{bidi(hero.greeting)}</span>
                 <span className="bg-clip-text text-transparent bg-linear-to-l/srgb from-teal-400 to-blue-500">
-                    {hero.headline}
+                    {bidi(hero.headline)}
                 </span>
             </h1>
             <p className="text-lg md:text-xl max-w-3xl mx-auto text-gray-300 mb-8 animate-fadeInUp opacity-0 animation-delay-300">
-                {hero.description}
+                {bidi(hero.description)}
             </p>
             <a href="#projects" onClick={handleSmoothScroll} className="bg-teal-500 text-white font-bold py-3 px-8 rounded-full hover:bg-teal-600 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-500/20 animate-fadeInUp opacity-0 animation-delay-600">
-                {hero.cta}
+                {bidi(hero.cta)}
             </a>
         </div>
         <style>{`

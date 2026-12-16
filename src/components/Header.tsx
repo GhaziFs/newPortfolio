@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { flushSync } from 'react-dom';
 import { content } from '../content';
+import { bidi } from '../lib/bidi';
 import logo from '../assets/gsLogo.png';
 
 const { nav, logoAlt } = content.header;
@@ -56,7 +57,7 @@ const Header: React.FC = () => {
           <div className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
               <a key={link.href} href={link.href} onClick={handleSmoothScroll} className="text-gray-300 hover:text-teal-400 transition-colors duration-300 relative group">
-                {link.label}
+                {bidi(link.label)}
                 <span className="absolute bottom-0 start-0 w-full h-0.5 bg-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></span>
               </a>
             ))}
@@ -76,7 +77,7 @@ const Header: React.FC = () => {
             <div className="flex flex-col space-y-4">
               {navLinks.map((link) => (
                 <a key={link.href} href={link.href} className="text-gray-300 hover:text-teal-400 transition-colors duration-300 text-center py-2" onClick={handleMobileLinkClick}>
-                  {link.label}
+                  {bidi(link.label)}
                 </a>
               ))}
             </div>

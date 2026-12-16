@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import type { Project } from '../types';
 import { content } from '../content';
+import { bidi } from '../lib/bidi';
 import qoute from '../assets/qoute.png';
 import knowledgeX from '../assets/kx.png';
 import jathwah from '../assets/Jathwah.2a2058d77e1d329762a6.png'; 
@@ -166,8 +167,8 @@ const ProjectCard: React.FC<{ project: Project; isVisible: boolean; index: numbe
     </div>
 
     <div className="p-6 flex flex-col flex-grow">
-      <h3 className="text-xl font-bold mb-2 text-white">{project.title}</h3>
-      <p className="text-gray-400 mb-4 text-sm flex-grow">{project.description}</p>
+      <h3 className="text-xl font-bold mb-2 text-white">{bidi(project.title)}</h3>
+      <p className="text-gray-400 mb-4 text-sm flex-grow">{bidi(project.description)}</p>
       <div className="flex flex-wrap gap-2 mb-4">
         {project.tags.map(tag => (
           <span key={tag} className="bg-teal-500/10 text-teal-300 text-xs font-semibold px-2.5 py-1 rounded-full">{tag}</span>
@@ -176,12 +177,12 @@ const ProjectCard: React.FC<{ project: Project; isVisible: boolean; index: numbe
       <div className="flex items-center gap-4 mt-auto">
         {project.liveUrl && (
           <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-300 hover:text-teal-400 transition-colors">
-            <ExternalLinkIcon /> <span>{projects.visitLink}</span>
+            <ExternalLinkIcon /> <span>{bidi(projects.visitLink)}</span>
           </a>
         )}
         {project.repoUrl && (
           <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-300 hover:text-teal-400 transition-colors">
-            <GithubIcon /> <span>{projects.repoLink}</span>
+            <GithubIcon /> <span>{bidi(projects.repoLink)}</span>
           </a>
         )}
       </div>
@@ -227,11 +228,11 @@ const Projects: React.FC = () => {
       <div className="container mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
           <span className="bg-clip-text text-transparent bg-linear-to-l/srgb from-teal-400 to-blue-500">
-            {projects.title}
+            {bidi(projects.title)}
           </span>
         </h2>
         <p className="text-center text-gray-400 max-w-3xl mx-auto mb-12">
-          {projects.subtitle}
+          {bidi(projects.subtitle)}
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projectsData.map((project, index) => (

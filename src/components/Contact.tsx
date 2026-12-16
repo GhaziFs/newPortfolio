@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { content } from '../content';
+import { bidi } from '../lib/bidi';
 
 const { contact } = content;
 
@@ -52,14 +53,14 @@ const Contact: React.FC = () => {
       <div className="container mx-auto px-6 text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-4">
           <span className="bg-clip-text text-transparent bg-linear-to-l/srgb from-teal-400 to-blue-500">
-            {contact.title}
+            {bidi(contact.title)}
           </span>
         </h2>
         <p className="text-gray-300 max-w-2xl mx-auto mb-8">
-          {contact.description}
+          {bidi(contact.description)}
         </p>
         <a href="mailto:suruji.188@gmail.com" className="inline-block bg-teal-500 text-white font-bold py-3 px-8 rounded-full hover:bg-teal-600 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-500/20 mb-8">
-          {contact.cta}
+          {bidi(contact.cta)}
         </a>
         <div className="flex justify-center items-center flex-wrap gap-x-8 gap-y-4 mb-12">
             <a href="mailto:suruji.188@gmail.com" className="flex items-center gap-3 text-gray-300 hover:text-teal-400 transition-colors duration-300 group">
@@ -71,7 +72,7 @@ const Contact: React.FC = () => {
             </a>
         </div>
         <div className="border-t border-gray-800 pt-6">
-          <p className="text-gray-500 text-sm">© {new Date().getFullYear()} {contact.copyright}</p>
+          <p className="text-gray-500 text-sm">© {new Date().getFullYear()} {bidi(contact.copyright)}</p>
         </div>
       </div>
     </footer>

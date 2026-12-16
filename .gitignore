@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Source font files: only WOFF2 is committed
+*.otf

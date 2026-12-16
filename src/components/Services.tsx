@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import type { Service } from '../types';
 import { content } from '../content';
+import { bidi } from '../lib/bidi';
 
 const { services } = content;
 
@@ -76,8 +77,8 @@ const ServiceCard: React.FC<{ service: Service; isVisible: boolean; index: numbe
       style={{ transitionDelay: `${index * 150}ms` }}
     >
         <div className="text-teal-400 mb-4">{service.icon}</div>
-        <h3 className="text-2xl font-bold mb-3 text-white">{service.title}</h3>
-        <p className="text-gray-400">{service.description}</p>
+        <h3 className="text-2xl font-bold mb-3 text-white">{bidi(service.title)}</h3>
+        <p className="text-gray-400">{bidi(service.description)}</p>
     </div>
 );
 
@@ -117,7 +118,7 @@ const Services: React.FC = () => {
       <div className="container mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
           <span className="bg-clip-text text-transparent bg-linear-to-l/srgb from-teal-400 to-blue-500">
-            {services.title}
+            {bidi(services.title)}
           </span>
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

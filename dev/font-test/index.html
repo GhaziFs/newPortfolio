@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+  Dev-only page. Open it through the dev server: http://localhost:3000/dev/font-test/
+  Opened as a file or a data: URL, the fonts cannot load and the page says so.
+  It is never part of the production build.
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار خط Meral</title>
+  <style>
+    @font-face { font-family: 'Meral'; src: url('/src/assets/brand/fonts/Meral-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Meral'; src: url('/src/assets/brand/fonts/Meral-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'Meral'; src: url('/src/assets/brand/fonts/Meral-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Meral'; src: url('/src/assets/brand/fonts/Meral-Black.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+    @font-face { font-family: 'Meral Shaped'; src: url('/dev/font-test/Meral-Regular-shaped.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Meral Shaped'; src: url('/dev/font-test/Meral-Medium-shaped.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'Meral Shaped'; src: url('/dev/font-test/Meral-Bold-shaped.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Meral Shaped'; src: url('/dev/font-test/Meral-Black-shaped.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #F1EFEA; color: #111113; font-family: system-ui, sans-serif; }
+    main { max-width: 64rem; margin-inline: auto; padding: 1.5rem 1rem 4rem; }
+    h1 { font-size: 1.25rem; margin-block: 0 .25rem; }
+    h2 { font-size: 1rem; margin-block: 0 .75rem; }
+    .note { color: #6E6B65; font-size: .875rem; margin-block: 0 1.25rem; line-height: 1.6; }
+    .alert { display: none; background: #B3261E; color: #fff; border-radius: .75rem; padding: .75rem 1rem; margin-block-end: 1rem; line-height: 1.6; }
+    .alert code { direction: ltr; unicode-bidi: isolate; }
+    .status { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-block-end: 2rem; }
+    .status > div { border: 2px solid #111113; border-radius: .75rem; padding: .75rem; line-height: 1.6; }
+    .status b { display: block; font-size: 1.05rem; }
+    .status small { color: #6E6B65; }
+    .ok { color: #0B6B2E; } .bad { color: #B3261E; }
+    section { border-block-start: 2px solid #111113; padding-block: 1.25rem; }
+    .tag { font: 600 .75rem ui-monospace, monospace; color: #6E6B65; margin-block-end: .35rem; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    /* The serif fallback is deliberate: if Meral does not load, the text turns visibly serif. */
+    .a { font-family: 'Meral', serif; } .b { font-family: 'Meral Shaped', serif; }
+    .latin { direction: ltr; font-size: 2.5rem; line-height: 1.3; margin: 0; }
+    .big { font-size: 2.25rem; line-height: 1.5; margin: 0; }
+    .read { font-size: 18px; line-height: 1.8; font-weight: 400; max-width: 32em; /* ~65 Arabic letters. Not 65ch: ch is the width of a Latin 0, wider than Meral's Arabic letters. */ margin: 0 0 1.5rem; }
+    .ref { font-family: system-ui, sans-serif; font-size: 1.05rem; color: #6E6B65; }
+    @media (max-width: 40rem) { .cols, .status { grid-template-columns: 1fr; } .big { font-size: 1.75rem; } .latin { font-size: 2rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>اختبار خط Meral</h1>
+  <p class="note">
+    كل نص معروض بنسختين: <b>A</b> الخط الأصلي كما وصل، و<b>B</b> نسخة أُضيف لها جدول تشكيل مولَّد من أشكال الحروف الموجودة في الخط نفسه.
+    على iPhone: إذا ظهرت الحروف في A منفصلة وفي B متصلة، فالنسخة B هي الحل.
+  </p>
+
+  <div class="alert" id="alert">
+    خط Meral لم يُحمَّل، فكل ما تراه هنا خط احتياطي ولا يصلح للحكم.
+    افتح الصفحة من خادم التطوير: <code>http://localhost:3000/dev/font-test/</code>
+  </div>
+
+  <div class="status">
+    <div>A: الخط الأصلي<b id="sa">جارٍ الفحص…</b><small id="da"></small></div>
+    <div>B: مع التشكيل المولَّد<b id="sb">جارٍ الفحص…</b><small id="db"></small></div>
+  </div>
+
+  <section>
+    <div class="tag">مؤشر بصري: هذا السطر بخط serif يعني أن Meral لم يُحمَّل</div>
+    <div class="cols">
+      <p class="latin a">A · Meral 2026 · React Figma</p>
+      <p class="latin b">B · Meral 2026 · React Figma</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>راحة القراءة: النص الأساسي 18px، تباعد 1.8، وزن Regular، عرض 32em (نحو 65 حرفاً)</h2>
+    <div class="tag">A الأصلي</div>
+    <p class="read a" id="readA"></p>
+    <div class="tag">B مع التشكيل</div>
+    <p class="read b" id="readB"></p>
+  </section>
+
+  <div id="weights"></div>
+
+  <p class="ref">للمقارنة، بخط الجهاز: هلا، أنا غازي. أحب أسوّي تجارب رقمية تعلق في البال.</p>
+  <p class="note" id="ua" dir="ltr"></p>
+</main>
+
+<script>
+  const weights = [[400, 'Regular'], [500, 'Medium'], [700, 'Bold'], [900, 'Black']];
+  const big = 'هلا، أنا غازي';
+  const words = 'بيت · لا · مطوّر · لأ · لإ · لآ · سلام · ة · ى';
+  const reading =
+    'أحب أسوّي تجارب رقمية تعلق في البال، وعندي حس عالي بالتصميم. أبدأ كل مشروع بفهم احتياج العميل وجمهوره، ' +
+    'ثم أرسم هيكل الصفحات وأختبر الأفكار قبل أن أكتب سطراً واحداً من الكود. بعدها أبني الواجهات بعناية، ' +
+    'وأهتم بسرعة التحميل ووضوح النصوص وسهولة الاستخدام على الجوال والكمبيوتر. وبعد الإطلاق أتابع الأداء، ' +
+    'وأستمع لملاحظات المستخدمين، وأحسّن ما يحتاج تحسين، لأن الموقع الجيد لا يكتمل في يوم واحد. ' +
+    'أعمل بأدوات حديثة مثل React وFigma، وأتابع كل جديد في المجال حتى تبقى أعمالي سريعة وآمنة وسهلة التطوير، ' +
+    'وأؤمن أن التفاصيل الصغيرة هي التي تصنع الفرق في النهاية. أرقام للاختبار: ٢٠٢٦ و2026 و35000.';
+  // Same logic as src/lib/bidi.tsx: isolate Latin and number runs, and keep them from touching
+  // an Arabic letter (Meral's "و" next to "Figma" reads as "Figmag"). The gap is a logical margin
+  // on a wrapper that inherits the page direction; no space character, so the line cannot break there.
+  const LATIN_RUN = /[A-Za-z0-9](?:[A-Za-z0-9.\-/+@#&_']*[A-Za-z0-9])?(?: +[A-Za-z0-9](?:[A-Za-z0-9.\-/+@#&_']*[A-Za-z0-9])?)*/g;
+  const ARABIC_LETTER = /[\u0620-\u064A\u066E-\u06D3\u06FA-\u06FF]/;
+  function bidi(el, text) {
+    let last = 0;
+    for (const m of text.matchAll(LATIN_RUN)) {
+      const start = m.index, end = start + m[0].length;
+      el.append(text.slice(last, start));
+      const b = document.createElement('bdi');
+      b.textContent = m[0];
+      const before = ARABIC_LETTER.test(text[start - 1] ?? ''), after = ARABIC_LETTER.test(text[end] ?? '');
+      if (before || after) {
+        const w = document.createElement('span');
+        if (before) w.style.marginInlineStart = '0.2em';
+        if (after) w.style.marginInlineEnd = '0.2em';
+        w.append(b);
+        el.append(w);
+      } else el.append(b);
+      last = end;
+    }
+    el.append(text.slice(last));
+  }
+  bidi(document.getElementById('readA'), reading);
+  bidi(document.getElementById('readB'), reading);
+
+  const box = document.getElementById('weights');
+  for (const [w, name] of weights) {
+    const s = document.createElement('section');
+    s.innerHTML = `<div class="tag" dir="ltr">${name} · ${w}</div><div class="cols">` +
+      ['a', 'b'].map((c) => `<div><div class="tag">${c === 'a' ? 'A الأصلي' : 'B مع التشكيل'}</div>
+        <p class="big ${c}" style="font-weight:${w}">${big}</p>
+        <p class="big ${c}" style="font-weight:${w}">${words}</p></div>`).join('') + '</div>';
+    box.append(s);
+  }
+
+  // Step 1: is the font really loaded? Without this, any measurement tests the fallback font.
+  // Step 2: shaping. With working shaping, "ببب" renders exactly like the explicit joined forms
+  // (initial, medial, final). Without it, it renders like three isolated letters.
+  async function test(family, statusId, detailId) {
+    const status = document.getElementById(statusId);
+    const detail = document.getElementById(detailId);
+    const results = await Promise.all(weights.map(([w]) =>
+      document.fonts.load(`${w} 40px '${family}'`, 'بيت').catch(() => [])));
+    const loaded = weights.filter(([w], i) =>
+      results[i].length > 0 && results[i].every((f) => f.status === 'loaded') &&
+      document.fonts.check(`${w} 40px '${family}'`, 'بيت'));
+    if (loaded.length < weights.length) {
+      status.textContent = 'الخط لم يُحمَّل ✗';
+      status.className = 'bad';
+      detail.textContent = `الأوزان المحمّلة: ${loaded.length} من ${weights.length}`;
+      document.getElementById('alert').style.display = 'block';
+      return;
+    }
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = `400 100px '${family}'`;
+    const plain = ctx.measureText('ببب').width;
+    const joined = ctx.measureText('ﺑﺒﺐ').width;
+    const isolated = ctx.measureText('ب').width * 3;
+    const ok = Math.abs(plain - joined) < 0.5 && Math.abs(plain - isolated) > 0.5;
+    status.textContent = ok ? 'الخط محمّل، والحروف متصلة ✓' : 'الخط محمّل، لكن الحروف منفصلة ✗';
+    status.className = ok ? 'ok' : 'bad';
+    detail.textContent = `الأوزان الأربعة محمّلة · العرض: ${plain.toFixed(1)} / متصلة ${joined.toFixed(1)} / منفصلة ${isolated.toFixed(1)}`;
+  }
+  test('Meral', 'sa', 'da');
+  test('Meral Shaped', 'sb', 'db');
+  document.getElementById('ua').textContent = navigator.userAgent;
+</script>
+</body>
+</html>
