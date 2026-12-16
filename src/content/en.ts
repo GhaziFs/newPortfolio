@@ -10,6 +10,7 @@ export const en = {
   },
   header: {
     logoAlt: 'Logo',
+    menuLabel: 'Menu',
     nav: {
       about: 'About',
       vision: 'Vision',
@@ -25,6 +26,28 @@ export const en = {
     description:
       'A passionate and creative web developer with a sharp eye for design and a love for crafting digital experiences that leave a lasting impression, constantly honing my skills and staying on top of industry trends.',
     cta: 'View My Work',
+    // The headline word drawn in LED dots. It must appear in the headline.
+    ledWord: 'Passionate',
+    keysLabel: 'Intro keys',
+    keysHint: 'Try the keys, or press 1, 2 and 3 on your keyboard.',
+    keys: {
+      home: {
+        label: 'G/S',
+        name: 'Back to the main intro',
+      },
+      design: {
+        label: 'Design',
+        sentence: 'I design easy-to-use interfaces and care about every detail, from the first idea to the last pixel.',
+      },
+      develop: {
+        label: 'Develop',
+        sentence: 'I turn designs into modern websites with clean code, responsive on every screen and fast to load.',
+      },
+      experience: {
+        label: 'Experience',
+        sentence: 'I think about the visitor first, so using the site feels easy, smooth and memorable.',
+      },
+    },
   },
   vision: {
     title: 'Vision',

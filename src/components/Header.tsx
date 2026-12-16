@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { flushSync } from 'react-dom';
 import { content } from '../content';
 import { bidi } from '../lib/bidi';
-import logo from '../assets/gsLogo.png';
+import LogoMark from './brand/LogoMark';
+import ThemeToggle from './brand/ThemeToggle';
 
-const { nav, logoAlt } = content.header;
+const { nav, logoAlt, menuLabel } = content.header;
 
 const navLinks = [
   { href: '#about', label: nav.about },
@@ -36,47 +37,55 @@ const Header: React.FC = () => {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-gray-900/70 backdrop-blur-lg">
-      <nav className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-         <a
-  href="#"
-  onClick={(e) => {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }}
-  className="flex items-center"
->
-  <img
-    src={logo}
-    alt={logoAlt}
-    className="h-10 w-auto object-contain"
-  />
-</a>
-          
-          <div className="hidden md:flex items-center gap-6">
+    <header className="sticky top-0 z-50 border-b border-line bg-paper text-ink">
+      <nav className="mx-auto max-w-6xl px-gutter">
+        <div className="flex h-18 items-center justify-between gap-6">
+          <a
+            href="#"
+            aria-label={logoAlt}
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="flex items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
+          >
+            <LogoMark className="h-6 w-auto" />
+          </a>
+
+          <div className="hidden items-center gap-7 md:flex">
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} onClick={handleSmoothScroll} className="text-gray-300 hover:text-teal-400 transition-colors duration-300 relative group">
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={handleSmoothScroll}
+                className="text-small text-ink underline decoration-transparent decoration-2 underline-offset-8 transition-colors duration-(--duration-base) hover:decoration-accent focus-visible:decoration-accent focus-visible:outline-none"
+              >
                 {bidi(link.label)}
-                <span className="absolute bottom-0 start-0 w-full h-0.5 bg-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></span>
               </a>
             ))}
           </div>
 
-          <div className="md:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} className="text-gray-300 focus:outline-none">
-              <svg className="w-6 h-6 rtl:-scale-x-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}></path>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-expanded={isOpen}
+              aria-label={menuLabel}
+              className="key-button inline-flex size-11 items-center justify-center rounded-key border border-line bg-paper text-ink md:hidden"
+            >
+              <svg className="size-5 rtl:-scale-x-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}></path>
               </svg>
             </button>
           </div>
         </div>
-        
+
         {isOpen && (
-          <div className="md:hidden mt-4">
-            <div className="flex flex-col space-y-4">
+          <div className="border-t border-line py-4 md:hidden">
+            <div className="flex flex-col">
               {navLinks.map((link) => (
-                <a key={link.href} href={link.href} className="text-gray-300 hover:text-teal-400 transition-colors duration-300 text-center py-2" onClick={handleMobileLinkClick}>
+                <a key={link.href} href={link.href} className="py-3 text-body text-ink" onClick={handleMobileLinkClick}>
                   {bidi(link.label)}
                 </a>
               ))}

@@ -13,6 +13,7 @@ export const ar: SiteContent = {
   },
   header: {
     logoAlt: 'الشعار',
+    menuLabel: 'القائمة',
     nav: {
       about: 'عنّي',
       vision: 'الرؤية',
@@ -23,11 +24,33 @@ export const ar: SiteContent = {
     },
   },
   hero: {
-    greeting: 'هلا! 👋 أنا غازي',
+    greeting: 'هلا، أنا غازي',
     headline: 'مطوّر ويب شغوف ومبدع',
     description:
       'أحب أسوّي تجارب رقمية تعلق في البال، وعندي حس عالي بالتصميم. أطوّر مهاراتي باستمرار وأتابع كل جديد في المجال.',
     cta: 'شوف أعمالي',
+    // The headline word drawn in LED dots. It must appear in the headline.
+    ledWord: 'شغوف',
+    keysLabel: 'مفاتيح التعريف',
+    keysHint: 'جرّب المفاتيح، أو اضغط 1 و2 و3 من لوحة المفاتيح.',
+    keys: {
+      home: {
+        label: 'G/S',
+        name: 'رجّع التعريف الأساسي',
+      },
+      design: {
+        label: 'تصميم',
+        sentence: 'أصمم واجهات سهلة الاستخدام، وأهتم بأدق التفاصيل من الفكرة الأولى حتى آخر بكسل.',
+      },
+      develop: {
+        label: 'تطوير',
+        sentence: 'أحوّل التصميم إلى موقع حديث بكود نظيف، متجاوب مع كل الشاشات وسريع التحميل.',
+      },
+      experience: {
+        label: 'تجربة',
+        sentence: 'أفكر في الزائر قبل كل شيء، حتى يكون استخدام الموقع سهلاً وسلساً ويعلق في البال.',
+      },
+    },
   },
   vision: {
     title: 'الرؤية',
