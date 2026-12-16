@@ -7,7 +7,7 @@ export const ar: SiteContent = {
     title: 'GhaziDev',
   },
   brand: {
-    logoLabel: 'شعار غازي',
+    logoLabel: 'شعار غازي G/S',
     toDark: 'التبديل إلى الوضع الداكن',
     toLight: 'التبديل إلى الوضع الفاتح',
   },

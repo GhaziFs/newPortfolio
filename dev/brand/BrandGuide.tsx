@@ -3,8 +3,6 @@ import Keycap from '../../src/components/brand/Keycap';
 import LogoMark from '../../src/components/brand/LogoMark';
 import ThemeToggle from '../../src/components/brand/ThemeToggle';
 import { bidi } from '../../src/lib/bidi';
-import keycapLight from '../../src/assets/brand/keycap-light.png';
-import keycapDark from '../../src/assets/brand/keycap-dark.png';
 
 // Dev-only brand guide (not linked from the site, not in the production build).
 // Its copy stays here on purpose: it documents the identity, it is not site content.
@@ -22,6 +20,7 @@ const COLORS = [
   { token: 'ink', role: 'النص الأساسي والشعار' },
   { token: 'muted', role: 'النص الثانوي' },
   { token: 'accent', role: 'الإشارة: أزرار وتفاصيل صغيرة' },
+  { token: 'accent-text', role: 'الإشارة كنص: روابط وتسميات قصيرة' },
   { token: 'on-accent', role: 'النص فوق الإشارة' },
 ];
 
@@ -32,7 +31,9 @@ const PAIRS: { fg: string; bg: string; use: string; min: number }[] = [
   { fg: 'muted', bg: 'paper', use: 'نص ثانوي', min: 4.5 },
   { fg: 'muted', bg: 'surface', use: 'نص ثانوي في بطاقة', min: 4.5 },
   { fg: 'on-accent', bg: 'accent', use: 'نص الزر الأساسي', min: 4.5 },
-  { fg: 'accent', bg: 'paper', use: 'إشارة كعنصر (ليست نصاً)', min: 3 },
+  { fg: 'accent-text', bg: 'paper', use: 'الإشارة كنص', min: 4.5 },
+  { fg: 'accent-text', bg: 'surface', use: 'الإشارة كنص في بطاقة', min: 4.5 },
+  { fg: 'accent', bg: 'paper', use: 'الإشارة كعنصر (ليست نصاً)', min: 3 },
 ];
 
 const READING =
@@ -124,9 +125,14 @@ function useLettersPerLine(ref: React.RefObject<HTMLElement | null>) {
 }
 
 /** Small label: IBM Plex Mono when it is all Latin and numbers, Readex Pro when it has Arabic. */
-const Label = ({ children }: { children: string }) => (
-  <span className={`${/[\u0600-\u06FF]/.test(children) ? '' : 'font-mono '}text-label text-muted`}>{bidi(children)}</span>
-);
+const Label = ({ children }: { children: string }) =>
+  /[\u0600-\u06FF]/.test(children) ? (
+    <span className="text-label text-muted">{bidi(children)}</span>
+  ) : (
+    <span dir="ltr" className="font-mono text-label text-muted">
+      {children}
+    </span>
+  );
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
@@ -191,30 +197,27 @@ export default function BrandGuide() {
 
       <Section id="logo" title="الشعار الرئيسي: الكيكاب">
         <p className="mb-8 max-w-read text-body text-muted">
-          الشعار مرسوم بالكود بنقاط halftone، ويتبع الوضع تلقائياً. مرّر المؤشر عليه أو اضغطه لترى حركة الضغط. وبجانبه الصورة الأصلية للمقارنة،
-          والقرار لك أي نسخة نعتمد.
+          الصورة الأصلية مقسومة إلى طبقتين: القاعدة في الأسفل، والوجه فوقها. مرّر المؤشر على المفتاح أو اضغطه، فينزل الوجه وحده. وتتبدّل
+          الطبقتان مع الوضع.
         </p>
         <div className="grid gap-6 md:grid-cols-2">
           {MODES.map(({ mode, name }) => (
             <ModePanel key={mode} mode={mode} name={name}>
-              <div className="flex items-end justify-around gap-6">
-                <figure className="flex flex-col items-center gap-3">
-                  <Keycap className="size-44" />
-                  <Label>SVG · بالكود</Label>
-                </figure>
-                <figure className="flex flex-col items-center gap-3">
-                  <img src={mode === 'light' ? keycapLight : keycapDark} alt="" className="size-44" />
-                  <Label>PNG · الأصل</Label>
-                </figure>
+              <div className="flex justify-center py-4">
+                <Keycap className="w-[300px]" />
+              </div>
+              <div className="flex justify-center">
+                <Label>300px · hover 1.5px · press 3px</Label>
               </div>
             </ModePanel>
           ))}
         </div>
         <div className="mt-6 flex items-end gap-8">
           {[
-            { px: 96, size: 'size-24' },
-            { px: 64, size: 'size-16' },
-            { px: 48, size: 'size-12' },
+            { px: 160, size: 'w-40' },
+            { px: 96, size: 'w-24' },
+            { px: 64, size: 'w-16' },
+            { px: 48, size: 'w-12' },
           ].map(({ px, size }) => (
             <figure key={px} className="flex flex-col items-center gap-2">
               <Keycap className={size} />
@@ -364,7 +367,7 @@ export default function BrandGuide() {
               <button type="button" className="key-button rounded-key border border-line bg-paper px-6 py-3 text-small font-medium text-ink">
                 راسلني
               </button>
-              <a href="#samples" className="text-small font-medium underline decoration-accent decoration-2 underline-offset-8">
+              <a href="#samples" className="text-small font-medium text-accent-text underline decoration-2 underline-offset-8">
                 اطلب عرض سعر
               </a>
             </div>
@@ -399,8 +402,8 @@ export default function BrandGuide() {
       <Section id="motion" title="الحركة">
         <div className="flex flex-wrap items-center gap-12">
           <figure className="flex flex-col items-center gap-3">
-            <Keycap className="size-56" />
-            <Label>hover: 1.5px · click: 3px · 90ms / 180ms</Label>
+            <Keycap className="w-56" />
+            <Label>hover: 1.5px · press: 3px · 90ms / 180ms</Label>
           </figure>
           <figure className="flex flex-col items-center gap-3">
             <ThemeToggle />

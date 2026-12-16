@@ -4,7 +4,7 @@ export const en = {
     title: 'GhaziDev',
   },
   brand: {
-    logoLabel: 'Ghazi logo',
+    logoLabel: 'Ghazi G/S logo',
     toDark: 'Switch to dark mode',
     toLight: 'Switch to light mode',
   },

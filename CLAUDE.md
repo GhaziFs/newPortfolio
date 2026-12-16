@@ -37,7 +37,7 @@
 - `src/components/`: مكوّن لكل قسم
 - `src/assets/`: الصور والشعارات
 - `src/index.css`: الخطوط وكل الـ design tokens للوضعين (`@theme`)، وحركة الكيكاب والأزرار. ألوان Tailwind 3 القديمة فيه للأقسام الحالية فقط حتى إعادة التصميم.
-- `src/assets/brand/`: الشعار المختصر (`gs-logo.svg`) وصورتا الكيكاب الأصليتان
+- `src/assets/brand/`: الشعار المختصر (`gs-logo.svg`) والأيقونة (`favicon.svg`)، وطبقتا الكيكاب لكل وضع (`keycap-*-base.webp` و`keycap-*-face.webp`)، وصورتا الكيكاب الكاملتان كمرجع
 - `src/components/brand/`: الكيكاب (`Keycap`) والشعار المختصر (`LogoMark`) وزر الوضع (`ThemeToggle`)
 - `src/lib/`: `bidi.tsx` للنص المختلط، و`theme.ts` للوضع الداكن
 - `src/types.ts`: الأنواع المشتركة

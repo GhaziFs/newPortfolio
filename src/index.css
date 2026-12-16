@@ -36,7 +36,10 @@
   --gs-ink: #111113;
   --gs-muted: #6e6b65;
   --gs-accent: #ff4f1f;
+  --gs-accent-text: #c8380f;
   --gs-on-accent: #111113;
+  --gs-keycap-light: block;
+  --gs-keycap-dark: none;
   color-scheme: light;
 }
 [data-theme='dark'] {
@@ -46,7 +49,10 @@
   --gs-ink: #f1efea;
   --gs-muted: #a29e96;
   --gs-accent: #ff4f1f;
+  --gs-accent-text: #ff4f1f;
   --gs-on-accent: #111113;
+  --gs-keycap-light: none;
+  --gs-keycap-dark: block;
   color-scheme: dark;
 }
 /* Without JavaScript (no data-theme yet), follow the device. */
@@ -57,6 +63,9 @@
     --gs-line: #34343a;
     --gs-ink: #f1efea;
     --gs-muted: #a29e96;
+    --gs-accent-text: #ff4f1f;
+    --gs-keycap-light: none;
+    --gs-keycap-dark: block;
     color-scheme: dark;
   }
 }
@@ -73,6 +82,7 @@
   --color-ink: var(--gs-ink);
   --color-muted: var(--gs-muted);
   --color-accent: var(--gs-accent);
+  --color-accent-text: var(--gs-accent-text);
   --color-on-accent: var(--gs-on-accent);
 
   /* Type scale. Body text is 18px with 1.8 line height; headings get tighter. */
@@ -139,6 +149,7 @@
   --color-ink: var(--gs-ink);
   --color-muted: var(--gs-muted);
   --color-accent: var(--gs-accent);
+  --color-accent-text: var(--gs-accent-text);
   --color-on-accent: var(--gs-on-accent);
 }
 
@@ -157,20 +168,27 @@
 }
 
 @layer components {
-  /* Keycap logo (src/components/brand/Keycap.tsx): the face goes down on hover and further on click.
-     Physical direction (down and right), so it does not flip in RTL. */
+  /* Keycap logo (src/components/brand/Keycap.tsx): two image layers per mode. Only the face moves:
+     down 1.5px on hover and 3px on click, with a little to the right, toward the key's depth in the
+     image. A physical direction, so it does not flip in RTL. */
+  .keycap-light {
+    display: var(--gs-keycap-light);
+  }
+  .keycap-dark {
+    display: var(--gs-keycap-dark);
+  }
   .keycap-face {
     transition: translate var(--duration-release) var(--ease-press);
   }
   @media (hover: hover) {
     .keycap:hover .keycap-face {
-      translate: 1.5px 1.8px;
+      translate: 0.6px 1.5px;
       transition-duration: var(--duration-press);
     }
   }
   .keycap:active .keycap-face,
   :focus-visible > .keycap .keycap-face {
-    translate: 3px 3.6px;
+    translate: 1.2px 3px;
     transition-duration: var(--duration-press);
   }
 
