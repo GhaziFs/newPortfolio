@@ -3,6 +3,11 @@ export const en = {
   meta: {
     title: 'GhaziDev',
   },
+  brand: {
+    logoLabel: 'Ghazi logo',
+    toDark: 'Switch to dark mode',
+    toLight: 'Switch to light mode',
+  },
   header: {
     logoAlt: 'Logo',
     nav: {

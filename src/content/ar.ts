@@ -6,6 +6,11 @@ export const ar: SiteContent = {
   meta: {
     title: 'GhaziDev',
   },
+  brand: {
+    logoLabel: 'شعار غازي',
+    toDark: 'التبديل إلى الوضع الداكن',
+    toLight: 'التبديل إلى الوضع الفاتح',
+  },
   header: {
     logoAlt: 'الشعار',
     nav: {

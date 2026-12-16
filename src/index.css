@@ -1,10 +1,117 @@
 @import "tailwindcss";
+/* IBM Plex Mono, Latin only: for small technical labels and numbers. */
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+
+/* Readex Pro, the site's only typeface: one variable file per script, Arabic and Latin only.
+   The ranges come from @fontsource-variable/readex-pro/wght.css. */
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 160 700;
+  src: url('../node_modules/@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 160 700;
+  src: url('../node_modules/@fontsource-variable/readex-pro/files/readex-pro-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* "dark:" follows the chosen theme on <html data-theme>, not only the device setting.
+   Prefer the color tokens below: they switch by themselves, so components rarely need "dark:". */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Color values per mode. Tokens point here, so any element with data-theme="light" or "dark"
+   (the page, or a block inside it) gets that mode's colors. See DESIGN.md for when to use each. */
+:root,
+[data-theme='light'] {
+  --gs-paper: #f1efea;
+  --gs-surface: #f7f6f2;
+  --gs-line: #d3cfc6;
+  --gs-ink: #111113;
+  --gs-muted: #6e6b65;
+  --gs-accent: #ff4f1f;
+  --gs-on-accent: #111113;
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --gs-paper: #111113;
+  --gs-surface: #1b1b1e;
+  --gs-line: #34343a;
+  --gs-ink: #f1efea;
+  --gs-muted: #a29e96;
+  --gs-accent: #ff4f1f;
+  --gs-on-accent: #111113;
+  color-scheme: dark;
+}
+/* Without JavaScript (no data-theme yet), follow the device. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --gs-paper: #111113;
+    --gs-surface: #1b1b1e;
+    --gs-line: #34343a;
+    --gs-ink: #f1efea;
+    --gs-muted: #a29e96;
+    color-scheme: dark;
+  }
+}
 
 @theme {
-  /* Temporary: the final typeface comes with the visual identity. */
-  --font-sans: 'IBM Plex Sans Arabic', sans-serif;
+  /* Typefaces */
+  --font-sans: 'Readex Pro', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Tailwind 3 palette values: Tailwind 4 ships slightly different shades. */
+  /* Colors: bg-paper, text-ink, border-line... They follow the mode. */
+  --color-paper: var(--gs-paper);
+  --color-surface: var(--gs-surface);
+  --color-line: var(--gs-line);
+  --color-ink: var(--gs-ink);
+  --color-muted: var(--gs-muted);
+  --color-accent: var(--gs-accent);
+  --color-on-accent: var(--gs-on-accent);
+
+  /* Type scale. Body text is 18px with 1.8 line height; headings get tighter. */
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.5;
+  --text-small: 1rem;
+  --text-small--line-height: 1.75;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.8;
+  --text-lead: 1.375rem;
+  --text-lead--line-height: 1.7;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.5;
+  --text-h2: 2.25rem;
+  --text-h2--line-height: 1.35;
+  --text-h1: 3.25rem;
+  --text-h1--line-height: 1.25;
+  --text-display: 4.5rem;
+  --text-display--line-height: 1.15;
+
+  /* Reading width: max-w-read keeps a paragraph near 65 Arabic letters per line. */
+  --container-read: 39em;
+
+  /* Spacing on top of Tailwind's 4px scale: p-gutter, py-section, gap-stack... */
+  --spacing-gutter: 1.5rem;
+  --spacing-stack: 2rem;
+  --spacing-section: 7.5rem;
+
+  /* Corners */
+  --radius-sm: 0.375rem;
+  --radius-key: 0.625rem;
+  --radius-card: 1rem;
+
+  /* Motion: ease-press for anything that goes down like a key, ease-out-soft for entrances. */
+  --ease-press: cubic-bezier(0.3, 0.7, 0.4, 1);
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Tailwind 3 palette values: Tailwind 4 ships slightly different shades.
+     Used by the current (pre-redesign) sections only. */
   --color-gray-200: #e5e7eb;
   --color-gray-300: #d1d5db;
   --color-gray-400: #9ca3af;
@@ -20,6 +127,74 @@
   --color-blue-500: #3b82f6;
   --color-purple-500: #a855f7;
   --color-pink-400: #f472b6;
+}
+
+/* Custom properties resolve where they are declared, so the tokens are declared again on every
+   [data-theme] element: a block forced into one mode then gets that mode's colors. */
+:root,
+[data-theme] {
+  --color-paper: var(--gs-paper);
+  --color-surface: var(--gs-surface);
+  --color-line: var(--gs-line);
+  --color-ink: var(--gs-ink);
+  --color-muted: var(--gs-muted);
+  --color-accent: var(--gs-accent);
+  --color-on-accent: var(--gs-on-accent);
+}
+
+/* Durations, used as duration-(--duration-press) and in the rules below. */
+:root {
+  --duration-press: 90ms;
+  --duration-release: 180ms;
+  --duration-base: 240ms;
+  --duration-slow: 480ms;
+}
+
+/* Halftone texture: dots in the current text color. Size it with bg-size-[...] if needed. */
+@utility halftone {
+  background-image: radial-gradient(currentColor 28%, transparent 30%);
+  background-size: 6px 6px;
+}
+
+@layer components {
+  /* Keycap logo (src/components/brand/Keycap.tsx): the face goes down on hover and further on click.
+     Physical direction (down and right), so it does not flip in RTL. */
+  .keycap-face {
+    transition: translate var(--duration-release) var(--ease-press);
+  }
+  @media (hover: hover) {
+    .keycap:hover .keycap-face {
+      translate: 1.5px 1.8px;
+      transition-duration: var(--duration-press);
+    }
+  }
+  .keycap:active .keycap-face,
+  :focus-visible > .keycap .keycap-face {
+    translate: 3px 3.6px;
+    transition-duration: var(--duration-press);
+  }
+
+  /* Small keys (buttons, the mode toggle): a solid edge under the key that flattens when pressed.
+     A shadow, not a border, so pressing does not change the layout. */
+  .key-button {
+    box-shadow: 0 3px 0 var(--color-line);
+    transition:
+      translate var(--duration-release) var(--ease-press),
+      box-shadow var(--duration-release) var(--ease-press);
+  }
+  .key-button:active {
+    translate: 0 2px;
+    box-shadow: 0 1px 0 var(--color-line);
+    transition-duration: var(--duration-press);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .keycap-face,
+    .key-button {
+      transition: none;
+      translate: none !important;
+    }
+  }
 }
 
 /* The native cursor is hidden because CustomCursor draws its own. */

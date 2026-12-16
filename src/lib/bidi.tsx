@@ -9,8 +9,8 @@ const ARABIC_LETTER = /[ؠ-يٮ-ۓۺ-ۿ]/;
  * Renders mixed Arabic and Latin text safely in RTL:
  * - each Latin or number run goes in <bdi>, so it cannot reorder the words around it;
  * - when it touches an Arabic letter ("وFigma", "و2026"), a small margin separates them,
- *   because Meral's "و" looks like a "g" when glued to a Latin word. A margin, not a space
- *   character: Meral has no thin space glyph, and a space would let the line break there.
+ *   so the conjunction never reads as part of the Latin word. A margin, not a space character,
+ *   because a space would let the line break between "و" and the word.
  *   The wrapper span inherits the page direction, so its logical margins face the right side.
  * Use it for every content string rendered as text. Attributes (alt, aria-label) take plain strings.
  */
