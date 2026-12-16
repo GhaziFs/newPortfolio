@@ -3,6 +3,8 @@ import Keycap from '../../src/components/brand/Keycap';
 import LogoMark from '../../src/components/brand/LogoMark';
 import ThemeToggle from '../../src/components/brand/ThemeToggle';
 import { bidi } from '../../src/lib/bidi';
+import appleTouchIcon from '../../src/assets/brand/apple-touch-icon.png';
+import favicon32 from '../../src/assets/brand/favicon-32.png';
 
 // Dev-only brand guide (not linked from the site, not in the production build).
 // Its copy stays here on purpose: it documents the identity, it is not site content.
@@ -216,14 +218,24 @@ export default function BrandGuide() {
           {[
             { px: 160, size: 'w-40' },
             { px: 96, size: 'w-24' },
-            { px: 64, size: 'w-16' },
-            { px: 48, size: 'w-12' },
           ].map(({ px, size }) => (
             <figure key={px} className="flex flex-col items-center gap-2">
               <Keycap className={size} />
               <Label>{`${px}px`}</Label>
             </figure>
           ))}
+          <figure className="flex flex-col items-center gap-2">
+            <LogoMark className="h-8 w-auto" />
+            <Label>أصغر من 96px: الشعار المسطح</Label>
+          </figure>
+          <figure className="flex flex-col items-center gap-2">
+            <img src={appleTouchIcon} alt="" width={90} height={90} className="rounded-[20px]" />
+            <Label>apple-touch-icon · 180px</Label>
+          </figure>
+          <figure className="flex flex-col items-center gap-2">
+            <img src={favicon32} alt="" width={32} height={32} />
+            <Label>favicon-32</Label>
+          </figure>
         </div>
       </Section>
 
