@@ -6,16 +6,16 @@ import { bidi } from '../../lib/bidi';
 const { projects } = content;
 
 // A small tilt per folder for the logo sticker, so the row doesn't look stamped.
-const TILTS = [-3, 2, -1.5, 2.5, -2, 1.5];
+export const TILTS = [-3, 2, -1.5, 2.5, -2, 1.5];
 
 /** A link worth showing: not empty, and not a placeholder that only points inside the page. */
-const usable = (url?: string): url is string => !!url && url.trim() !== '' && !url.trim().startsWith('#');
+export const usable = (url?: string): url is string => !!url && url.trim() !== '' && !url.trim().startsWith('#');
 
 // The file label on the tab and the sheet, like PRJ-01. A Latin label, in IBM Plex Mono.
 export const fileCode = (index: number) => `${projects.fileCode}-${String(index + 1).padStart(2, '0')}`;
 
 /** Up and outward: ↗ in LTR, mirrored to ↖ in RTL. */
-const OutArrow = () => (
+export const OutArrow = () => (
   <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
     <path d="M5 11 11 5M6 5h5v5" />
   </svg>
@@ -31,6 +31,8 @@ type Props = {
   onClose: () => void;
   /** The mouse came over this folder: a folder pinned open elsewhere closes. */
   onHover: () => void;
+  /** Prefix of the element ids, for a page that shows the folders more than once (dev/). */
+  idPrefix?: string;
 };
 
 /**
@@ -39,12 +41,12 @@ type Props = {
  * forward a little and the sheet slides up with the name, the description and the link.
  * The sheet is always in the page, so screen readers and reduced motion lose nothing.
  */
-export default function ProjectFolder({ project, index, open, onToggle, onOpen, onClose, onHover }: Props) {
+export default function ProjectFolder({ project, index, open, onToggle, onOpen, onClose, onHover, idPrefix = 'project' }: Props) {
   const button = useRef<HTMLButtonElement>(null);
   // Escape sends focus back to the folder; that focus must not open it again.
   const quiet = useRef(false);
   const code = fileCode(index);
-  const sheetId = `project-sheet-${index}`;
+  const sheetId = `${idPrefix}-sheet-${index}`;
   const links = [
     usable(project.liveUrl) && { href: project.liveUrl, label: projects.visitLink },
     usable(project.repoUrl) && { href: project.repoUrl, label: projects.repoLink },
@@ -52,7 +54,7 @@ export default function ProjectFolder({ project, index, open, onToggle, onOpen, 
 
   return (
     <article
-      id={`project-${index}`}
+      id={`${idPrefix}-${index}`}
       data-open={open || undefined}
       className="folder relative"
       onPointerEnter={(e) => e.pointerType === 'mouse' && onHover()}

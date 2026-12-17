@@ -18,8 +18,8 @@ import story from '../assets/projects/story.webp';
 
 const { projects } = content;
 
-// The order here is the order on the page.
-const projectsData: Project[] = [
+// The order here is the order on the page. Exported for the comparison page in dev/projects-lab/.
+export const projectsData: Project[] = [
   {
     logo: discoverMakkah,
     ...projects.items.discoverMakkah,
