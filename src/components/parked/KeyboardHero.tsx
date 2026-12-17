@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { content } from '../../content';
 import { bidi } from '../../lib/bidi';
 import { KeyLayers } from '../brand/Keycap';
-import LedWord from '../hero/LedWord';
+import HighlightWord from '../hero/HighlightWord';
 
 // PARKED: not used on the page. The interactive keyboard hero from phase 4, part 1, kept whole
 // until Ghazi picks an idea and a place for it (see CLAUDE.md). Its styles stay in
@@ -125,9 +125,9 @@ const KeyboardHero: React.FC = () => {
     if (elem) window.scrollTo({ top: elem.offsetTop, behavior: 'smooth' });
   };
 
-  // The LED word sits inside the headline, where it appears in the text.
-  const [before, after] = hero.headline.includes(hero.ledWord)
-    ? hero.headline.split(hero.ledWord)
+  // The highlighted word sits inside the headline, where it appears in the text.
+  const [before, after] = hero.headline.includes(hero.highlight)
+    ? hero.headline.split(hero.highlight)
     : [hero.headline, null];
 
   return (
@@ -137,7 +137,7 @@ const KeyboardHero: React.FC = () => {
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-gutter lg:grid-cols-[1.45fr_1fr] lg:gap-12">
         {/* The headline is sized from this column's width, so its longer line (about 11.6em with
-            the LED word) always fits: two lines on every screen, never more than 72px. */}
+            the highlighted word) always fits: two lines on every screen, never more than 72px. */}
         <div className="@container">
           <h1 className="text-[min(4.5rem,calc(100cqi/11.6))] font-bold leading-[1.25] whitespace-nowrap">
             <span className="enter-line block" style={{ '--delay': '0.08s' } as React.CSSProperties}>
@@ -147,7 +147,7 @@ const KeyboardHero: React.FC = () => {
               {bidi(before)}
               {after !== null && (
                 <>
-                  <LedWord word={hero.ledWord} delay={0.55} />
+                  <HighlightWord word={hero.highlight} />
                   {bidi(after)}
                 </>
               )}

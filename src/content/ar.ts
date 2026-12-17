@@ -32,8 +32,8 @@ export const ar: SiteContent = {
     photoAlt: 'غازي من الخلف يعمل على حاسوبه في غرفة معتمة، وضوء الشاشة ينير المكان',
     // A small technical label under the photo, in IBM Plex Mono, so it stays in Latin.
     photoCaption: 'FIG. 01 — LATE-NIGHT BUILD',
-    // The headline word drawn in LED dots. It must appear in the headline.
-    ledWord: 'شغوف',
+    // The headline word set as an accent sticker. It must appear in the headline.
+    highlight: 'شغوف',
     keysLabel: 'مفاتيح التعريف',
     keysHint: 'جرّب المفاتيح، أو اضغط 1 و2 و3 من لوحة المفاتيح.',
     keys: {

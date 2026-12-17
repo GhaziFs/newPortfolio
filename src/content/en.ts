@@ -28,8 +28,8 @@ export const en = {
     description:
       'A passionate and creative web developer with a sharp eye for design and a love for crafting digital experiences that leave a lasting impression, constantly honing my skills and staying on top of industry trends.',
     cta: 'View My Work',
-    // The headline word drawn in LED dots. It must appear in the headline.
-    ledWord: 'Passionate',
+    // The headline word set as an accent sticker. It must appear in the headline.
+    highlight: 'Passionate',
     keysLabel: 'Intro keys',
     keysHint: 'Try the keys, or press 1, 2 and 3 on your keyboard.',
     keys: {

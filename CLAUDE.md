@@ -39,12 +39,12 @@
 - `src/index.css`: الخطوط وكل الـ design tokens للوضعين (`@theme`)، وحركة الكيكاب والأزرار. ألوان Tailwind 3 القديمة فيه للأقسام الحالية فقط حتى إعادة التصميم.
 - `src/assets/brand/`: الشعار المختصر (`gs-logo.svg`) والأيقونة (`favicon.svg`)، وطبقتا الكيكاب لكل وضع (`keycap-*-base.webp` و`keycap-*-face.webp`)، ووجه المفتاح الفارغ (`keycap-blank-*-face.webp`)
 - `src/components/brand/`: الكيكاب (`Keycap`، ومعه `KeyLayers` لأي مفتاح) والشعار المختصر (`LogoMark`) وزر الوضع (`ThemeToggle`)
-- `src/components/hero/`: كلمة الـ LED (`LedWord`) وبيانات نقاطها (`ledWords.ts`)، وملصق غازي (`Sticker`)
+- `src/components/hero/`: الكلمة المميزة في العنوان (`HighlightWord`)، وملصق غازي (`Sticker`)
 - `src/components/parked/`: مكوّنات **مؤجلة** لا تظهر في الصفحة، ولا تُحذف. فيها `KeyboardHero.tsx`: الواجهة الأولى بالمفاتيح التفاعلية (G/S وتصميم وتطوير وتجربة) من الجزء 1 في المرحلة 4، مؤجلة حتى يحدد غازي لها فكرة ومكاناً. نصوصها في `content.hero.keys`، وأنماطها في `src/index.css` (`.hero-key` و`.enter-key`).
 - `brand-source/`: الصورتان الكاملتان للكيكاب (`keycap-light.png` و`keycap-dark.png`)، مصدر الأيقونات. خارج `src/` حتى لا تدخلا في البناء.
 - `src/lib/`: `bidi.tsx` للنص المختلط، و`theme.ts` للوضع الداكن
 - `src/types.ts`: الأنواع المشتركة
-- `dev/`: صفحات للتطوير فقط، لا تدخل في النسخة المنشورة. تُفتح عبر خادم التطوير، وليس كملف مباشرة. فيها دليل الهوية: `http://localhost:3000/dev/brand/`، ومولّد كلمة الـ LED: `http://localhost:3000/dev/led/`.
+- `dev/`: صفحات للتطوير فقط، لا تدخل في النسخة المنشورة. تُفتح عبر خادم التطوير، وليس كملف مباشرة. فيها دليل الهوية: `http://localhost:3000/dev/brand/`.
 - `DESIGN.md`: الهوية البصرية. ارجع إليه قبل أي عمل على الشكل.
 - `src/content/`: كل النصوص. `ar.ts` النص المعروض، و`en.ts` النص الإنجليزي الأصلي، و`index.ts` يحدد اللغة المعروضة ونوع `SiteContent` الذي يجب أن تطابقه كل لغة. الروابط والصور تبقى في المكونات.
 

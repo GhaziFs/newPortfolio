@@ -1,20 +1,13 @@
 import React from 'react';
 import { content } from '../content';
 import { bidi } from '../lib/bidi';
-import AccentWord, { type AccentStyle } from './hero/AccentWord';
+import HighlightWord from './hero/HighlightWord';
 import { Caption, CropMarks, StickerImage, useDrift } from './hero/Sticker';
 
 const { hero } = content;
 
 // The interactive keyboard that sat beside the headline is parked in
 // src/components/parked/KeyboardHero.tsx until it gets an idea and a place of its own.
-
-// UNDER REVIEW: the style of the highlighted word, switched in development with ?word=...
-const WORD_STYLES: AccentStyle[] = ['label', 'print', 'underline', 'plain', 'led'];
-const asked = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('word') : null;
-const WORD_STYLE = WORD_STYLES.find((s) => s === asked) ?? 'label';
-// The headline's longer line, in em, with the word in that style (the label adds its padding).
-const LINE_EM = WORD_STYLE === 'label' ? 12.2 : 11.6;
 
 const delay = (s: number) => ({ '--delay': `${s}s` }) as React.CSSProperties;
 
@@ -25,16 +18,16 @@ function HeroText() {
     if (elem) window.scrollTo({ top: elem.offsetTop, behavior: 'smooth' });
   };
 
-  // The LED word sits inside the headline, where it appears in the text.
-  const [before, after] = hero.headline.includes(hero.ledWord)
-    ? hero.headline.split(hero.ledWord)
+  // The highlighted word sits inside the headline, where it appears in the text.
+  const [before, after] = hero.headline.includes(hero.highlight)
+    ? hero.headline.split(hero.highlight)
     : [hero.headline, null];
 
   return (
     // The headline is sized from this block's width, so its longer line always fits: two lines on
     // every screen, never more than 72px.
     <div className="@container">
-      <h1 className="font-bold leading-[1.25] whitespace-nowrap" style={{ fontSize: `min(4.5rem, calc(100cqi / ${LINE_EM}))` }}>
+      <h1 className="text-[min(4.5rem,calc(100cqi/12.2))] font-bold leading-[1.25] whitespace-nowrap">
         <span className="enter-line block" style={delay(0.08)}>
           {bidi(hero.greeting)}
         </span>
@@ -42,7 +35,7 @@ function HeroText() {
           {bidi(before)}
           {after !== null && (
             <>
-              <AccentWord word={hero.ledWord} style={WORD_STYLE} />
+              <HighlightWord word={hero.highlight} />
               {bidi(after)}
             </>
           )}
