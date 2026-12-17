@@ -184,7 +184,6 @@ export default function BrandGuide() {
 
   return (
     <div className="mx-auto max-w-6xl px-gutter pb-24">
-      <style>{'body, a, button { cursor: auto; } a, button { cursor: pointer; }'}</style>
 
       <header className="flex items-center justify-between gap-6 py-8">
         <div className="flex items-center gap-4">
@@ -218,6 +217,8 @@ export default function BrandGuide() {
           {[
             { px: 160, size: 'w-40' },
             { px: 96, size: 'w-24' },
+            { px: 64, size: 'w-16' },
+            { px: 48, size: 'w-12' },
           ].map(({ px, size }) => (
             <figure key={px} className="flex flex-col items-center gap-2">
               <Keycap className={size} />
@@ -226,7 +227,7 @@ export default function BrandGuide() {
           ))}
           <figure className="flex flex-col items-center gap-2">
             <LogoMark className="h-8 w-auto" />
-            <Label>أصغر من 96px: الشعار المسطح</Label>
+            <Label>أصغر من 48px: الشعار المسطح</Label>
           </figure>
           <figure className="flex flex-col items-center gap-2">
             <img src={appleTouchIcon} alt="" width={90} height={90} className="rounded-[20px]" />

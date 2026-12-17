@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { flushSync } from 'react-dom';
 import { content } from '../content';
 import { bidi } from '../lib/bidi';
-import LogoMark from './brand/LogoMark';
+import { KeyLayers } from './brand/Keycap';
 import ThemeToggle from './brand/ThemeToggle';
 
 const { nav, logoAlt, menuLabel } = content.header;
@@ -47,9 +47,12 @@ const Header: React.FC = () => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
+            className="flex items-center rounded-key focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
           >
-            <LogoMark className="h-6 w-auto" />
+            {/* The keycap logo: presses on hover, and takes the visitor back to the top. */}
+            <span className="keycap relative block size-12 sm:size-14">
+              <KeyLayers eager />
+            </span>
           </a>
 
           <div className="hidden items-center gap-7 md:flex">

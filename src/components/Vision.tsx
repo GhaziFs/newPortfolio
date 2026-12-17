@@ -1,27 +1,11 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { content } from '../content';
 import { bidi } from '../lib/bidi';
-import ghaziDev from '../assets/ghaziDev.jpg';
-import id from '../assets/id.jpg';
-import design1 from  '../assets/design.jpg';
-
 const { vision } = content;
 
-const visionData = [
-   {
-        image: ghaziDev,
-        ...vision.items.identity
-    },
-    {
-        image: design1,
-        ...vision.items.process
-    },
-   
-    {
-        image: id,
-        ...vision.items.drive
-    }
-];
+// Without pictures until this section becomes the ID card (phase 4): Ghazi's photo moves to the
+// hero, and the other two pictures were removed.
+const visionData = [vision.items.identity, vision.items.process, vision.items.drive];
 
 const Vision: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -72,13 +56,6 @@ const Vision: React.FC = () => {
                     className={`group bg-gray-800/30 rounded-lg border border-gray-700 overflow-hidden transition-all duration-500 hover:border-teal-500 hover:shadow-xl hover:shadow-teal-500/10 hover:-translate-y-2 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
                     style={{ transitionDelay: `${index * 150}ms` }}
                 >
-                    <div className="h-48 overflow-hidden">
-                      <img 
-                        src={item.image} 
-                        alt={item.title} 
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
-                      />
-                    </div>
                     <div className="p-8">
                       <h3 className="text-xl font-semibold text-white mb-2">{bidi(item.title)}</h3>
                       <p className="text-gray-300">{bidi(item.description)}</p>

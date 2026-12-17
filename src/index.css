@@ -304,10 +304,3 @@
     opacity: 1;
   }
 }
-
-/* The native cursor is hidden because CustomCursor draws its own. */
-body,
-a,
-button {
-  cursor: none;
-}

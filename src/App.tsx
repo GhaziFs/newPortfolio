@@ -6,7 +6,6 @@ import Services from './components/Services';
 import Projects from './components/Projects';
 import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
-import CustomCursor from './components/CustomCursor';
 
 function App() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -25,7 +24,6 @@ function App() {
 
   return (
     <div className="bg-gray-900 text-gray-200 font-sans antialiased relative z-0">
-      <CustomCursor />
       <div 
         className="pointer-events-none fixed inset-0 z-[-1] transition duration-300" 
         style={{
