@@ -104,6 +104,7 @@ export const en = {
       'Here are some of my previous projects and work! Do you have some questions about these projects? Feel free to contact me.',
     visitLink: 'Visit Project',
     repoLink: 'GitHub',
+    fileCode: 'PRJ',
     items: {
       discoverMakkah: {
         title: 'Discover Makkah',

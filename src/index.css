@@ -84,6 +84,9 @@
   --color-accent: var(--gs-accent);
   --color-accent-text: var(--gs-accent-text);
   --color-on-accent: var(--gs-on-accent);
+  /* Sticker paper: always white, in both modes. sticker-ink is the dark sticker for a white logo. */
+  --color-sticker: #ffffff;
+  --color-sticker-ink: #111113;
 
   /* Type scale. Body text is 18px with 1.8 line height; headings get tighter. */
   --text-label: 0.8125rem;
@@ -243,6 +246,49 @@
   .enter-key {
     animation: enter-key 0.76s var(--ease-out-soft) var(--delay, 0s) both;
   }
+  /* Project folders (src/components/projects/ProjectFolder.tsx). The box is a size container, so
+     the sheet can move by the folder's height (cqh) whatever its own height is. */
+  .folder-box {
+    container-type: size;
+    aspect-ratio: 16 / 11;
+    perspective: 900px;
+  }
+  @media (width >= 40rem) {
+    .folder-box {
+      aspect-ratio: 4 / 3;
+    }
+  }
+  /* Closed, the sheet's top peeks just above the front panel (front at 28%, sheet bottom at 94%).
+     Open, its bottom rises to just below the opened front, so all of it shows, however long. */
+  .folder-sheet {
+    translate: 0 max(0px, calc(100% - 71cqh));
+    transition: translate var(--duration-slow) var(--ease-out-soft);
+  }
+  .folder-front {
+    transform-origin: bottom;
+    transition: rotate var(--duration-slow) var(--ease-out-soft);
+  }
+  .folder[data-open] {
+    z-index: 20;
+  }
+  .folder[data-open] .folder-sheet {
+    translate: 0 -50cqh;
+  }
+  .folder[data-open] .folder-front {
+    rotate: x -32deg;
+  }
+  /* A mouse opens it on hover too. Touch screens open it with a tap only. */
+  @media (hover: hover) and (pointer: fine) {
+    .folder:hover {
+      z-index: 20;
+    }
+    .folder:hover .folder-sheet {
+      translate: 0 -50cqh;
+    }
+    .folder:hover .folder-front {
+      rotate: x -32deg;
+    }
+  }
   /* The hero sticker drifting with the mouse (set from Sticker.tsx). */
   .sticker-drift {
     transition: translate var(--duration-slow) var(--ease-out-soft);
@@ -254,6 +300,11 @@
     .sticker-drift {
       transition: none;
       translate: none !important;
+    }
+    /* The folders still open and close, at once, without the slide. */
+    .folder-sheet,
+    .folder-front {
+      transition: none;
     }
     .enter-line,
     .enter-rise,

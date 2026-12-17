@@ -13,7 +13,10 @@ export interface Skill {
 }
 
 export interface Project {
-  image: React.ReactNode;
+  /** The logo's URL, shown on a sticker on the folder. */
+  logo: string;
+  /** 'dark' for a white logo, which would vanish on the white sticker. */
+  sticker?: 'light' | 'dark';
   title: string;
   description: string;
   tags: string[];

@@ -107,6 +107,8 @@ export const ar: SiteContent = {
     subtitle: 'هذه بعض مشاريعي وأعمالي السابقة! عندك أسئلة عنها؟ تواصل معي بكل راحة.',
     visitLink: 'شوف المشروع',
     repoLink: 'GitHub',
+    // Prefix of the file number on each folder (PRJ-01), in IBM Plex Mono, so it stays in Latin.
+    fileCode: 'PRJ',
     items: {
       discoverMakkah: {
         title: 'اكتشف مكة',
