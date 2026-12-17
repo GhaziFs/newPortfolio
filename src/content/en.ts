@@ -21,6 +21,8 @@ export const en = {
     },
   },
   hero: {
+    photoAlt: 'Ghazi from behind, working on his laptop in a dark room lit by the screen',
+    photoCaption: 'FIG. 01 — LATE-NIGHT BUILD',
     greeting: "Hello there! 👋 I'm Ghazi",
     headline: 'Passionate & Creative Web Developer',
     description:

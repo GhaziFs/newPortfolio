@@ -246,10 +246,15 @@
   .led-dot {
     animation: led-on 0.24s var(--ease-out-soft) var(--delay, 0s) both;
   }
+  /* The hero photo drifting with the mouse (set from Portrait.tsx). */
+  .portrait-layer {
+    transition: translate var(--duration-slow) var(--ease-out-soft);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .keycap-face,
-    .key-button {
+    .key-button,
+    .portrait-layer {
       transition: none;
       translate: none !important;
     }

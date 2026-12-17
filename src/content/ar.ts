@@ -29,6 +29,9 @@ export const ar: SiteContent = {
     description:
       'أحب أسوّي تجارب رقمية تعلق في البال، وعندي حس عالي بالتصميم. أطوّر مهاراتي باستمرار وأتابع كل جديد في المجال.',
     cta: 'شوف أعمالي',
+    photoAlt: 'غازي من الخلف يعمل على حاسوبه في غرفة معتمة، وضوء الشاشة ينير المكان',
+    // A small technical label under the photo, in IBM Plex Mono, so it stays in Latin.
+    photoCaption: 'FIG. 01 — LATE-NIGHT BUILD',
     // The headline word drawn in LED dots. It must appear in the headline.
     ledWord: 'شغوف',
     keysLabel: 'مفاتيح التعريف',
