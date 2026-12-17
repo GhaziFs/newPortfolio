@@ -4,35 +4,19 @@ import { bidi } from '../../lib/bidi';
 import s480 from '../../assets/sticker/ghazi-sticker-480.webp';
 import s720 from '../../assets/sticker/ghazi-sticker-720.webp';
 import s960 from '../../assets/sticker/ghazi-sticker-960.webp';
-import a480 from '../../assets/sticker/ghazi-sticker-accent-480.webp';
-import a720 from '../../assets/sticker/ghazi-sticker-accent-720.webp';
-import a960 from '../../assets/sticker/ghazi-sticker-accent-960.webp';
 
-// Ghazi as a halftone sticker with a white edge, on a transparent background. Its top and right
-// edges are cut straight on purpose (the image is 960 x 1048, the sticker reaches x 960 and y 0).
+// Ghazi as a halftone sticker on a transparent background, its zigzag edge in the accent color
+// (recolored from the white edge of gs-brand/ghazi-sticker.png: only the white band joined to the
+// outside, so white inside the photo stays white). Its top and right edges are cut straight on
+// purpose (the image is 960 x 1048, the sticker reaches x 960 and y 0).
 
-// TRIAL: the same sticker with its white edge recolored to the accent (#FF4F1F). Made from the
-// original by recoloring only the white band joined to the outside, so white inside the photo
-// stays white. Keep one edge once Ghazi decides, and delete the other files.
-const EDGES = {
-  white: [s480, s720, s960],
-  accent: [a480, a720, a960],
-} as const;
+const SRCSET = `${s480} 480w, ${s720} 720w, ${s960} 960w`;
 
-export function StickerImage({
-  className = '',
-  sizes,
-  edge = 'white',
-}: {
-  className?: string;
-  sizes: string;
-  edge?: keyof typeof EDGES;
-}) {
-  const [small, medium, large] = EDGES[edge];
+export function StickerImage({ className = '', sizes }: { className?: string; sizes: string }) {
   return (
     <img
-      src={medium}
-      srcSet={`${small} 480w, ${medium} 720w, ${large} 960w`}
+      src={s720}
+      srcSet={SRCSET}
       sizes={sizes}
       width={960}
       height={1048}

@@ -27,7 +27,7 @@ function HeroText() {
     // The headline is sized from this block's width, so its longer line always fits: two lines on
     // every screen, never more than 72px.
     <div className="@container">
-      <h1 className="text-[min(4.5rem,calc(100cqi/12))] font-bold leading-[1.25] whitespace-nowrap">
+      <h1 className="text-[min(4.5rem,calc(100cqi/11.6))] font-bold leading-[1.25] whitespace-nowrap">
         <span className="enter-line block" style={delay(0.08)}>
           {bidi(hero.greeting)}
         </span>
@@ -73,7 +73,7 @@ const Hero: React.FC = () => {
         <figure className="enter-rise mx-auto w-full max-w-[460px] px-3" style={delay(0.5)}>
           <div className="relative">
             <div ref={drift} className="sticker-drift">
-              <StickerImage edge="accent" sizes="(min-width: 1024px) 460px, 90vw" className="block h-auto w-full -rotate-2" />
+              <StickerImage sizes="(min-width: 1024px) 460px, 90vw" className="block h-auto w-full -rotate-2" />
             </div>
             {/* Around the sticker itself, not the image's empty margin: it covers x 12–100% and
                 y 0–86% of the image (physical sides, like the image). */}
