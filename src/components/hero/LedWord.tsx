@@ -11,11 +11,6 @@ type Props = {
   word: string;
   /** When the dots start lighting up, in seconds. */
   delay?: number;
-  /**
-   * 'dots': the word stays in LED dots.
-   * 'settle': the dots light up as an entrance, then give way to the word as plain text.
-   */
-  mode?: 'dots' | 'settle';
 };
 
 function Dots({ grid, delay }: { grid: string[]; delay: number }) {
@@ -45,28 +40,11 @@ function Dots({ grid, delay }: { grid: string[]; delay: number }) {
  * A word in the accent color, drawn as LED dots. Screen readers always get the real word.
  * Without a bitmap for the word, it is plain text in the same color.
  */
-export default function LedWord({ word, delay = 0, mode = 'dots' }: Props) {
+export default function LedWord({ word, delay = 0 }: Props) {
   const led = LED_WORDS[word];
   if (!led) return <span className="text-accent-text">{bidi(word)}</span>;
   const rows = led.grid.length;
   const cols = led.grid[0].length;
-
-  if (mode === 'settle') {
-    // The text sets the size; the dots cover it, scaled to its width, and fade once lit.
-    const settle = delay + cols * 0.018 + 0.5;
-    return (
-      <span className="relative inline-block text-accent-text" style={{ '--settle': `${settle}s` } as React.CSSProperties}>
-        <span className="led-settle-text">{bidi(word)}</span>
-        <span
-          aria-hidden="true"
-          className="led-settle-dots absolute inset-x-0 top-1/2 -translate-y-[45%]"
-          style={{ aspectRatio: `${cols} / ${rows}` }}
-        >
-          <Dots grid={led.grid} delay={delay} />
-        </span>
-      </span>
-    );
-  }
 
   return (
     <span

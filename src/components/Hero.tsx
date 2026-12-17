@@ -9,12 +9,6 @@ const { hero } = content;
 // The interactive keyboard that sat beside the headline is parked in
 // src/components/parked/KeyboardHero.tsx until it gets an idea and a place of its own.
 
-// UNDER REVIEW: two designs for the sticker and two treatments for the LED word. In development,
-// compare them with ?hero=poster|paper and ?led=dots|settle. Remove the switch once Ghazi picks.
-const params = import.meta.env.DEV ? new URLSearchParams(window.location.search) : null;
-const DESIGN: 'poster' | 'paper' = params?.get('hero') === 'paper' ? 'paper' : 'poster';
-const LED: 'dots' | 'settle' = params?.get('led') === 'settle' ? 'settle' : 'dots';
-
 const delay = (s: number) => ({ '--delay': `${s}s` }) as React.CSSProperties;
 
 function HeroText() {
@@ -41,7 +35,7 @@ function HeroText() {
           {bidi(before)}
           {after !== null && (
             <>
-              <LedWord word={hero.ledWord} delay={0.55} mode={LED} />
+              <LedWord word={hero.ledWord} delay={0.55} />
               {bidi(after)}
             </>
           )}
@@ -65,36 +59,8 @@ function HeroText() {
   );
 }
 
-/**
- * A. Poster panel: an accent block runs from under the header to the screen's edge, and the
- * sticker's two cut edges sit exactly on the block's top and inner edges. On phones the block
- * comes first, full width, under the header. The sticker does not drift: that would pull its cut
- * edges off the block's.
- */
-function PosterHero() {
-  return (
-    <section
-      id="about"
-      className="relative isolate flex flex-col overflow-hidden bg-paper text-ink lg:grid lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[minmax(0,1fr)_44vw]"
-    >
-      <div className="px-gutter pb-20 pt-10 lg:self-center sm:pb-24 lg:py-16 lg:ps-[max(var(--spacing-gutter),calc((100vw-72rem)/2+var(--spacing-gutter)))] lg:pe-14">
-        <HeroText />
-      </div>
-
-      <div className="relative order-first h-[min(100vw,560px)] bg-accent lg:order-none lg:h-auto">
-        {/* Physical top and right on purpose: they are the sticker's cut edges in the image. */}
-        <StickerImage
-          sizes="(min-width: 1024px) 44vw, 92vw"
-          className="enter-fade absolute right-0 top-0 h-full w-[92%] object-contain object-right-top lg:w-full"
-        />
-        <Caption className="absolute bottom-5 end-gutter text-on-accent" />
-      </div>
-    </section>
-  );
-}
-
-/** B. Sticker on paper: the sticker sits on the page at a slight tilt, inside straight crop marks. */
-function PaperHero() {
+/** The sticker sits on the page at a slight tilt, inside straight crop marks, beside the text. */
+const Hero: React.FC = () => {
   const drift = useDrift<HTMLDivElement>();
   return (
     <section
@@ -107,7 +73,7 @@ function PaperHero() {
         <figure className="enter-rise mx-auto w-full max-w-[460px] px-3" style={delay(0.5)}>
           <div className="relative">
             <div ref={drift} className="sticker-drift">
-              <StickerImage sizes="(min-width: 1024px) 460px, 90vw" className="block h-auto w-full -rotate-2" />
+              <StickerImage edge="accent" sizes="(min-width: 1024px) 460px, 90vw" className="block h-auto w-full -rotate-2" />
             </div>
             {/* Around the sticker itself, not the image's empty margin: it covers x 12–100% and
                 y 0–86% of the image (physical sides, like the image). */}
@@ -122,8 +88,6 @@ function PaperHero() {
       </div>
     </section>
   );
-}
-
-const Hero: React.FC = () => (DESIGN === 'paper' ? <PaperHero /> : <PosterHero />);
+};
 
 export default Hero;
