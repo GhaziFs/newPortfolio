@@ -1,13 +1,20 @@
 import React from 'react';
 import { content } from '../content';
 import { bidi } from '../lib/bidi';
-import LedWord from './hero/LedWord';
+import AccentWord, { type AccentStyle } from './hero/AccentWord';
 import { Caption, CropMarks, StickerImage, useDrift } from './hero/Sticker';
 
 const { hero } = content;
 
 // The interactive keyboard that sat beside the headline is parked in
 // src/components/parked/KeyboardHero.tsx until it gets an idea and a place of its own.
+
+// UNDER REVIEW: the style of the highlighted word, switched in development with ?word=...
+const WORD_STYLES: AccentStyle[] = ['label', 'print', 'underline', 'plain', 'led'];
+const asked = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('word') : null;
+const WORD_STYLE = WORD_STYLES.find((s) => s === asked) ?? 'label';
+// The headline's longer line, in em, with the word in that style (the label adds its padding).
+const LINE_EM = WORD_STYLE === 'label' ? 12.2 : 11.6;
 
 const delay = (s: number) => ({ '--delay': `${s}s` }) as React.CSSProperties;
 
@@ -27,7 +34,7 @@ function HeroText() {
     // The headline is sized from this block's width, so its longer line always fits: two lines on
     // every screen, never more than 72px.
     <div className="@container">
-      <h1 className="text-[min(4.5rem,calc(100cqi/11.6))] font-bold leading-[1.25] whitespace-nowrap">
+      <h1 className="font-bold leading-[1.25] whitespace-nowrap" style={{ fontSize: `min(4.5rem, calc(100cqi / ${LINE_EM}))` }}>
         <span className="enter-line block" style={delay(0.08)}>
           {bidi(hero.greeting)}
         </span>
@@ -35,7 +42,7 @@ function HeroText() {
           {bidi(before)}
           {after !== null && (
             <>
-              <LedWord word={hero.ledWord} delay={0.55} />
+              <AccentWord word={hero.ledWord} style={WORD_STYLE} />
               {bidi(after)}
             </>
           )}

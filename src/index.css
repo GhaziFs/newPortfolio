@@ -246,6 +246,23 @@
   .led-dot {
     animation: led-on 0.24s var(--ease-out-soft) var(--delay, 0s) both;
   }
+  /* A headline word in accent over an offset copy of itself in ink halftone dots (AccentWord). */
+  .word-print {
+    position: relative;
+    isolation: isolate;
+  }
+  .word-print::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    translate: 0.07em 0.08em;
+    color: transparent;
+    background-image: radial-gradient(circle, var(--color-ink) 40%, transparent 44%);
+    background-size: 0.11em 0.11em;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
   /* The hero sticker drifting with the mouse (set from Sticker.tsx). */
   .sticker-drift {
     transition: translate var(--duration-slow) var(--ease-out-soft);
