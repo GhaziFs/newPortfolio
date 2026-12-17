@@ -46,6 +46,9 @@ const Header: React.FC = () => {
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
+              // After a mouse click, let go of focus: otherwise the next key press (an arrow to
+              // scroll, say) shows the focus ring around the keycap. Keyboard users keep it.
+              if (e.detail > 0) e.currentTarget.blur();
             }}
             className="flex items-center rounded-key focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
           >

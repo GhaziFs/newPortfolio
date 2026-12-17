@@ -240,29 +240,44 @@
   .enter-rise {
     animation: enter-rise 0.72s var(--ease-out-soft) var(--delay, 0s) both;
   }
+  .enter-fade {
+    animation: led-on 0.9s var(--ease-out-soft) var(--delay, 0.3s) both;
+  }
   .enter-key {
     animation: enter-key 0.76s var(--ease-out-soft) var(--delay, 0s) both;
   }
   .led-dot {
     animation: led-on 0.24s var(--ease-out-soft) var(--delay, 0s) both;
   }
-  /* The hero photo drifting with the mouse (set from Portrait.tsx). */
-  .portrait-layer {
+  /* The LED word in 'settle' mode: once lit, the dots fade and the plain word takes their place. */
+  .led-settle-text {
+    animation: led-on var(--duration-slow) var(--ease-out-soft) var(--settle, 0s) both;
+  }
+  .led-settle-dots {
+    animation: led-off var(--duration-slow) var(--ease-out-soft) var(--settle, 0s) both;
+  }
+  /* The hero sticker drifting with the mouse (set from Sticker.tsx). */
+  .sticker-drift {
     transition: translate var(--duration-slow) var(--ease-out-soft);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .keycap-face,
     .key-button,
-    .portrait-layer {
+    .sticker-drift {
       transition: none;
       translate: none !important;
     }
     .enter-line,
     .enter-rise,
+    .enter-fade,
     .enter-key,
-    .led-dot {
+    .led-dot,
+    .led-settle-text {
       animation: none;
+    }
+    .led-settle-dots {
+      display: none;
     }
   }
 }
@@ -301,6 +316,16 @@
     scale: none;
   }
 }
+@keyframes led-off {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @keyframes led-on {
   from {
     opacity: 0;

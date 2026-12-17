@@ -1,35 +1,29 @@
-// LED dot bitmaps for words set in Readex Pro Bold, made with the dev page dev/led/
-// (http://localhost:3000/dev/led/?word=...&rows=14). The browser shapes the Arabic, so the letters
-// stay joined; each grid cell becomes a dot when enough of it is covered by ink.
-// Rows run top to bottom, columns left to right as seen on screen.
+// LED dot bitmaps for words in the headline, drawn by hand like a dot-matrix sign: strokes one dot
+// thick, joined on the baseline, each letter keeping what tells it apart (the three dots of ش, the
+// V and single dot of medial غ). Made by hand because a word sampled from the font at this few
+// rows breaks its letters apart, and more rows make the dots too small to read on a phone.
+// The dev page dev/led/ can still sample a word from the font as a starting point.
+// Rows run top to bottom, columns left to right as seen on screen. '#' is a dot.
 export type LedBitmap = {
-  rows: number;
-  cols: number;
   grid: string[];
-  /** Row where the text baseline falls, to line the dots up with the words around them. */
+  /** Rows from the top to the text baseline (the bottom edge of the baseline row of dots). */
   baselineRow: number;
 };
 
 export const LED_WORDS: Record<string, LedBitmap> = {
+  // ف · و · غ · ش, left to right. Baseline on row 7; و's tail drops below it.
   شغوف: {
-    rows: 14,
-    cols: 40,
-    baselineRow: 11.14,
     grid: [
-      '0000000001100000000000000000000000000000',
-      '0000000001100000000000000000000000000000',
-      '0000000000000000000000001100000000110000',
-      '0000000000000000000000001100000000110000',
-      '0000000011110000000000000000000001111000',
-      '0000000111111000000000011110000001011000',
-      '1100000110011001111000111111000000000110',
-      '1100000111111001111100110111001101110111',
-      '1100000011111011101100110111001101100011',
-      '1111111111111001111111111111111111111111',
-      '0111111111111001111111111111111111111110',
-      '0000000000000000011100000000000000000000',
-      '0000000000000011111000000000000000000000',
-      '0000000000000011110000000000000000000000',
+      '........................#..',
+      '.....#...........#.........',
+      '.......................#.#.',
+      '.....##....##..#...#.......',
+      '....#..#..#..#..#.#...#.#.#',
+      '#...#..#..#..#...#....#.#.#',
+      '.#######...################',
+      '............#..............',
+      '..........##...............',
     ],
+    baselineRow: 7,
   },
 };
