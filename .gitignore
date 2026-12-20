@@ -30,3 +30,6 @@ dist-ssr
 
 # Source font files: only WOFF2 is committed
 *.otf
+
+# Private content notes: the repository is public.
+CONTENT-REVIEW.md
