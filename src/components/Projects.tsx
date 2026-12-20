@@ -120,16 +120,22 @@ const OPEN_MS = 1800;
 // Closing (scrolling up) follows the scroll instead; see `gather` below.
 const TURN = 50; // px the scroll must go the other way to count as a change of direction
 const JUMP_SPEED = 5; // px per ms: faster than this is a jump (a header link, Home), not reading
-const CATCH = 0.8; // a project is caught when its middle passes this far down the screen...
-const CATCH_SPAN = 0.42; // ...and reaches the pile over this much of the screen's height of scroll
-// (longer than the space between two rows, so something is always on its way)
+// The closing has a zone of its own, above the projects: it starts when the first row's top comes
+// down past ZONE_START of the screen. Below that the visitor is browsing and nothing moves.
+const ZONE_START = 0.5;
+const ZONE_MIN = 0.5; // the zone's least length, in screens, so the closing is never abrupt
+const GATHER_END = 0.78; // by this much of the closing every project is in the pile...
+const GATHER_FLY = 0.5; // ...each taking this much of it on its way, one after another
+const MERGE_END = 0.92; // then the pile goes into the file, and the lid closes over the rest
 const PILE = 0.62; // where the pile waits on the screen until the file comes down to it
-const MERGE = 0.12; // the last part of the closing, where the pile goes into the file
 const GRID_ID = 'projects-grid';
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+/** How far v is from a to b, 0 to 1. */
+const between = (v: number, a: number, b: number) => clamp((v - a) / (b - a));
+/** A gentle curve: a steep one would throw a project across the screen on one turn of the wheel. */
+const easeInOut = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;
 
 /** Where things are on the page, measured once (and again when the layout changes). */
 type Layout = {
@@ -141,8 +147,9 @@ type Layout = {
   fileTop: number;
   fileH: number;
   sectionTop: number;
-  gridTop: number;
-  gridBottom: number;
+  /** Top of the first row, and the height of a project. */
+  rowTop: number;
+  itemH: number;
   /** Middle of each project's place, as page coordinates. */
   places: { x: number; y: number }[];
 };
@@ -151,9 +158,9 @@ type Mode = 'closed' | 'opening' | 'open' | 'gather';
 
 /**
  * The work, as one big file that holds every project. Scrolling down to it opens it by itself: the
- * lid, then the projects fly out to their places one after another. Scrolling back up gathers them
- * back, step by step with the scroll: they gather into a pile that follows the file as it comes
- * near, and go into it as the visitor reaches the top of the section, when the lid closes. A click
+ * lid, then the projects fly out to their places one after another. While the visitor browses the
+ * rows, up or down, they stay still. Scrolling up past the first row gathers them back, step by step
+ * with the scroll: into a pile under the file, then into the file, and the lid closes. A click
  * on the closed file opens it; nothing but scrolling closes it. The page never scrolls by itself.
  * Every project is in the page all along; with reduced motion the file is always open.
  */
@@ -185,13 +192,10 @@ const Projects: React.FC = () => {
     let last = 0;
     let raf = 0;
     let drawQueued = 0;
-    // The gathering runs from the scroll position where it began (s1, everything in place) to
-    // the one where the section's top reaches the header (s0, everything in the file).
+    // The gathering runs from the scroll position where it began (s1, everything in place) up to
+    // s0 (everything in the file).
     let s1 = 0;
     let s0 = 0;
-    // Where projects are caught on the screen: CATCH of it, or higher if the lowest project on the
-    // screen was above that when the gathering began, so something moves from the first step up.
-    let catchY = 0;
     // Scroll direction, which turns only after TURN px the other way.
     let direction: 'down' | 'up' = 'down';
     let turnFrom = window.scrollY;
@@ -212,7 +216,6 @@ const Projects: React.FC = () => {
       const s = window.scrollY;
       const c = cover.current!.getBoundingClientRect();
       const g = list().map((li) => li.getBoundingClientRect());
-      const grid = document.getElementById(GRID_ID)!.getBoundingClientRect();
       L = {
         header: document.querySelector('header')?.getBoundingClientRect().height ?? 0,
         vh: window.innerHeight,
@@ -221,8 +224,8 @@ const Projects: React.FC = () => {
         fileTop: c.top + s,
         fileH: c.height,
         sectionTop: stage.current!.getBoundingClientRect().top + s,
-        gridTop: grid.top + s,
-        gridBottom: grid.bottom + s,
+        rowTop: g[0].top + s,
+        itemH: g[0].height,
         places: g.map((r) => ({ x: r.left + r.width / 2, y: r.top + s + r.height / 2 })),
       };
     };
@@ -267,50 +270,40 @@ const Projects: React.FC = () => {
       setMoving(moving);
     };
 
-    // The gathering at scroll position s. Each project is caught when its middle passes catchY on
-    // its way down (or at once if it was already below that), and goes to
-    // a pile at PILE of the screen, under the file's column. The pile rises to meet the file as the
-    // file comes into view, and in the last MERGE goes into it as the lid closes.
+    // The gathering at scroll position s. The last project goes first and the first row last, each
+    // to a pile under the file; those below the screen come up from its bottom edge. The pile waits
+    // at PILE of the screen until the file comes down to it, then goes ahead of the file, and at
+    // the end goes into it as the lid closes.
     // Nothing is measured here: only the scroll position is read.
     const gather = (s: number) => {
-      const w = clamp((s - s0) / (s1 - s0)); // 1 where it began, 0 at the top of the section
+      const q = clamp((s1 - s) / (s1 - s0)); // 0 where it began, 1 when the file is closed
       const n = L.places.length;
+      const step = (GATHER_END - GATHER_FLY) / Math.max(1, n - 1);
       const fileY = L.fy - s;
-      // The pile waits on the screen while the file is out of sight above, and rises to meet it as
-      // it comes down into view (if the file is already lower than the pile, the pile is on it).
-      const dockY = L.header + (L.vh - L.header) * PILE;
-      const fromY = L.header - L.fileH * 0.5;
-      const pileY = dockY + (fileY - dockY) * clamp((fileY - fromY) / (dockY - fromY));
-      const span = L.vh * CATCH_SPAN;
       const pileScale = L.vh > 700 && window.innerWidth >= 640 ? 0.5 : 0.6;
-      const m = clamp((MERGE - w) / MERGE);
-      const forced = clamp((0.4 - w) / 0.25); // everyone is in the pile before the merge
-      setLid(clamp(w / 0.06));
-      let moving = false;
+      const half = (L.itemH * pileScale) / 2;
+      const dockY = L.header + (L.vh - L.header) * PILE;
+      const pileY = Math.min(Math.max(dockY, L.fileTop + L.fileH - s + half + 48), L.vh - half - 16);
+      const m = easeInOut(between(q, GATHER_END, MERGE_END));
+      setLid(1 - between(q, MERGE_END - 0.04, 1));
       L.places.forEach((pl, i) => {
-        const y = pl.y - s; // where its place is on the screen now
-        const g = Math.max(clamp((y - Math.max(catchY, pl.y - s1)) / span), forced);
-        if (g <= 0 && m <= 0) {
+        const k = n - 1 - i; // its turn, and its place in the pile from the bottom
+        const g = between(q, k * step, k * step + GATHER_FLY);
+        if (g <= 0) {
           stack(i, false);
           return put(i, '', 1, false);
         }
         const e = easeInOut(g);
         stack(i, true, e > 0.5);
-        // In the pile: the first caught at the bottom, each next one a little higher and tilted.
-        const k = n - 1 - i;
-        const tx = L.fx + (k % 2 ? 6 : -6);
-        const ty = pileY - (k % 6) * 7;
-        let X = pl.x + (tx - pl.x) * e;
-        let Y = y + (ty - y) * e;
-        let scale = 1 + (pileScale - 1) * e;
-        X += (L.fx - X) * m;
-        Y += (fileY - Y) * m;
-        scale *= 1 + (0.28 / pileScale - 1) * m;
+        const y = pl.y - s; // where its place is on the screen now
+        const from = Math.min(y, L.vh + L.itemH / 2 + 16); // just out of sight, if it is further down
+        const X = pl.x + (L.fx + (k % 2 ? 6 : -6) - pl.x) * e;
+        const Y = from + (pileY - (k % 6) * 7 - from) * e;
+        const scale = (1 + (pileScale - 1) * e) * (1 + (0.28 / pileScale - 1) * m);
         const rot = (k % 2 ? 1 : -1) * (3 + (k % 3) * 2) * e;
-        put(i, `translate3d(${X - pl.x}px, ${Y - y}px, 0) scale(${scale}) rotate(${rot}deg)`, 1 - clamp((m - 0.5) / 0.5), true);
-        moving = true;
+        put(i, `translate3d(${X + (L.fx - X) * m - pl.x}px, ${Y + (fileY - Y) * m - y}px, 0) scale(${scale}) rotate(${rot}deg)`, 1 - between(m, 0.7, 1), true);
       });
-      setMoving(moving);
+      setMoving(q > 0);
     };
 
     // While gathering, projects on their way are drawn over those still in place, and those past
@@ -322,14 +315,12 @@ const Projects: React.FC = () => {
       f.style.position = caught ? 'relative' : '';
       f.style.zIndex = z;
     };
-    const stackOrder = (on: boolean) => {
-      if (!on) L.places.forEach((_, i) => stack(i, false));
-    };
+    const unstack = () => L.places.forEach((_, i) => stack(i, false));
 
     const setOpenNow = () => {
       cancelAnimationFrame(raf);
       raf = 0;
-      if (mode === 'gather') stackOrder(false);
+      if (mode === 'gather') unstack();
       mode = 'open';
       progress = 1;
       drawOpening(1);
@@ -338,7 +329,7 @@ const Projects: React.FC = () => {
     const setClosedNow = () => {
       cancelAnimationFrame(raf);
       raf = 0;
-      if (mode === 'gather') stackOrder(false);
+      if (mode === 'gather') unstack();
       mode = 'closed';
       progress = 0;
       drawOpening(0);
@@ -365,15 +356,18 @@ const Projects: React.FC = () => {
       if (!raf) raf = requestAnimationFrame(tick);
     };
 
+    /** The scroll position where the closing zone starts: above it, closing; below it, browsing. */
+    const zoneStart = () => L.rowTop - L.vh * ZONE_START;
+
     const startGather = (s: number) => {
       measure();
       mode = 'gather';
-      s1 = s;
-      // It ends where the section's top reaches the header, and lasts at least half a screen.
-      s0 = Math.min(L.sectionTop - L.header, s1 - L.vh * 0.5);
-      const onScreen = L.places.map((p) => p.y - s).filter((y) => y > L.header && y < L.vh);
-      catchY = Math.min(L.header + (L.vh - L.header) * CATCH, onScreen.length ? Math.max(...onScreen) : Infinity);
-      stackOrder(true);
+      s1 = Math.min(s, zoneStart());
+      // It ends at the top of the section. Where that is too close (beside the heading, the file
+      // leaves the first row near the top), it goes on above it, while the file is on the screen.
+      const end = Math.min(L.sectionTop - L.header, s1 - L.vh * ZONE_MIN);
+      s0 = Math.min(Math.max(end, L.fileTop + L.fileH - L.vh), s1 - 120);
+      gather(s);
     };
 
     const onScroll = () => {
@@ -417,16 +411,15 @@ const Projects: React.FC = () => {
         measuredAt = now;
       }
       const fileMid = L.fileTop + L.fileH / 2 - s;
-      const inSection = L.gridTop - s < L.vh && L.gridBottom - s > 0;
       if (mode === 'closed') {
         if (direction === 'down' && fileMid < L.vh * 0.75) startOpening();
       } else if (mode === 'open') {
-        if (direction === 'up' && inSection) startGather(s);
         // Left upward some other way (before the opening ended, say): ready to open again.
-        else if (L.fileTop - s > L.vh) setClosedNow();
+        if (L.fileTop - s > L.vh) setClosedNow();
+        else if (direction === 'up' && s < zoneStart()) startGather(s);
       } else if (mode === 'gather') {
         if (s >= s1) {
-          stackOrder(false);
+          unstack();
           mode = 'open';
           drawOpening(1);
           announce(true);
