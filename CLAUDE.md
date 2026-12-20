@@ -52,11 +52,10 @@
 - `src/index.css`: الخطوط وكل الـ design tokens للوضعين (`@theme`)، وحركة الكيكاب والأزرار. ألوان Tailwind 3 القديمة فيه للأقسام الحالية فقط حتى إعادة التصميم.
 - `src/assets/brand/`: الشعار المختصر (`gs-logo.svg`) والأيقونة (`favicon.svg`)، وطبقتا الكيكاب لكل وضع (`keycap-*-base.webp` و`keycap-*-face.webp`)، ووجه المفتاح الفارغ (`keycap-blank-*-face.webp`)
 - `src/components/brand/`: الكيكاب (`Keycap`، ومعه `KeyLayers` لأي مفتاح) والشعار المختصر (`LogoMark`) وزر الوضع (`ThemeToggle`)
-- `src/components/hero/`: الكلمة المميزة في العنوان (`HighlightWord`)، وملصق غازي (`Sticker`)
-- `src/components/makkah/`: خريطة العالم (`WorldMap`، ونقاطها المولّدة في `worldDots.ts`) والأختام (`Stamps`) لقسم «من مكة» (`src/components/Makkah.tsx`). صوره في `src/assets/makkah/`.
+- `src/components/hero/`: الكلمة المميزة في العنوان (`HighlightWord`)، والملصق (`Sticker`) الذي يستخدمه أيضاً قسم «من مكة» (`src/components/Makkah.tsx`)
 - `src/components/projects/`: الملف الكبير (`FileCover`) ومجلد المشروع الزجاجي (`ProjectFolder`). الفتح التلقائي والإغلاق مع التمرير في `src/components/Projects.tsx`. نسخ WebP من شعارات المشاريع في `src/assets/projects/`، والأصول في `src/assets/` كما هي.
 - `src/components/parked/`: مكوّنات **مؤجلة** لا تظهر في الصفحة، ولا تُحذف. فيها `KeyboardHero.tsx`: المفاتيح التفاعلية (G/S وتصميم وتطوير وتجربة). نصوصها في `content.hero.keys`، وأنماطها في `src/index.css` (`.hero-key` و`.enter-key`).
-- `brand-source/`: الصورتان الكاملتان للكيكاب (`keycap-light.png` و`keycap-dark.png`)، مصدر الأيقونات، و`makkah.py` الذي يولّد صور قسم «من مكة» ونقاط خريطته. خارج `src/` حتى لا تدخلا في البناء.
+- `brand-source/`: الصورتان الكاملتان للكيكاب (`keycap-light.png` و`keycap-dark.png`)، مصدر الأيقونات، و`makkah.py` الذي يصنع نسخ ملصق قسم «من مكة». خارج `src/` حتى لا تدخلا في البناء.
 - `src/lib/`: `bidi.tsx` للنص المختلط، و`theme.ts` للوضع الداكن
 - `src/types.ts`: الأنواع المشتركة
 - `dev/`: صفحات للتطوير فقط، لا تدخل في النسخة المنشورة. تُفتح عبر خادم التطوير، وليس كملف مباشرة. فيها دليل الهوية: `http://localhost:3000/dev/brand/`.

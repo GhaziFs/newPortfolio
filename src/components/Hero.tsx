@@ -2,7 +2,10 @@ import React from 'react';
 import { content } from '../content';
 import { bidi } from '../lib/bidi';
 import HighlightWord from './hero/HighlightWord';
-import { Caption, CropMarks, StickerImage, useDrift } from './hero/Sticker';
+import Sticker from './hero/Sticker';
+import s480 from '../assets/sticker/ghazi-sticker-480.webp';
+import s720 from '../assets/sticker/ghazi-sticker-720.webp';
+import s960 from '../assets/sticker/ghazi-sticker-960.webp';
 
 const { hero } = content;
 
@@ -61,7 +64,6 @@ function HeroText() {
 
 /** The sticker sits on the page at a slight tilt, inside straight crop marks, beside the text. */
 const Hero: React.FC = () => {
-  const drift = useDrift<HTMLDivElement>();
   return (
     <section
       id="about"
@@ -70,21 +72,16 @@ const Hero: React.FC = () => {
       <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-gutter lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <HeroText />
 
-        <figure className="enter-rise mx-auto w-full max-w-[460px] px-3" style={delay(0.5)}>
-          <div className="relative">
-            <div ref={drift} className="sticker-drift">
-              <StickerImage sizes="(min-width: 1024px) 460px, 90vw" className="block h-auto w-full -rotate-2" />
-            </div>
-            {/* Around the sticker itself, not the image's empty margin: it covers x 12–100% and
-                y 0–86% of the image (physical sides, like the image). */}
-            <CropMarks className="right-[-12px] top-[-12px] h-[calc(86%+24px)] w-[calc(88%+24px)]" />
-          </div>
-          {/* Pulled up over the image's empty bottom margin (about 15% of its width) to sit just
-              under the crop marks, and centered on the sticker, not on the image. */}
-          <figcaption className="pl-[12%]" style={{ marginTop: 'calc(-15% + 1.25rem)' }}>
-            <Caption className="text-center text-muted" />
-          </figcaption>
-        </figure>
+        <Sticker
+          images={[s480, s720, s960]}
+          alt={hero.photoAlt}
+          caption={hero.photoCaption}
+          tilt="-rotate-2"
+          covers={86}
+          priority
+          className="enter-rise"
+          style={delay(0.5)}
+        />
       </div>
     </section>
   );

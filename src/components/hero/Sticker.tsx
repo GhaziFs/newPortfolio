@@ -1,38 +1,11 @@
 import React, { useEffect, useRef } from 'react';
-import { content } from '../../content';
 import { bidi } from '../../lib/bidi';
-import s480 from '../../assets/sticker/ghazi-sticker-480.webp';
-import s720 from '../../assets/sticker/ghazi-sticker-720.webp';
-import s960 from '../../assets/sticker/ghazi-sticker-960.webp';
-
-// Ghazi as a halftone sticker on a transparent background, its zigzag edge in the accent color
-// (recolored from the white edge of gs-brand/ghazi-sticker.png: only the white band joined to the
-// outside, so white inside the photo stays white). Its top and right edges are cut straight on
-// purpose (the image is 960 x 1048, the sticker reaches x 960 and y 0).
-
-const SRCSET = `${s480} 480w, ${s720} 720w, ${s960} 960w`;
-
-export function StickerImage({ className = '', sizes }: { className?: string; sizes: string }) {
-  return (
-    <img
-      src={s720}
-      srcSet={SRCSET}
-      sizes={sizes}
-      width={960}
-      height={1048}
-      alt={content.hero.photoAlt}
-      fetchPriority="high"
-      draggable={false}
-      className={`select-none ${className}`}
-    />
-  );
-}
 
 /** How far the sticker drifts with the mouse, in px, at most. */
 const DRIFT = 6;
 
 /** Makes the element drift a few px against the mouse. Only with a mouse, never with reduced motion. */
-export function useDrift<T extends HTMLElement>() {
+function useDrift<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   useEffect(() => {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -57,9 +30,9 @@ export function useDrift<T extends HTMLElement>() {
 }
 
 /** Thin ink crop marks at the four corners of the parent, like a print proof. */
-export function CropMarks({ className = '' }: { className?: string }) {
+function CropMarks({ className, style }: { className: string; style: React.CSSProperties }) {
   return (
-    <div aria-hidden="true" className={`pointer-events-none absolute text-ink ${className}`}>
+    <div aria-hidden="true" className={`pointer-events-none absolute text-ink ${className}`} style={style}>
       <span className="absolute start-0 top-0 size-4 border-s border-t border-current" />
       <span className="absolute end-0 top-0 size-4 border-e border-t border-current" />
       <span className="absolute bottom-0 start-0 size-4 border-b border-s border-current" />
@@ -68,10 +41,56 @@ export function CropMarks({ className = '' }: { className?: string }) {
   );
 }
 
-export function Caption({ className = '' }: { className?: string }) {
+type StickerProps = {
+  /** The same image at 480, 720 and 960 px wide, all on a 960 x 1048 canvas. */
+  images: [string, string, string];
+  alt: string;
+  caption: string;
+  /** Its tilt, as a Tailwind class. */
+  tilt: string;
+  /** How much of the canvas' height the sticker covers, in percent. Below it the canvas is empty. */
+  covers: number;
+  /** For the first screen: load the image at once, before others. */
+  priority?: boolean;
+  className?: string;
+  style?: React.CSSProperties;
+};
+
+/**
+ * A halftone photo as a sticker on the page: tilted, inside straight crop marks, with a small label
+ * under it, drifting with the mouse. Its edge is the accent color (recolored from white, only the
+ * band that touches the outside), and its top and right edges are cut straight on purpose: on the
+ * canvas it covers x 12-100% and y from 0 (physical sides, like the image).
+ */
+export default function Sticker({ images, alt, caption, tilt, covers, priority, className = '', style }: StickerProps) {
+  const drift = useDrift<HTMLDivElement>();
   return (
-    <p dir="ltr" className={`font-mono text-label ${className}`}>
-      {bidi(content.hero.photoCaption)}
-    </p>
+    <figure className={`mx-auto w-full max-w-[460px] px-3 ${className}`} style={style}>
+      <div className="relative">
+        <div ref={drift} className="sticker-drift">
+          <img
+            src={images[1]}
+            srcSet={`${images[0]} 480w, ${images[1]} 720w, ${images[2]} 960w`}
+            sizes="(min-width: 1024px) 460px, 90vw"
+            width={960}
+            height={1048}
+            alt={alt}
+            fetchPriority={priority ? 'high' : undefined}
+            loading={priority ? undefined : 'lazy'}
+            draggable={false}
+            className={`block h-auto w-full select-none ${tilt}`}
+          />
+        </div>
+        {/* Around the sticker itself, not the image's empty margin. */}
+        <CropMarks className="right-[-12px] top-[-12px] w-[calc(88%+24px)]" style={{ height: `calc(${covers}% + 24px)` }} />
+      </div>
+      {/* Pulled up over the image's empty bottom margin to sit just under the crop marks, and
+          centered on the sticker, not on the image. Margins in % count from the width. */}
+      <figcaption className="pl-[12%]" style={{ marginTop: `calc(${(((covers - 100) * 1048) / 960).toFixed(1)}% + 1.25rem)` }}>
+        <p dir="ltr" className="text-center font-mono text-label text-muted">
+          {bidi(caption)}
+        </p>
+      </figcaption>
+    </figure>
   );
 }

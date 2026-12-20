@@ -1,17 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { content } from '../content';
 import { bidi } from '../lib/bidi';
-import Stamps from './makkah/Stamps';
-import WorldMap from './makkah/WorldMap';
-import s480 from '../assets/makkah/makkah-sticker-480.webp';
-import s720 from '../assets/makkah/makkah-sticker-720.webp';
-import s1024 from '../assets/makkah/makkah-sticker-1024.webp';
+import Sticker from './hero/Sticker';
+import s480 from '../assets/sticker/makkah-sticker-480.webp';
+import s720 from '../assets/sticker/makkah-sticker-720.webp';
+import s960 from '../assets/sticker/makkah-sticker-960.webp';
 
 const { makkah } = content;
 
-/** True from the first time the element comes into view. */
-function useSeen<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
+const delay = (s: number) => ({ '--delay': `${s}s` }) as React.CSSProperties;
+
+/** A block whose entrance (the hero's .enter-* classes) plays the first time it comes into view. */
+function EnterOnView({ className = '', children }: { className?: string; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -20,18 +21,22 @@ function useSeen<T extends HTMLElement>() {
         setSeen(true);
         observer.disconnect();
       },
-      { threshold: 0.4 },
+      { threshold: 0.3 },
     );
     observer.observe(ref.current!);
     return () => observer.disconnect();
   }, []);
-  return [ref, seen || undefined] as const;
+  return (
+    <div ref={ref} data-seen={seen || undefined} className={`enter-on-view ${className}`}>
+      {children}
+    </div>
+  );
 }
 
-function Paragraph({ text }: { text: string }) {
+function Paragraph({ text, style }: { text: string; style: React.CSSProperties }) {
   const [before, after] = text.split(makkah.highlight);
   return (
-    <p>
+    <p className="enter-rise" style={style}>
       {bidi(before)}
       {after !== undefined && (
         <>
@@ -44,61 +49,37 @@ function Paragraph({ text }: { text: string }) {
 }
 
 /**
- * Where Ghazi comes from: a poster panel, the hero's other side. The accent panel is on the right,
- * because the sticker's cut edges are its top and right ones: they meet the panel's top and the
- * edge of the screen. The sky behind the tower is transparent, so it takes the panel's color.
- * Phones: panel, text, map, stamps. Computers: the stamps move to the panel, under the sticker.
+ * Where Ghazi comes from: the hero mirrored, and calmer. The same sticker on the other side, tilted
+ * the other way, beside two paragraphs. Only as tall as its content.
  */
-const Makkah: React.FC = () => {
-  const [map, mapSeen] = useSeen<HTMLDivElement>();
-  const [stamps, stampsSeen] = useSeen<HTMLDivElement>();
-  return (
-    <section
-      id="makkah"
-      className="relative isolate overflow-hidden bg-paper text-ink lg:grid lg:grid-cols-[44%_minmax(0,1fr)] lg:grid-rows-[auto_1fr]"
-    >
-      <h2 className="sr-only">{bidi(makkah.title)}</h2>
-
-      {/* Physical right on purpose: the image's cut edge. The image is wider than the panel, as its
-          first 16% and its last 14% of height are empty. */}
-      <div className="hidden bg-accent lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:block" />
-      <div className="bg-accent lg:col-start-1 lg:row-start-1 lg:-mb-[12%]">
-        <img
-          src={s720}
-          srcSet={`${s480} 480w, ${s720} 720w, ${s1024} 1024w`}
-          sizes="(min-width: 1024px) min(48vw, 800px), 108vw"
-          width={1024}
-          height={1024}
-          alt={makkah.photoAlt}
-          loading="lazy"
-          draggable={false}
-          className="ml-auto h-auto w-[108%] max-w-[50rem] select-none"
-        />
-      </div>
-
-      <div className="px-gutter pt-14 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center lg:py-16 lg:ps-14 lg:pe-[max(var(--spacing-gutter),calc((100vw-72rem)/2+var(--spacing-gutter)))]">
-        <p dir="ltr" className="w-fit font-mono text-label text-muted">
+const Makkah: React.FC = () => (
+  <section id="makkah" className="relative isolate overflow-hidden bg-paper pb-20 pt-10 text-ink sm:pb-24 lg:py-20">
+    <h2 className="sr-only">{bidi(makkah.title)}</h2>
+    <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-gutter lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      <EnterOnView>
+        <p dir="ltr" className="enter-line w-fit font-mono text-label text-muted">
           {bidi(makkah.coordinates)}
         </p>
         <div className="mt-5 max-w-read space-y-5 text-body">
-          {makkah.paragraphs.map((text) => (
-            <Paragraph key={text} text={text} />
+          {makkah.paragraphs.map((text, i) => (
+            <Paragraph key={text} text={text} style={delay(0.15 + i * 0.1)} />
           ))}
         </div>
-        <div ref={map} data-seen={mapSeen} className="mt-10">
-          <WorldMap className="h-auto w-full" />
-        </div>
-      </div>
+      </EnterOnView>
 
-      <div
-        ref={stamps}
-        data-seen={stampsSeen}
-        className="px-gutter pb-20 pt-8 lg:col-start-1 lg:row-start-2 lg:self-center lg:py-8"
-      >
-        <Stamps />
-      </div>
-    </section>
-  );
-};
+      <EnterOnView className="lg:order-first">
+        <Sticker
+          images={[s480, s720, s960]}
+          alt={makkah.photoAlt}
+          caption={makkah.photoCaption}
+          tilt="rotate-2"
+          covers={82.5}
+          className="enter-rise"
+          style={delay(0.15)}
+        />
+      </EnterOnView>
+    </div>
+  </section>
+);
 
 export default Makkah;

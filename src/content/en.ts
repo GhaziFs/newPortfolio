@@ -62,12 +62,7 @@ export const en = {
     // Set in bold accent. It must appear in one of the paragraphs.
     highlight: 'From Makkah to the world',
     photoAlt: 'The Makkah clock tower seen through a dark stone arch',
-    stamps: {
-      hajj: 'Hajj',
-      makkah: 'Makkah organizations',
-      minhaj: 'Minhaj',
-      league: 'Muslim World League',
-    },
+    photoCaption: 'FIG. 02 — MAKKAH',
   },
   vision: {
     title: 'Vision',

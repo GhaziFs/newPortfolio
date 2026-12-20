@@ -66,12 +66,7 @@ export const ar: SiteContent = {
     // Set in bold accent. It must appear in one of the paragraphs.
     highlight: 'من مكة إلى العالم',
     photoAlt: 'برج الساعة في مكة من خلال قوس حجري معتم',
-    stamps: {
-      hajj: 'الحج',
-      makkah: 'جهات مكاوية',
-      minhaj: 'منهاج',
-      league: 'رابطة العالم الإسلامي',
-    },
+    photoCaption: 'FIG. 02 — MAKKAH',
   },
   vision: {
     title: 'الرؤية',
