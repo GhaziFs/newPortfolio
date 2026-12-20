@@ -119,17 +119,18 @@ const START = 0.1;
 const FLY = 0.32;
 const OPEN_MS = 1800; // the whole opening
 const CLOSE_MS = 1400; // the whole closing
+const TURN = 50; // px the scroll must go the other way to count as a change of direction
 const GRID_ID = 'projects-grid';
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
 /**
- * The work, as one big file that holds every project. It opens by itself when the visitor reaches
- * it: the lid, then the projects fly out to their places one after another. It closes the same way
- * backwards when the visitor scrolls back up and leaves it from the top; passed downwards, it stays
- * open. A click on the file opens or closes it. The page never scrolls by itself. Every project is
- * in the page all along; with reduced motion they sit in place and the file is always open.
+ * The work, as one big file that holds every project. Scrolling down to it opens it by itself: the
+ * lid, then the projects fly out to their places one after another. Scrolling back up through it
+ * closes it the same way backwards, in front of the visitor. Passed downwards, it stays open. A
+ * click on the closed file opens it; nothing but scrolling closes it. The page never scrolls by
+ * itself. Every project is in the page all along; with reduced motion the file is always open.
  */
 const Projects: React.FC = () => {
   const [open, setOpen] = useState<number | null>(null);
@@ -138,7 +139,7 @@ const Projects: React.FC = () => {
   const cover = useRef<HTMLDivElement>(null);
   const items = useRef<(HTMLLIElement | null)[]>([]);
   const flyers = useRef<(HTMLDivElement | null)[]>([]);
-  const engine = useRef<{ toggle: () => void; showNow: () => void }>({ toggle: () => {}, showNow: () => {} });
+  const engine = useRef<{ open: () => void; showNow: () => void }>({ open: () => {}, showNow: () => {} });
 
   // A tap or click anywhere outside the open folder closes it.
   useEffect(() => {
@@ -157,9 +158,10 @@ const Projects: React.FC = () => {
     let velocity = 0; // progress per ms, eased toward the speed of the current direction
     let last = 0;
     let raf = 0;
-    // Opens by itself only when armed: at first, and again each time it closed by leaving upward.
-    // A click that closes it disarms it, so it doesn't open again under the visitor's eyes.
-    let armed = true;
+    // The scroll direction, which only turns after TURN px the other way, so a visitor stopping at
+    // the edge, or nudging the page, doesn't set the file opening and closing.
+    let direction: 'down' | 'up' = 'down';
+    let turnFrom = window.scrollY;
 
     const setTarget = (t: number) => {
       target = t;
@@ -232,24 +234,35 @@ const Projects: React.FC = () => {
       raf = 0;
       progress = target = 1;
       velocity = 0;
-      armed = false;
       setFileOpen(true);
       draw();
     };
 
-    // Opens when the file's middle rises above 75% of the screen (or is already above it).
-    // Closes only when the whole file is back below the screen: further than where it opens, so a
-    // visitor stopping at the edge doesn't set it opening and closing.
+    const readDirection = () => {
+      const y = window.scrollY;
+      if (direction === 'down') {
+        if (y > turnFrom) turnFrom = y;
+        else if (y < turnFrom - TURN) [direction, turnFrom] = ['up', y];
+      } else if (y < turnFrom) turnFrom = y;
+      else if (y > turnFrom + TURN) [direction, turnFrom] = ['down', y];
+    };
+
+    // Scrolling down, it opens when the file's middle rises above 75% of the screen (or is already
+    // above it). Scrolling up, it closes once the whole file and the first row are on the screen,
+    // so the visitor sees the projects go back in. Should the visitor turn back before that and
+    // leave it upward, it closes once the file is below the screen, ready to open again.
     const check = () => {
       if (reduce.matches) return;
+      readDirection();
       const c = cover.current!.getBoundingClientRect();
       const vh = window.innerHeight;
-      if (armed && target === 0 && c.top + c.height / 2 < vh * 0.75) {
-        armed = false;
-        setTarget(1);
-      } else if (c.top > vh + 40) {
-        armed = true;
-        if (target === 1) setTarget(0);
+      if (target === 0) {
+        if (direction === 'down' && c.top + c.height / 2 < vh * 0.75) setTarget(1);
+      } else if (direction === 'up') {
+        const headerH = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
+        const row = items.current[0]!.getBoundingClientRect();
+        const inView = c.top >= headerH && row.top + row.height / 2 <= vh;
+        if (inView || c.top > vh) setTarget(0);
       }
     };
 
@@ -263,14 +276,14 @@ const Projects: React.FC = () => {
       progress = target = 0;
       setFileOpen(false);
       draw();
+      direction = 'down';
+      turnFrom = window.scrollY;
       check();
     };
 
     engine.current = {
-      toggle: () => {
-        if (reduce.matches) return;
-        if (target === 1) armed = false;
-        setTarget(target === 1 ? 0 : 1);
+      open: () => {
+        if (!reduce.matches && target === 0) setTarget(1);
       },
       showNow,
     };
@@ -309,7 +322,7 @@ const Projects: React.FC = () => {
               <p className="mt-3 max-w-read text-body text-muted">{bidi(projects.subtitle)}</p>
             </div>
             <div className="mt-12 lg:mt-0 lg:w-80 lg:shrink-0">
-              <FileCover count={projectsData.length} open={fileOpen} onClick={() => engine.current.toggle()} coverRef={cover} gridId={GRID_ID} />
+              <FileCover count={projectsData.length} open={fileOpen} onClick={() => engine.current.open()} coverRef={cover} gridId={GRID_ID} />
             </div>
           </div>
 

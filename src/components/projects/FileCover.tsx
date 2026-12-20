@@ -11,7 +11,7 @@ const countLabel = (n: number) =>
 
 type Props = {
   count: number;
-  /** Open, or opening: a click closes it. */
+  /** Open, or opening. Then it shows the count alone: only scrolling closes it. */
   open: boolean;
   onClick: () => void;
   /** The file's box, untransformed: the projects fly to and from its middle. */
@@ -58,12 +58,14 @@ export default function FileCover({ count, open, onClick, coverRef, gridId }: Pr
           className="file-cover-front absolute inset-x-0 top-[30%] bottom-0 flex cursor-pointer flex-col justify-end rounded-card border-2 border-ink bg-surface p-6 text-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
         >
           <span className="block text-h3 font-bold">{bidi(countLabel(count))}</span>
-          <span className="mt-1 inline-flex items-center gap-2 text-body font-medium text-accent-text">
-            {bidi(open ? file.close : file.open)}
-            <span aria-hidden="true" className="font-mono">
-              {open ? '↑' : '↓'}
+          {!open && (
+            <span className="mt-1 inline-flex items-center gap-2 text-body font-medium text-accent-text">
+              {bidi(file.open)}
+              <span aria-hidden="true" className="font-mono">
+                ↓
+              </span>
             </span>
-          </span>
+          )}
         </button>
       </div>
     </div>

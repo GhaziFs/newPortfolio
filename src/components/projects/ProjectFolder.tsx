@@ -98,7 +98,7 @@ export default function ProjectFolder({ project, index, open, onToggle, onOpen, 
           aria-expanded={open}
           aria-controls={sheetId}
           onClick={onToggle}
-          className="folder-front folder-glass absolute inset-x-0 z-20 top-[28%] bottom-0 isolate flex cursor-pointer flex-col rounded-card border-2 border-ink p-4 text-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
+          className="folder-front folder-glass absolute inset-x-0 z-20 top-[28%] bottom-0 flex cursor-pointer flex-col rounded-card border-2 border-ink p-4 text-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
         >
           <span className="grid flex-1 place-items-center">
             {/* The logo on a small sticker with a white cut edge. White logos get a dark sticker. */}
@@ -115,7 +115,7 @@ export default function ProjectFolder({ project, index, open, onToggle, onOpen, 
         {/* The sheet, in a frame that ends inside the folder, so its lower part never shows below
             it. The frame reaches far above, where the open sheet rises. */}
         <div className="pointer-events-none absolute z-10 inset-x-[6%] -top-[150%] bottom-[6%] overflow-hidden">
-        <div id={sheetId} data-theme="light" className="folder-sheet pointer-events-auto absolute inset-x-0 bottom-0 rounded-sm border-2 border-ink bg-surface px-5 pt-4 pb-8 text-ink">
+        <div id={sheetId} data-theme="light" className="folder-sheet folder-sheet-blur pointer-events-auto absolute inset-x-0 bottom-0 rounded-sm border-2 border-ink bg-surface px-5 pt-4 pb-8 text-ink">
           <p dir="ltr" aria-hidden="true" className="text-end font-mono text-label text-muted">
             {code}
           </p>

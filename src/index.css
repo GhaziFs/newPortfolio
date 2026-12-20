@@ -262,7 +262,9 @@
      Open, its bottom rises to just below the opened front, so all of it shows, however long. */
   .folder-sheet {
     translate: 0 max(0px, calc(100% - 71cqh));
-    transition: translate var(--duration-slow) var(--ease-out-soft);
+    transition:
+      translate var(--duration-slow) var(--ease-out-soft),
+      filter var(--duration-base) var(--ease-out-soft);
   }
   .folder-front {
     transform-origin: bottom;
@@ -277,65 +279,38 @@
   .folder[data-open] .folder-front {
     rotate: x -32deg;
   }
-  /* The glass front panel: the only glass in the identity (DESIGN.md). Clear glass with a light
-     tint, a frosted layer (::before, backdrop-filter) and an opaque layer (::after). While the
-     file opens or closes (data-moving on the stage, or data-flying on a folder still in the file),
-     the blur is off on every folder, landed ones included, and the opaque layer shows instead:
-     a blur kept on while anything moves is redrawn on every frame, which drops the frame rate
-     to a few per second. Opening a folder clears
-     the glass by fading both layers out, never by animating the blur itself. */
+  /* The glass front panel: the only glass in the identity (DESIGN.md). There is no
+     backdrop-filter: what is behind the glass is the folder's own sheet, so the sheet itself is
+     blurred (filter) while it is in the folder, and the glass is a see-through tint over it. The
+     blur is drawn once with the sheet and moves with the folder, so it stays on all the time,
+     while the file opens and closes too. Opening a folder takes the blur off the sheet and clears
+     the tint as the sheet slides up. */
+  .folder-sheet-blur {
+    filter: blur(4px);
+  }
   .folder-glass {
-    --glass-blur: 8px;
-    background: color-mix(in oklab, var(--color-surface) 8%, transparent);
-  }
-  @media (hover: none), (width < 40rem) {
-    .folder-glass {
-      --glass-blur: 5px;
-    }
-  }
-  .folder-glass::before,
-  .folder-glass::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    transition: opacity var(--duration-slow) var(--ease-out-soft);
-  }
-  .folder-glass::before {
-    background: color-mix(in oklab, var(--color-surface) 35%, transparent);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
-    backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
-  }
-  .folder-glass::after {
-    background: var(--color-surface);
-    opacity: 0;
+    background: color-mix(in oklab, var(--color-surface) 45%, transparent);
+    transition:
+      rotate var(--duration-slow) var(--ease-out-soft),
+      background-color var(--duration-base) var(--ease-out-soft);
   }
   /* In dark mode the paper behind is light and the name on the glass is light: darker glass. */
-  [data-theme='dark'] .folder-glass::before {
-    background: color-mix(in oklab, var(--color-surface) 68%, transparent);
+  [data-theme='dark'] .folder-glass {
+    background: color-mix(in oklab, var(--color-surface) 72%, transparent);
   }
-  [data-moving] .folder-glass::before,
-  [data-flying] .folder-glass::before {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    opacity: 0;
-    transition: none;
+  .folder[data-open] .folder-sheet-blur {
+    filter: none;
   }
-  [data-moving] .folder-glass::after,
-  [data-flying] .folder-glass::after {
-    opacity: 1;
-    transition: none;
-  }
-  .folder[data-open] .folder-glass::before,
-  .folder[data-open] .folder-glass::after {
-    opacity: 0;
+  .folder[data-open] .folder-glass {
+    background: color-mix(in oklab, var(--color-surface) 8%, transparent);
   }
   /* A mouse opens it on hover too. Touch screens open it with a tap only. */
   @media (hover: hover) and (pointer: fine) {
-    .folder:hover .folder-glass::before,
-    .folder:hover .folder-glass::after {
-      opacity: 0;
+    .folder:hover .folder-sheet-blur {
+      filter: none;
+    }
+    .folder:hover .folder-glass {
+      background: color-mix(in oklab, var(--color-surface) 8%, transparent);
     }
     .folder:hover {
       z-index: 20;
@@ -389,7 +364,8 @@
     }
     /* The folders still open and close, at once, without the slide. */
     .folder-sheet,
-    .folder-front {
+    .folder-front,
+    .folder-glass {
       transition: none;
     }
     .enter-line,
