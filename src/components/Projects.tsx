@@ -111,26 +111,51 @@ const projectsData: Project[] = [
   },
 ];
 
-// How the file opens. One progress (0 closed, 1 open) drives it all: the lid opens over the first
-// LID_END, then each project flies out in turn, taking FLY of the progress, the first at START.
-// The progress runs on its own in time, toward open or closed, and turns back from wherever it is.
+// Opening (scrolling down): one progress (0 closed, 1 open) runs in time. The lid opens over the
+// first LID_END, then each project flies out in turn, taking FLY of the progress, the first at START.
 const LID_END = 0.12;
 const START = 0.1;
 const FLY = 0.32;
-const OPEN_MS = 1800; // the whole opening
-const CLOSE_MS = 1400; // the whole closing
+const OPEN_MS = 1800;
+// Closing (scrolling up) follows the scroll instead; see `gather` below.
 const TURN = 50; // px the scroll must go the other way to count as a change of direction
+const JUMP_SPEED = 5; // px per ms: faster than this is a jump (a header link, Home), not reading
+const CATCH = 0.8; // a project is caught when its middle passes this far down the screen...
+const CATCH_SPAN = 0.42; // ...and reaches the pile over this much of the screen's height of scroll
+// (longer than the space between two rows, so something is always on its way)
+const PILE = 0.62; // where the pile waits on the screen until the file comes down to it
+const MERGE = 0.12; // the last part of the closing, where the pile goes into the file
 const GRID_ID = 'projects-grid';
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+
+/** Where things are on the page, measured once (and again when the layout changes). */
+type Layout = {
+  header: number;
+  vh: number;
+  /** Middle of the file, as page coordinates. */
+  fx: number;
+  fy: number;
+  fileTop: number;
+  fileH: number;
+  sectionTop: number;
+  gridTop: number;
+  gridBottom: number;
+  /** Middle of each project's place, as page coordinates. */
+  places: { x: number; y: number }[];
+};
+
+type Mode = 'closed' | 'opening' | 'open' | 'gather';
 
 /**
  * The work, as one big file that holds every project. Scrolling down to it opens it by itself: the
- * lid, then the projects fly out to their places one after another. Scrolling back up through it
- * closes it the same way backwards, in front of the visitor. Passed downwards, it stays open. A
- * click on the closed file opens it; nothing but scrolling closes it. The page never scrolls by
- * itself. Every project is in the page all along; with reduced motion the file is always open.
+ * lid, then the projects fly out to their places one after another. Scrolling back up gathers them
+ * back, step by step with the scroll: they gather into a pile that follows the file as it comes
+ * near, and go into it as the visitor reaches the top of the section, when the lid closes. A click
+ * on the closed file opens it; nothing but scrolling closes it. The page never scrolls by itself.
+ * Every project is in the page all along; with reduced motion the file is always open.
  */
 const Projects: React.FC = () => {
   const [open, setOpen] = useState<number | null>(null);
@@ -153,152 +178,309 @@ const Projects: React.FC = () => {
 
   useLayoutEffect(() => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    let progress = 0;
-    let target = 0;
-    let velocity = 0; // progress per ms, eased toward the speed of the current direction
+    const list = () => items.current.filter((li): li is HTMLLIElement => !!li);
+    let L: Layout;
+    let mode: Mode = 'closed';
+    let progress = 0; // of the opening
     let last = 0;
     let raf = 0;
-    // The scroll direction, which only turns after TURN px the other way, so a visitor stopping at
-    // the edge, or nudging the page, doesn't set the file opening and closing.
+    let drawQueued = 0;
+    // The gathering runs from the scroll position where it began (s1, everything in place) to
+    // the one where the section's top reaches the header (s0, everything in the file).
+    let s1 = 0;
+    let s0 = 0;
+    // Where projects are caught on the screen: CATCH of it, or higher if the lowest project on the
+    // screen was above that when the gathering began, so something moves from the first step up.
+    let catchY = 0;
+    // Scroll direction, which turns only after TURN px the other way.
     let direction: 'down' | 'up' = 'down';
     let turnFrom = window.scrollY;
+    // Recent scroll positions, to tell a jump from reading: the speed is taken over at least
+    // 60 ms, since two scroll events can come a millisecond apart.
+    let trail: { t: number; y: number }[] = [];
+    let measuredAt = 0;
+    // A jump lasts until the scroll stops, so its slow start and end don't play anything either.
+    let jumping = false;
+    let settle = 0;
+    let isOpen = false;
 
-    const setTarget = (t: number) => {
-      target = t;
-      setFileOpen(t === 1);
-      if (!raf) {
-        last = performance.now();
-        raf = requestAnimationFrame(tick);
-      }
+    const announce = (o: boolean) => {
+      if (o !== isOpen) setFileOpen((isOpen = o));
     };
 
-    // One project at progress t (0 inside the file, 1 in its place), coming from (dx, dy).
-    const place = (i: number, t: number, dx: number, dy: number) => {
+    const measure = () => {
+      const s = window.scrollY;
+      const c = cover.current!.getBoundingClientRect();
+      const g = list().map((li) => li.getBoundingClientRect());
+      const grid = document.getElementById(GRID_ID)!.getBoundingClientRect();
+      L = {
+        header: document.querySelector('header')?.getBoundingClientRect().height ?? 0,
+        vh: window.innerHeight,
+        fx: c.left + c.width / 2,
+        fy: c.top + s + c.height * 0.55,
+        fileTop: c.top + s,
+        fileH: c.height,
+        sectionTop: stage.current!.getBoundingClientRect().top + s,
+        gridTop: grid.top + s,
+        gridBottom: grid.bottom + s,
+        places: g.map((r) => ({ x: r.left + r.width / 2, y: r.top + s + r.height / 2 })),
+      };
+    };
+
+    // Writes one project's flyer. Attributes change only when their state does.
+    const put = (i: number, transform: string, opacity: number, flying: boolean) => {
       const li = items.current[i]!;
       const flyer = flyers.current[i]!;
-      if (t >= 0.999) {
+      if (!flying) {
         if ('flying' in li.dataset) {
           delete li.dataset.flying;
           flyer.style.transform = flyer.style.opacity = '';
         }
-        return false;
+        return;
       }
       if (!('flying' in li.dataset)) li.dataset.flying = '';
-      const e = easeOut(t);
-      const k = 1 - e;
-      flyer.style.transform = `translate3d(${dx * k}px, ${dy * k}px, 0) scale(${0.28 + 0.72 * e}) rotate(${TILTS[i % TILTS.length] * 4 * k}deg)`;
-      flyer.style.opacity = String(clamp(t / 0.2));
-      return t > 0;
+      flyer.style.transform = transform;
+      flyer.style.opacity = String(opacity);
     };
-
-    // Draws everything at the current progress. Positions are read first, then written.
-    const draw = () => {
-      const list = items.current.filter((li): li is HTMLLIElement => !!li);
-      const step = (1 - START - FLY) / Math.max(1, list.length - 1);
-      const c = cover.current!.getBoundingClientRect();
-      const cx = c.left + c.width / 2;
-      const cy = c.top + c.height * 0.55;
-      const rects = list.map((li) => li.getBoundingClientRect());
-      cover.current!.style.setProperty('--lid', String(clamp(progress / LID_END)));
-      let moving = false;
-      rects.forEach((r, i) => {
-        const t = clamp((progress - START - i * step) / FLY);
-        moving = place(i, t, cx - (r.left + r.width / 2), cy - (r.top + r.height / 2)) || moving;
-      });
-      // While projects fly, the file is drawn over them, so they come out from behind its front.
-      // Attributes change only when their state does: each change restyles the folders.
+    const setMoving = (moving: boolean) => {
       if (moving !== 'moving' in stage.current!.dataset) {
         if (moving) stage.current!.dataset.moving = '';
         else delete stage.current!.dataset.moving;
       }
     };
+    const setLid = (lid: number) => cover.current!.style.setProperty('--lid', String(lid));
+
+    // The opening, at progress p: from the file's middle out to each place.
+    const drawOpening = (p: number) => {
+      const n = L.places.length;
+      const step = (1 - START - FLY) / Math.max(1, n - 1);
+      setLid(clamp(p / LID_END));
+      let moving = false;
+      L.places.forEach((pl, i) => {
+        const t = clamp((p - START - i * step) / FLY);
+        if (t >= 0.999) return put(i, '', 1, false);
+        const k = 1 - easeOut(t);
+        const rot = TILTS[i % TILTS.length] * 4 * k;
+        put(i, `translate3d(${(L.fx - pl.x) * k}px, ${(L.fy - pl.y) * k}px, 0) scale(${0.28 + 0.72 * (1 - k)}) rotate(${rot}deg)`, clamp(t / 0.2), true);
+        moving ||= t > 0;
+      });
+      setMoving(moving);
+    };
+
+    // The gathering at scroll position s. Each project is caught when its middle passes catchY on
+    // its way down (or at once if it was already below that), and goes to
+    // a pile at PILE of the screen, under the file's column. The pile rises to meet the file as the
+    // file comes into view, and in the last MERGE goes into it as the lid closes.
+    // Nothing is measured here: only the scroll position is read.
+    const gather = (s: number) => {
+      const w = clamp((s - s0) / (s1 - s0)); // 1 where it began, 0 at the top of the section
+      const n = L.places.length;
+      const fileY = L.fy - s;
+      // The pile waits on the screen while the file is out of sight above, and rises to meet it as
+      // it comes down into view (if the file is already lower than the pile, the pile is on it).
+      const dockY = L.header + (L.vh - L.header) * PILE;
+      const fromY = L.header - L.fileH * 0.5;
+      const pileY = dockY + (fileY - dockY) * clamp((fileY - fromY) / (dockY - fromY));
+      const span = L.vh * CATCH_SPAN;
+      const pileScale = L.vh > 700 && window.innerWidth >= 640 ? 0.5 : 0.6;
+      const m = clamp((MERGE - w) / MERGE);
+      const forced = clamp((0.4 - w) / 0.25); // everyone is in the pile before the merge
+      setLid(clamp(w / 0.06));
+      let moving = false;
+      L.places.forEach((pl, i) => {
+        const y = pl.y - s; // where its place is on the screen now
+        const g = Math.max(clamp((y - Math.max(catchY, pl.y - s1)) / span), forced);
+        if (g <= 0 && m <= 0) {
+          stack(i, false);
+          return put(i, '', 1, false);
+        }
+        const e = easeInOut(g);
+        stack(i, true, e > 0.5);
+        // In the pile: the first caught at the bottom, each next one a little higher and tilted.
+        const k = n - 1 - i;
+        const tx = L.fx + (k % 2 ? 6 : -6);
+        const ty = pileY - (k % 6) * 7;
+        let X = pl.x + (tx - pl.x) * e;
+        let Y = y + (ty - y) * e;
+        let scale = 1 + (pileScale - 1) * e;
+        X += (L.fx - X) * m;
+        Y += (fileY - Y) * m;
+        scale *= 1 + (0.28 / pileScale - 1) * m;
+        const rot = (k % 2 ? 1 : -1) * (3 + (k % 3) * 2) * e;
+        put(i, `translate3d(${X - pl.x}px, ${Y - y}px, 0) scale(${scale}) rotate(${rot}deg)`, 1 - clamp((m - 0.5) / 0.5), true);
+        moving = true;
+      });
+      setMoving(moving);
+    };
+
+    // While gathering, projects on their way are drawn over those still in place, and those past
+    // halfway over the pile, later caught ones on top. Written only when it changes.
+    const stack = (i: number, caught: boolean, arriving = false) => {
+      const f = flyers.current[i]!;
+      const z = caught ? String((arriving ? 40 : 20) + L.places.length - i) : '';
+      if (f.style.zIndex === z) return;
+      f.style.position = caught ? 'relative' : '';
+      f.style.zIndex = z;
+    };
+    const stackOrder = (on: boolean) => {
+      if (!on) L.places.forEach((_, i) => stack(i, false));
+    };
+
+    const setOpenNow = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (mode === 'gather') stackOrder(false);
+      mode = 'open';
+      progress = 1;
+      drawOpening(1);
+      announce(true);
+    };
+    const setClosedNow = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (mode === 'gather') stackOrder(false);
+      mode = 'closed';
+      progress = 0;
+      drawOpening(0);
+      announce(false);
+    };
 
     function tick(now: number) {
       const dt = Math.min(64, now - last);
       last = now;
-      const speed = target > progress ? 1 / OPEN_MS : -1 / CLOSE_MS;
-      // Turning back mid-way: the speed eases into the new direction over about a tenth of a second.
-      velocity += (speed - velocity) * Math.min(1, dt / 100);
-      progress = clamp(progress + velocity * dt);
-      const arrived = (target === 1 && progress >= 1) || (target === 0 && progress <= 0);
-      if (arrived) {
-        progress = target;
-        velocity = 0;
-      }
-      draw();
-      raf = arrived ? 0 : requestAnimationFrame(tick);
+      progress = clamp(progress + dt / OPEN_MS);
+      drawOpening(progress);
+      if (progress >= 1) {
+        mode = 'open';
+        raf = 0;
+      } else raf = requestAnimationFrame(tick);
     }
-
-    const showNow = () => {
-      cancelAnimationFrame(raf);
-      raf = 0;
-      progress = target = 1;
-      velocity = 0;
-      setFileOpen(true);
-      draw();
+    // Each opening and each gathering measures the layout once as it begins (never during it), as
+    // late-loading images and fonts may have moved things since the last measure.
+    const startOpening = () => {
+      measure();
+      mode = 'opening';
+      announce(true);
+      last = performance.now();
+      if (!raf) raf = requestAnimationFrame(tick);
     };
 
-    const readDirection = () => {
-      const y = window.scrollY;
-      if (direction === 'down') {
-        if (y > turnFrom) turnFrom = y;
-        else if (y < turnFrom - TURN) [direction, turnFrom] = ['up', y];
-      } else if (y < turnFrom) turnFrom = y;
-      else if (y > turnFrom + TURN) [direction, turnFrom] = ['down', y];
+    const startGather = (s: number) => {
+      measure();
+      mode = 'gather';
+      s1 = s;
+      // It ends where the section's top reaches the header, and lasts at least half a screen.
+      s0 = Math.min(L.sectionTop - L.header, s1 - L.vh * 0.5);
+      const onScreen = L.places.map((p) => p.y - s).filter((y) => y > L.header && y < L.vh);
+      catchY = Math.min(L.header + (L.vh - L.header) * CATCH, onScreen.length ? Math.max(...onScreen) : Infinity);
+      stackOrder(true);
     };
 
-    // Scrolling down, it opens when the file's middle rises above 75% of the screen (or is already
-    // above it). Scrolling up, it closes once the whole file and the first row are on the screen,
-    // so the visitor sees the projects go back in. Should the visitor turn back before that and
-    // leave it upward, it closes once the file is below the screen, ready to open again.
-    const check = () => {
+    const onScroll = () => {
       if (reduce.matches) return;
-      readDirection();
-      const c = cover.current!.getBoundingClientRect();
-      const vh = window.innerHeight;
-      if (target === 0) {
-        if (direction === 'down' && c.top + c.height / 2 < vh * 0.75) setTarget(1);
-      } else if (direction === 'up') {
-        const headerH = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
-        const row = items.current[0]!.getBoundingClientRect();
-        const inView = c.top >= headerH && row.top + row.height / 2 <= vh;
-        if (inView || c.top > vh) setTarget(0);
+      const s = window.scrollY;
+      const now = performance.now();
+      trail.push({ t: now, y: s });
+      while (trail.length > 2 && now - trail[1].t >= 60) trail.shift();
+      const span = now - trail[0].t;
+      const speed = span >= 60 ? Math.abs(s - trail[0].y) / span : 0;
+      if (direction === 'down') {
+        if (s > turnFrom) turnFrom = s;
+        else if (s < turnFrom - TURN) [direction, turnFrom] = ['up', s];
+      } else if (s < turnFrom) turnFrom = s;
+      else if (s > turnFrom + TURN) [direction, turnFrom] = ['down', s];
+
+      // A jump: set where it lands at once, without motion. Open if it lands where scrolling
+      // down would have opened it, closed otherwise.
+      if (speed > JUMP_SPEED) jumping = true;
+      if (jumping) {
+        const land = () => {
+          if (L.fileTop + L.fileH / 2 - window.scrollY < L.vh * 0.75) {
+            if (mode !== 'open') setOpenNow();
+          } else if (mode !== 'closed') setClosedNow();
+        };
+        land();
+        clearTimeout(settle);
+        settle = window.setTimeout(() => {
+          jumping = false;
+          land();
+          turnFrom = window.scrollY;
+          trail = [];
+        }, 150);
+        return;
+      }
+
+      // While nothing moves, the layout is measured again at most once a second as the visitor
+      // scrolls, so the points where things start stay right.
+      if ((mode === 'closed' || mode === 'open') && now - measuredAt > 1000) {
+        measure();
+        measuredAt = now;
+      }
+      const fileMid = L.fileTop + L.fileH / 2 - s;
+      const inSection = L.gridTop - s < L.vh && L.gridBottom - s > 0;
+      if (mode === 'closed') {
+        if (direction === 'down' && fileMid < L.vh * 0.75) startOpening();
+      } else if (mode === 'open') {
+        if (direction === 'up' && inSection) startGather(s);
+        // Left upward some other way (before the opening ended, say): ready to open again.
+        else if (L.fileTop - s > L.vh) setClosedNow();
+      } else if (mode === 'gather') {
+        if (s >= s1) {
+          stackOrder(false);
+          mode = 'open';
+          drawOpening(1);
+          announce(true);
+          return;
+        }
+        if (s <= s0) {
+          setClosedNow();
+          return;
+        }
+        if (!drawQueued) drawQueued = requestAnimationFrame(() => {
+          drawQueued = 0;
+          if (mode === 'gather') gather(window.scrollY);
+        });
       }
     };
 
     const start = () => {
       cancelAnimationFrame(raf);
       raf = 0;
-      if (reduce.matches) return showNow();
+      measure();
+      if (reduce.matches) return setOpenNow();
       // Loaded at or past the section: open at once, as if the visitor had already seen it open.
-      const c = cover.current!.getBoundingClientRect();
-      if (c.bottom < 0) return showNow();
-      progress = target = 0;
-      setFileOpen(false);
-      draw();
+      if (L.fileTop + L.fileH < window.scrollY) return setOpenNow();
+      setClosedNow();
       direction = 'down';
       turnFrom = window.scrollY;
-      check();
+      trail = [];
+      onScroll();
     };
 
     engine.current = {
       open: () => {
-        if (!reduce.matches && target === 0) setTarget(1);
+        if (!reduce.matches && mode === 'closed') startOpening();
       },
-      showNow,
+      showNow: setOpenNow,
     };
 
     start();
-    const onScroll = () => check();
-    // The places change with the layout; the projects still in the file follow them.
-    const onResize = () => (raf ? undefined : draw());
+    // The layout moved (images, fonts, the window): measure again, and redraw where things are.
+    const relayout = () => {
+      measure();
+      if (mode === 'gather') gather(window.scrollY);
+      else drawOpening(mode === 'closed' ? 0 : mode === 'open' ? 1 : progress);
+    };
+    const resized = new ResizeObserver(relayout);
+    resized.observe(document.body);
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
     reduce.addEventListener('change', start);
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(drawQueued);
+      clearTimeout(settle);
+      resized.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onResize);
       reduce.removeEventListener('change', start);
     };
   }, []);
