@@ -19,8 +19,8 @@ import story from '../assets/projects/story.webp';
 
 const { projects } = content;
 
-// The order here is the order on the page. Exported for the comparison page in dev/projects-lab/.
-export const projectsData: Project[] = [
+// The order here is the order on the page.
+const projectsData: Project[] = [
   {
     logo: discoverMakkah,
     ...projects.items.discoverMakkah,
@@ -111,39 +111,34 @@ export const projectsData: Project[] = [
   },
 ];
 
-// How the file opens with the scroll. On a computer the section is pinned for PIN of the screen's
-// height and one progress (0 to 1) drives it all: the lid opens over the first LID_END, then each
-// project flies out in turn, taking FLY of the progress, the first starting at START. On a phone
-// or tablet nothing is pinned: each project comes out as the visitor scrolls down to it.
-const PIN = 0.6;
+// How the file opens. One progress (0 closed, 1 open) drives it all: the lid opens over the first
+// LID_END, then each project flies out in turn, taking FLY of the progress, the first at START.
+// The progress runs on its own in time, toward open or closed, and turns back from wherever it is.
 const LID_END = 0.12;
 const START = 0.1;
 const FLY = 0.32;
+const OPEN_MS = 1800; // the whole opening
+const CLOSE_MS = 1400; // the whole closing
 const GRID_ID = 'projects-grid';
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
-type Mode = 'pin' | 'flow' | 'still';
-
 /**
- * The work, as one big file that holds every project. Scrolling down opens it and the projects fly
- * out to their places, step by step with the scroll; scrolling up sends them back and closes it.
- * The page never scrolls by itself, except when the visitor clicks the file. Every project is in
- * the page all along; with reduced motion they simply sit in place, and the file is open.
+ * The work, as one big file that holds every project. It opens by itself when the visitor reaches
+ * it: the lid, then the projects fly out to their places one after another. It closes the same way
+ * backwards when the visitor scrolls back up and leaves it from the top; passed downwards, it stays
+ * open. A click on the file opens or closes it. The page never scrolls by itself. Every project is
+ * in the page all along; with reduced motion they sit in place and the file is always open.
  */
 const Projects: React.FC = () => {
   const [open, setOpen] = useState<number | null>(null);
   const [fileOpen, setFileOpen] = useState(false);
-  const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const cover = useRef<HTMLDivElement>(null);
   const items = useRef<(HTMLLIElement | null)[]>([]);
   const flyers = useRef<(HTMLDivElement | null)[]>([]);
-  const mode = useRef<Mode>('flow');
-  // Keyboard focus reached a project while it was still in the file: everything shows at once.
-  const forced = useRef(false);
-  const update = useRef<() => void>(() => {});
+  const engine = useRef<{ toggle: () => void; showNow: () => void }>({ toggle: () => {}, showNow: () => {} });
 
   // A tap or click anywhere outside the open folder closes it.
   useEffect(() => {
@@ -157,17 +152,21 @@ const Projects: React.FC = () => {
 
   useLayoutEffect(() => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    const wide = matchMedia('(min-width: 64rem)');
-    const header = () => document.querySelector('header')?.getBoundingClientRect().height ?? 0;
-    const pinDistance = () => Math.round(window.innerHeight * PIN);
-    let fileIsOpen = false;
+    let progress = 0;
+    let target = 0;
+    let velocity = 0; // progress per ms, eased toward the speed of the current direction
+    let last = 0;
     let raf = 0;
+    // Opens by itself only when armed: at first, and again each time it closed by leaving upward.
+    // A click that closes it disarms it, so it doesn't open again under the visitor's eyes.
+    let armed = true;
 
-    const setLid = (lid: number) => {
-      cover.current!.style.setProperty('--lid', String(lid));
-      if (lid >= 1 !== fileIsOpen) {
-        fileIsOpen = lid >= 1;
-        setFileOpen(fileIsOpen);
+    const setTarget = (t: number) => {
+      target = t;
+      setFileOpen(t === 1);
+      if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
       }
     };
 
@@ -182,7 +181,7 @@ const Projects: React.FC = () => {
         }
         return false;
       }
-      li.dataset.flying = '';
+      if (!('flying' in li.dataset)) li.dataset.flying = '';
       const e = easeOut(t);
       const k = 1 - e;
       flyer.style.transform = `translate3d(${dx * k}px, ${dy * k}px, 0) scale(${0.28 + 0.72 * e}) rotate(${TILTS[i % TILTS.length] * 4 * k}deg)`;
@@ -190,111 +189,127 @@ const Projects: React.FC = () => {
       return t > 0;
     };
 
-    const run = () => {
-      raf = 0;
+    // Draws everything at the current progress. Positions are read first, then written.
+    const draw = () => {
       const list = items.current.filter((li): li is HTMLLIElement => !!li);
-      const n = list.length;
-      if (mode.current === 'still' || forced.current) {
-        setLid(1);
-        list.forEach((_, i) => place(i, 1, 0, 0));
-        delete stage.current!.dataset.moving;
-        return;
-      }
-      // Read every position first, then write.
+      const step = (1 - START - FLY) / Math.max(1, list.length - 1);
       const c = cover.current!.getBoundingClientRect();
       const cx = c.left + c.width / 2;
       const cy = c.top + c.height * 0.55;
       const rects = list.map((li) => li.getBoundingClientRect());
-      const vh = window.innerHeight;
+      cover.current!.style.setProperty('--lid', String(clamp(progress / LID_END)));
       let moving = false;
-      if (mode.current === 'pin') {
-        const progress = clamp((header() - section.current!.getBoundingClientRect().top) / pinDistance());
-        setLid(clamp(progress / LID_END));
-        const step = (1 - START - FLY) / Math.max(1, n - 1);
-        rects.forEach((r, i) => {
-          const t = clamp((progress - START - i * step) / FLY);
-          moving = place(i, t, cx - (r.left + r.width / 2), cy - (r.top + r.height / 2)) || moving;
-        });
-      } else {
-        // Each project comes out while its place rises from 92% to 57% of the screen's height,
-        // from the file, or from half a screen above when the file is further away than that.
-        const ts = rects.map((r) => clamp((vh * 0.92 - r.top) / (vh * 0.35)));
-        setLid(clamp((ts[0] ?? 1) * 3));
-        rects.forEach((r, i) => {
-          const dy = Math.max(cy - (r.top + r.height / 2), -vh * 0.5);
-          moving = place(i, ts[i], cx - (r.left + r.width / 2), dy) || moving;
-        });
-      }
+      rects.forEach((r, i) => {
+        const t = clamp((progress - START - i * step) / FLY);
+        moving = place(i, t, cx - (r.left + r.width / 2), cy - (r.top + r.height / 2)) || moving;
+      });
       // While projects fly, the file is drawn over them, so they come out from behind its front.
-      if (moving) stage.current!.dataset.moving = '';
-      else delete stage.current!.dataset.moving;
-    };
-    update.current = run;
-
-    const layout = () => {
-      mode.current = reduce.matches ? 'still' : wide.matches ? 'pin' : 'flow';
-      // Pinned: the section is taller than its content by the pin distance, and the content sticks.
-      section.current!.style.height = mode.current === 'pin' ? `${stage.current!.offsetHeight + pinDistance()}px` : '';
-      run();
-    };
-    const onScroll = () => {
-      if (forced.current && !stage.current!.contains(document.activeElement)) forced.current = false;
-      if (!raf) raf = requestAnimationFrame(run);
+      // Attributes change only when their state does: each change restyles the folders.
+      if (moving !== 'moving' in stage.current!.dataset) {
+        if (moving) stage.current!.dataset.moving = '';
+        else delete stage.current!.dataset.moving;
+      }
     };
 
-    layout();
-    const resized = new ResizeObserver(layout);
-    resized.observe(stage.current!);
+    function tick(now: number) {
+      const dt = Math.min(64, now - last);
+      last = now;
+      const speed = target > progress ? 1 / OPEN_MS : -1 / CLOSE_MS;
+      // Turning back mid-way: the speed eases into the new direction over about a tenth of a second.
+      velocity += (speed - velocity) * Math.min(1, dt / 100);
+      progress = clamp(progress + velocity * dt);
+      const arrived = (target === 1 && progress >= 1) || (target === 0 && progress <= 0);
+      if (arrived) {
+        progress = target;
+        velocity = 0;
+      }
+      draw();
+      raf = arrived ? 0 : requestAnimationFrame(tick);
+    }
+
+    const showNow = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      progress = target = 1;
+      velocity = 0;
+      armed = false;
+      setFileOpen(true);
+      draw();
+    };
+
+    // Opens when the file's middle rises above 75% of the screen (or is already above it).
+    // Closes only when the whole file is back below the screen: further than where it opens, so a
+    // visitor stopping at the edge doesn't set it opening and closing.
+    const check = () => {
+      if (reduce.matches) return;
+      const c = cover.current!.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (armed && target === 0 && c.top + c.height / 2 < vh * 0.75) {
+        armed = false;
+        setTarget(1);
+      } else if (c.top > vh + 40) {
+        armed = true;
+        if (target === 1) setTarget(0);
+      }
+    };
+
+    const start = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (reduce.matches) return showNow();
+      // Loaded at or past the section: open at once, as if the visitor had already seen it open.
+      const c = cover.current!.getBoundingClientRect();
+      if (c.bottom < 0) return showNow();
+      progress = target = 0;
+      setFileOpen(false);
+      draw();
+      check();
+    };
+
+    engine.current = {
+      toggle: () => {
+        if (reduce.matches) return;
+        if (target === 1) armed = false;
+        setTarget(target === 1 ? 0 : 1);
+      },
+      showNow,
+    };
+
+    start();
+    const onScroll = () => check();
+    // The places change with the layout; the projects still in the file follow them.
+    const onResize = () => (raf ? undefined : draw());
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', layout);
-    reduce.addEventListener('change', layout);
-    wide.addEventListener('change', layout);
+    window.addEventListener('resize', onResize);
+    reduce.addEventListener('change', start);
     return () => {
       cancelAnimationFrame(raf);
-      resized.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', layout);
-      reduce.removeEventListener('change', layout);
-      wide.removeEventListener('change', layout);
+      window.removeEventListener('resize', onResize);
+      reduce.removeEventListener('change', start);
     };
   }, []);
-
-  // Clicking the file scrolls to where it is fully open: the only scroll the page ever makes.
-  const openFile = () => {
-    const smooth: ScrollBehavior = mode.current === 'still' ? 'auto' : 'smooth';
-    const headerH = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
-    let top: number;
-    if (mode.current === 'pin') {
-      top = window.scrollY + section.current!.getBoundingClientRect().top - headerH + Math.round(window.innerHeight * PIN);
-    } else {
-      const first = items.current[0]!.getBoundingClientRect().top;
-      top = window.scrollY + first - (mode.current === 'flow' ? window.innerHeight * 0.57 : headerH + 16);
-    }
-    window.scrollTo({ top, behavior: smooth });
-  };
 
   // Keyboard focus on a project still in the file shows every project at once, in place. The
   // browser scrolled to the project before it moved there, so it is brought into view again.
   const onGridFocus = (e: React.FocusEvent) => {
-    if (forced.current || !items.current.some((li) => li && 'flying' in li.dataset)) return;
-    forced.current = true;
-    update.current();
+    if (!items.current.some((li) => li && 'flying' in li.dataset)) return;
+    engine.current.showNow();
     (e.target as HTMLElement).scrollIntoView({ block: 'nearest' });
   };
 
   return (
-    <section id="projects" ref={section} className="bg-paper text-ink">
-      <div ref={stage} className="file-stage py-section lg:sticky lg:top-18 lg:pt-12">
+    <section id="projects" className="bg-paper text-ink">
+      <div ref={stage} className="file-stage py-section">
         <div className="mx-auto max-w-6xl px-gutter">
-          {/* On a computer the heading sits beside the file, so the pinned view holds the heading, the
-              file and the first row of projects. */}
+          {/* On a computer the heading sits beside the file. */}
           <div className="lg:flex lg:items-end lg:justify-between lg:gap-16">
             <div>
               <h2 className="text-h2 font-bold">{bidi(projects.title)}</h2>
               <p className="mt-3 max-w-read text-body text-muted">{bidi(projects.subtitle)}</p>
             </div>
             <div className="mt-12 lg:mt-0 lg:w-80 lg:shrink-0">
-              <FileCover count={projectsData.length} open={fileOpen} onClick={openFile} coverRef={cover} gridId={GRID_ID} />
+              <FileCover count={projectsData.length} open={fileOpen} onClick={() => engine.current.toggle()} coverRef={cover} gridId={GRID_ID} />
             </div>
           </div>
 

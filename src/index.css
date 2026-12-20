@@ -278,9 +278,11 @@
     rotate: x -32deg;
   }
   /* The glass front panel: the only glass in the identity (DESIGN.md). Clear glass with a light
-     tint, a frosted layer (::before, backdrop-filter) and an opaque layer (::after). While a
-     folder flies out of or back into the file (data-flying), the blur is off and the opaque layer
-     shows instead: a blur redrawn on every frame of a move is too heavy. Opening a folder clears
+     tint, a frosted layer (::before, backdrop-filter) and an opaque layer (::after). While the
+     file opens or closes (data-moving on the stage, or data-flying on a folder still in the file),
+     the blur is off on every folder, landed ones included, and the opaque layer shows instead:
+     a blur kept on while anything moves is redrawn on every frame, which drops the frame rate
+     to a few per second. Opening a folder clears
      the glass by fading both layers out, never by animating the blur itself. */
   .folder-glass {
     --glass-blur: 8px;
@@ -313,12 +315,14 @@
   [data-theme='dark'] .folder-glass::before {
     background: color-mix(in oklab, var(--color-surface) 68%, transparent);
   }
+  [data-moving] .folder-glass::before,
   [data-flying] .folder-glass::before {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     opacity: 0;
     transition: none;
   }
+  [data-moving] .folder-glass::after,
   [data-flying] .folder-glass::after {
     opacity: 1;
     transition: none;
@@ -343,7 +347,7 @@
       rotate: x -32deg;
     }
   }
-  /* The big file of the projects section (src/components/Projects.tsx, FileCover.tsx). The scroll
+  /* The big file of the projects section (src/components/Projects.tsx, FileCover.tsx). Projects
      sets --lid (0 closed, 1 open) on it, and moves each project's flyer with inline styles. */
   .file-cover {
     --lid: 0;

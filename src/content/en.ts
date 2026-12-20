@@ -111,7 +111,7 @@ export const en = {
       countFew: '{n} projects',
       countMany: '{n} projects',
       open: 'Open the file',
-      opened: 'The file is open',
+      close: 'Close the file',
     },
     items: {
       discoverMakkah: {

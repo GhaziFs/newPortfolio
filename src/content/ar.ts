@@ -116,7 +116,7 @@ export const ar: SiteContent = {
       countFew: '{n} مشاريع',
       countMany: '{n} مشروعاً',
       open: 'افتح الملف',
-      opened: 'الملف مفتوح',
+      close: 'أغلق الملف',
     },
     items: {
       discoverMakkah: {

@@ -11,7 +11,7 @@ const countLabel = (n: number) =>
 
 type Props = {
   count: number;
-  /** Fully open: every project is out of the file. */
+  /** Open, or opening: a click closes it. */
   open: boolean;
   onClick: () => void;
   /** The file's box, untransformed: the projects fly to and from its middle. */
@@ -21,7 +21,7 @@ type Props = {
 
 /**
  * The big file that holds every project, in the folders' style. How far its lid is open comes from
- * the scroll, through the CSS variable --lid (0 to 1) that Projects sets on it.
+ * Projects, through the CSS variable --lid (0 to 1) it sets on it.
  */
 export default function FileCover({ count, open, onClick, coverRef, gridId }: Props) {
   return (
@@ -59,9 +59,9 @@ export default function FileCover({ count, open, onClick, coverRef, gridId }: Pr
         >
           <span className="block text-h3 font-bold">{bidi(countLabel(count))}</span>
           <span className="mt-1 inline-flex items-center gap-2 text-body font-medium text-accent-text">
-            {bidi(open ? file.opened : file.open)}
+            {bidi(open ? file.close : file.open)}
             <span aria-hidden="true" className="font-mono">
-              ↓
+              {open ? '↑' : '↓'}
             </span>
           </span>
         </button>
