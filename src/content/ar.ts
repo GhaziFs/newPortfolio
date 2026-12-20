@@ -55,6 +55,24 @@ export const ar: SiteContent = {
       },
     },
   },
+  makkah: {
+    // Read by screen readers only: the section has no visible heading.
+    title: 'من مكة',
+    coordinates: '// 21.4225° N · 39.8262° E',
+    paragraphs: [
+      'أنا مكاوي، وكل خبراتي كانت في جهات مكاوية الأصل. اشتغلت في موسم الحج، وهناك تعلمت إن التقنية لازم تكون سهلة لكل شخص، مهما كانت لغته أو من وين جاي.',
+      'اليوم أشتغل في تطبيق «منهاج» التابع لرابطة العالم الإسلامي، اللي يخدم المسلمين حول العالم بأكثر من لغة. وشعارنا: من مكة إلى العالم.',
+    ],
+    // Set in bold accent. It must appear in one of the paragraphs.
+    highlight: 'من مكة إلى العالم',
+    photoAlt: 'برج الساعة في مكة من خلال قوس حجري معتم',
+    stamps: {
+      hajj: 'الحج',
+      makkah: 'جهات مكاوية',
+      minhaj: 'منهاج',
+      league: 'رابطة العالم الإسلامي',
+    },
+  },
   vision: {
     title: 'الرؤية',
     subtitle: 'لمحة من رحلتي الإبداعية',

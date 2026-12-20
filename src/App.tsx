@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import Makkah from './components/Makkah';
 import Vision from './components/Vision';
 import Services from './components/Services';
 import Projects from './components/Projects';
@@ -33,6 +34,7 @@ function App() {
       <Header />
       <main>
         <Hero />
+        <Makkah />
         <Vision />
         <Services />
         <Projects />

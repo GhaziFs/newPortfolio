@@ -355,6 +355,35 @@
     transition: translate var(--duration-slow) var(--ease-out-soft);
   }
 
+  /* "From Makkah" (src/components/Makkah.tsx). The map's lines are dotted, so they are drawn by a
+     solid line in a mask that grows from Makkah outward; then the stamps come down. Both wait for
+     [data-seen], set when they come into view. With reduced motion they are simply there. */
+  .makkah-stamp {
+    rotate: var(--tilt);
+    mask-image: url('./assets/makkah/stamp-wear.webp');
+    mask-size: 20rem;
+    mask-position: var(--wear, 0 0);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .makkah-route {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    .makkah-end,
+    .makkah-stamp {
+      opacity: 0;
+    }
+    [data-seen] .makkah-route {
+      animation: makkah-route 1.4s var(--ease-out-soft) var(--delay, 0s) forwards;
+    }
+    [data-seen] .makkah-end {
+      animation: makkah-end var(--duration-base) var(--ease-out-soft) calc(var(--delay, 0s) + 0.9s) forwards;
+    }
+    [data-seen] .makkah-stamp {
+      animation: makkah-stamp var(--duration-release) var(--ease-press) var(--delay, 0s) forwards;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .keycap-face,
     .key-button,
@@ -376,6 +405,26 @@
   }
 }
 
+@keyframes makkah-route {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes makkah-end {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes makkah-stamp {
+  from {
+    opacity: 0;
+    scale: 1.25;
+  }
+  to {
+    opacity: 1;
+    scale: none;
+  }
+}
 @keyframes enter-line {
   from {
     opacity: 0;

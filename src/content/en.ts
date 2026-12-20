@@ -51,6 +51,24 @@ export const en = {
       },
     },
   },
+  makkah: {
+    // Read by screen readers only: the section has no visible heading.
+    title: 'From Makkah',
+    coordinates: '// 21.4225° N · 39.8262° E',
+    paragraphs: [
+      'I am from Makkah, and all my experience has been with organizations rooted in Makkah. I worked in the Hajj season, and there I learned that technology has to be easy for everyone, whatever their language and wherever they come from.',
+      'Today I work on "Minhaj", an app by the Muslim World League that serves Muslims around the world in more than one language. And our motto: From Makkah to the world.',
+    ],
+    // Set in bold accent. It must appear in one of the paragraphs.
+    highlight: 'From Makkah to the world',
+    photoAlt: 'The Makkah clock tower seen through a dark stone arch',
+    stamps: {
+      hajj: 'Hajj',
+      makkah: 'Makkah organizations',
+      minhaj: 'Minhaj',
+      league: 'Muslim World League',
+    },
+  },
   vision: {
     title: 'Vision',
     subtitle: 'A glimpse into my creative journey',
