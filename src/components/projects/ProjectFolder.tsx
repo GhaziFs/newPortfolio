@@ -36,9 +36,10 @@ type Props = {
 };
 
 /**
- * A project as a file folder: a back panel with a tab, a sheet inside, and a front panel with the
- * logo on a sticker. Hover (with a mouse), keyboard focus or a tap opens it: the front swings
- * forward a little and the sheet slides up with the name, the description and the link.
+ * A project as a file folder: a back panel with a tab, a sheet inside, and a glass front panel
+ * with the logo on a sticker outside it; the sheet shows blurred through the glass. Hover (with a
+ * mouse), keyboard focus or a tap opens it: the glass clears, the front swings forward a little
+ * and the sheet slides up with the name, the description and the link.
  * The sheet is always in the page, so screen readers and reduced motion lose nothing.
  */
 export default function ProjectFolder({ project, index, open, onToggle, onOpen, onClose, onHover, idPrefix = 'project' }: Props) {
@@ -91,15 +92,15 @@ export default function ProjectFolder({ project, index, open, onToggle, onOpen, 
         {/* Back panel. Its top corner under the tab stays square, so the two read as one piece. */}
         <div aria-hidden="true" className="absolute inset-x-0 top-[12%] bottom-0 rounded-card rounded-ss-none border-2 border-ink bg-line" />
 
-        {/* Front panel: the folder's button. First in the DOM, so Tab reaches it before the link on
-            the sheet; it is drawn over the sheet with z-index. */}
+        {/* Front panel: the folder's button, in glass, with the logo sticker on its outside. First
+            in the DOM, so Tab reaches it before the link on the sheet; drawn over it with z-index. */}
         <button
           ref={button}
           type="button"
           aria-expanded={open}
           aria-controls={sheetId}
           onClick={onToggle}
-          className="folder-front absolute inset-x-0 z-20 top-[28%] bottom-0 flex cursor-pointer flex-col rounded-card border-2 border-ink bg-surface p-4 text-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
+          className="folder-front folder-glass absolute inset-x-0 z-20 top-[28%] bottom-0 isolate flex cursor-pointer flex-col rounded-card border-2 border-ink p-4 text-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
         >
           <span className="grid flex-1 place-items-center">
             {/* The logo on a small sticker with a white cut edge. White logos get a dark sticker. */}

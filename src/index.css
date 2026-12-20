@@ -277,8 +277,62 @@
   .folder[data-open] .folder-front {
     rotate: x -32deg;
   }
+  /* The glass front panel: the only glass in the identity (DESIGN.md). Clear glass with a light
+     tint, a frosted layer (::before, backdrop-filter) and an opaque layer (::after). While a
+     folder flies out of or back into the file (data-flying), the blur is off and the opaque layer
+     shows instead: a blur redrawn on every frame of a move is too heavy. Opening a folder clears
+     the glass by fading both layers out, never by animating the blur itself. */
+  .folder-glass {
+    --glass-blur: 8px;
+    background: color-mix(in oklab, var(--color-surface) 8%, transparent);
+  }
+  @media (hover: none), (width < 40rem) {
+    .folder-glass {
+      --glass-blur: 5px;
+    }
+  }
+  .folder-glass::before,
+  .folder-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transition: opacity var(--duration-slow) var(--ease-out-soft);
+  }
+  .folder-glass::before {
+    background: color-mix(in oklab, var(--color-surface) 35%, transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+  }
+  .folder-glass::after {
+    background: var(--color-surface);
+    opacity: 0;
+  }
+  /* In dark mode the paper behind is light and the name on the glass is light: darker glass. */
+  [data-theme='dark'] .folder-glass::before {
+    background: color-mix(in oklab, var(--color-surface) 68%, transparent);
+  }
+  [data-flying] .folder-glass::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    opacity: 0;
+    transition: none;
+  }
+  [data-flying] .folder-glass::after {
+    opacity: 1;
+    transition: none;
+  }
+  .folder[data-open] .folder-glass::before,
+  .folder[data-open] .folder-glass::after {
+    opacity: 0;
+  }
   /* A mouse opens it on hover too. Touch screens open it with a tap only. */
   @media (hover: hover) and (pointer: fine) {
+    .folder:hover .folder-glass::before,
+    .folder:hover .folder-glass::after {
+      opacity: 0;
+    }
     .folder:hover {
       z-index: 20;
     }
@@ -288,6 +342,34 @@
     .folder:hover .folder-front {
       rotate: x -32deg;
     }
+  }
+  /* The big file of the projects section (src/components/Projects.tsx, FileCover.tsx). The scroll
+     sets --lid (0 closed, 1 open) on it, and moves each project's flyer with inline styles. */
+  .file-cover {
+    --lid: 0;
+    z-index: 0;
+  }
+  .file-grid {
+    z-index: 10;
+  }
+  /* While projects fly, the file is drawn over them, so they come out from behind its front.
+     Settled, it goes under them, so an open folder's sheet can rise over it. */
+  .file-stage[data-moving] .file-cover {
+    z-index: 20;
+  }
+  .file-cover-front {
+    transform-origin: bottom;
+    rotate: x calc(var(--lid) * -28deg);
+  }
+  .file-cover-paper {
+    translate: 0 calc(var(--lid) * -14%);
+  }
+  /* A project still in the file, or on its way, can't be hovered or clicked. */
+  .file-item[data-flying] {
+    pointer-events: none;
+  }
+  .file-item[data-flying] > .file-flyer {
+    will-change: transform, opacity;
   }
   /* The hero sticker drifting with the mouse (set from Sticker.tsx). */
   .sticker-drift {

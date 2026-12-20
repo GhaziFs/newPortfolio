@@ -105,6 +105,14 @@ export const en = {
     visitLink: 'Visit Project',
     repoLink: 'GitHub',
     fileCode: 'PRJ',
+    file: {
+      countOne: '1 project',
+      countTwo: '2 projects',
+      countFew: '{n} projects',
+      countMany: '{n} projects',
+      open: 'Open the file',
+      opened: 'The file is open',
+    },
     items: {
       discoverMakkah: {
         title: 'Discover Makkah',

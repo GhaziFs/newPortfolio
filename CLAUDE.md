@@ -40,7 +40,7 @@
 - `src/assets/brand/`: الشعار المختصر (`gs-logo.svg`) والأيقونة (`favicon.svg`)، وطبقتا الكيكاب لكل وضع (`keycap-*-base.webp` و`keycap-*-face.webp`)، ووجه المفتاح الفارغ (`keycap-blank-*-face.webp`)
 - `src/components/brand/`: الكيكاب (`Keycap`، ومعه `KeyLayers` لأي مفتاح) والشعار المختصر (`LogoMark`) وزر الوضع (`ThemeToggle`)
 - `src/components/hero/`: الكلمة المميزة في العنوان (`HighlightWord`)، وملصق غازي (`Sticker`)
-- `src/components/projects/`: فولدر المشروع (`ProjectFolder`). نسخ WebP من شعارات المشاريع في `src/assets/projects/`، والأصول في `src/assets/` كما هي.
+- `src/components/projects/`: الملف الكبير (`FileCover`) ومجلد المشروع الزجاجي (`ProjectFolder`). الحركة مع التمرير في `src/components/Projects.tsx`. نسخ WebP من شعارات المشاريع في `src/assets/projects/`، والأصول في `src/assets/` كما هي.
 - `src/components/parked/`: مكوّنات **مؤجلة** لا تظهر في الصفحة، ولا تُحذف. فيها `KeyboardHero.tsx`: الواجهة الأولى بالمفاتيح التفاعلية (G/S وتصميم وتطوير وتجربة) من الجزء 1 في المرحلة 4، مؤجلة حتى يحدد غازي لها فكرة ومكاناً. نصوصها في `content.hero.keys`، وأنماطها في `src/index.css` (`.hero-key` و`.enter-key`).
 - `brand-source/`: الصورتان الكاملتان للكيكاب (`keycap-light.png` و`keycap-dark.png`)، مصدر الأيقونات. خارج `src/` حتى لا تدخلا في البناء.
 - `src/lib/`: `bidi.tsx` للنص المختلط، و`theme.ts` للوضع الداكن

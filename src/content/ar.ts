@@ -109,6 +109,15 @@ export const ar: SiteContent = {
     repoLink: 'GitHub',
     // Prefix of the file number on each folder (PRJ-01), in IBM Plex Mono, so it stays in Latin.
     fileCode: 'PRJ',
+    // The big file that holds every project. {n} is the number of projects, chosen by count.
+    file: {
+      countOne: 'مشروع واحد',
+      countTwo: 'مشروعان',
+      countFew: '{n} مشاريع',
+      countMany: '{n} مشروعاً',
+      open: 'افتح الملف',
+      opened: 'الملف مفتوح',
+    },
     items: {
       discoverMakkah: {
         title: 'اكتشف مكة',
