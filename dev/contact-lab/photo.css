@@ -1,102 +1,67 @@
-/* The photo version of the typewriter (development only). Sizes are the photo's own px: --u is one. */
+/* The typewriter picture and what lies over it. --u is one px of the typewriter photo. */
 .ph {
   container-type: inline-size;
-  --tw-paper: transparent;
 }
 .ph-machine {
-  --u: calc(100cqw / 736);
+  --u: calc(100cqw / var(--width));
   position: relative;
-  height: calc(1420 * var(--u));
+  aspect-ratio: var(--width) / var(--height);
 }
-.ph-machine > *,
-.ph-carriage > * {
-  position: absolute;
+.ph-machine > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
 }
-.ph-photo {
-  inset: 0;
-  background: 0 0 / calc(736 * var(--u)) auto no-repeat;
-}
-.ph-carriage {
-  inset: 0;
-  transform: translateX(calc(var(--slide) * 60 * var(--u)));
-  transition: transform var(--duration-press) var(--ease-press);
-}
-.ph-carriage-photo {
-  filter: var(--tint);
-  clip-path: polygon(0 0, 100% 0, 100% calc(913 * var(--u)), calc(657 * var(--u)) calc(913 * var(--u)), calc(657 * var(--u)) calc(866 * var(--u)), calc(77 * var(--u)) calc(866 * var(--u)), calc(77 * var(--u)) calc(913 * var(--u)), 0 calc(913 * var(--u)));
-}
-/* Behind the carriage, so no page shows through where it moves away from the body. */
-.ph-back {
-  top: calc(845 * var(--u));
-  left: calc(44 * var(--u));
-  width: calc(648 * var(--u));
-  height: calc(66 * var(--u));
-  background: #1a1814;
-}
-/* The paper again, over the tinted one, in its own color. */
-.ph-paper-photo {
-  clip-path: polygon(calc(122 * var(--u)) calc(135 * var(--u)), calc(150 * var(--u)) calc(110 * var(--u)), calc(300 * var(--u)) calc(85 * var(--u)), calc(608 * var(--u)) calc(78 * var(--u)), calc(608 * var(--u)) calc(827 * var(--u)), calc(122 * var(--u)) calc(827 * var(--u)));
-}
+/* On the photo's own paper: 122 to 608 across, and 40 more for the space added at its sides. */
 .ph .ph-paper {
-  background: none;
-  left: calc(122 * var(--u));
+  position: absolute;
+  left: calc(162 * var(--u));
   top: calc(150 * var(--u));
   width: calc(486 * var(--u));
   height: calc(560 * var(--u));
-}
-.ph-body-photo {
-  filter: var(--tint);
-  clip-path: polygon(calc(77 * var(--u)) calc(864 * var(--u)), calc(657 * var(--u)) calc(864 * var(--u)), calc(657 * var(--u)) calc(909 * var(--u)), calc(690 * var(--u)) calc(909 * var(--u)), 100% calc(1000 * var(--u)), 100% calc(1030 * var(--u)), 0 calc(1030 * var(--u)), 0 calc(1000 * var(--u)), calc(46 * var(--u)) calc(909 * var(--u)), calc(77 * var(--u)) calc(909 * var(--u)));
-}
-/* The front the photo cuts off: a plain panel in the body's green, with the well for the keys. */
-.ph-well {
-  top: calc(1026 * var(--u));
-  left: calc(20 * var(--u));
-  width: calc(697 * var(--u));
-  height: calc(394 * var(--u));
-  border-radius: 0 0 calc(26 * var(--u)) calc(26 * var(--u));
-  background: linear-gradient(90deg, #333c26, #56633f 6%, #4d5939 50%, #56633f 94%, #333c26);
-  filter: var(--tint);
-}
-.ph-board {
-  top: calc(1028 * var(--u));
-  left: calc(48 * var(--u));
-  width: calc(640 * var(--u));
-  height: calc(364 * var(--u));
-  overflow: hidden;
-  border-radius: calc(14 * var(--u));
-  background: #171612;
-  box-shadow: inset 0 calc(8 * var(--u)) calc(16 * var(--u)) #000;
-}
-/* The keyboard photo, 736 wide, fits the well. Inside it --k is one of its px. */
-.ph-keys {
-  --k: calc(640 / 736 * var(--u));
-  position: absolute;
-  top: calc(-14 * var(--u));
-  width: 100%;
-  height: calc(414 * var(--k));
-  background: 0 0 / 100% auto no-repeat;
+  background: none;
 }
 .ph-key {
   position: absolute;
-  left: calc(var(--x) * var(--k));
-  top: calc(var(--y) * var(--k));
-  width: calc(var(--w) * var(--k));
-  height: calc(var(--h) * var(--k));
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
   border-radius: 99px;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
+/* The same piece of the picture as lies under it, so at rest it does not show. */
 .ph-cap {
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: inherit;
-  background-size: calc(736 * var(--k)) auto;
-  background-position: calc(var(--from-x) * var(--k) * -1) calc(var(--from-y) * var(--k) * -1);
-  transition: scale var(--duration-release) var(--ease-press), translate var(--duration-release) var(--ease-press), filter var(--duration-release);
+  color: #16120f;
+  font: 700 calc(23 * var(--u)) / 1 'Typewriter', serif;
+  transition:
+    scale var(--duration-release) var(--ease-press),
+    translate var(--duration-release) var(--ease-press),
+    filter var(--duration-release);
 }
+.ph-cap[data-blank],
+.ph-key[data-down] .ph-cap,
+.ph-key[data-on] .ph-cap,
+.ph-key:active .ph-cap {
+  background: var(--keys) calc((var(--well-x) - var(--x)) * var(--u)) calc((var(--well-y) - var(--y)) * var(--u)) / calc(var(--well-w) * var(--u)) auto no-repeat;
+}
+.ph-cap[data-blank][data-blank] {
+  background-image: var(--blank);
+}
+.ph-key[data-key='lang'] .ph-cap {
+  font-size: calc(18 * var(--u));
+}
+/* Down: the key sinks a little into the dark under it. */
 .ph-key[data-down],
 .ph-key[data-on],
 .ph-key:active {
@@ -105,30 +70,13 @@
 .ph-key[data-down] .ph-cap,
 .ph-key[data-on] .ph-cap,
 .ph-key:active .ph-cap {
-  scale: 0.93;
-  translate: 0 calc(4 * var(--k));
-  filter: brightness(0.82);
+  scale: 0.94;
+  translate: 0 calc(3 * var(--u));
+  filter: brightness(0.84);
   transition-duration: 40ms;
 }
-/* Another letter, on the face's own color. */
-.ph-cover {
-  position: absolute;
-  inset: 12%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: inherit;
-  background: radial-gradient(circle at 50% 40%, #f3e2cf, #efddc7 60%, #e9d5bd);
-  color: #17130f;
-  font: 700 calc(27 * var(--k)) / 1 'Typewriter', serif;
-}
-/* Keys the photo cuts at its edge: the sign sits in the half that shows. */
-.ph-key[data-key='shift'] .ph-cover { padding-left: 22%; }
-.ph-key[data-key='enter'] .ph-cover { padding-right: 20%; }
-.ph-cover-small {
-  font: 600 calc(19 * var(--k)) / 1 var(--font-sans);
-}
 @media (prefers-reduced-motion: reduce) {
-  .ph-carriage { transform: none; transition: none; }
-  .ph-cap { transition: none; }
+  .ph-cap {
+    transition: none;
+  }
 }
