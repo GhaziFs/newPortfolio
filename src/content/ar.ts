@@ -160,11 +160,14 @@ export const ar: SiteContent = {
   },
   contact: {
     title: 'خلنا نتواصل',
-    drive: 'ايش يحرّكني: الشغف، الإبداع، الإنجاز',
     description:
       'عندك فرصة شغل؟ تبي تتعرف على ناس شرواك؟ تحتاج موقع، أو أي مساعدة تقنية أو غير تقنية؟ أنا موجود.',
-    services: ['تطوير الواجهات', 'تصميم UI/UX', 'الأداء', 'الدعم', 'الاستضافة والدومين'],
-    typeHint: 'اكتب رسالتك على الآلة الكاتبة وأرسلها، وأرد عليك بأقرب وقت.',
+    write: {
+      title: 'أرسل لي رسالة سريعة',
+      hint: 'اكتبها على الآلة الكاتبة، أو يمديك تكتب بكيبورد جهازك عادي.',
+      // On phones and tablets, which have no keyboard of their own.
+      touchHint: 'المس الورقة وابدأ الكتابة، أو اكتب على مفاتيح الآلة.',
+    },
     direct: 'أو تواصل معي مباشرة:',
     linkedInLabel: 'LinkedIn',
     // What is printed on the typewriter's paper and keys.

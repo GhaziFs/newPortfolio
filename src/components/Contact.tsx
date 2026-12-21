@@ -13,28 +13,28 @@ const LINKEDIN = '#';
 const link =
   'font-medium text-ink underline decoration-accent decoration-2 underline-offset-8 hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text';
 
-/** What Ghazi offers and how to reach him, beside the typewriter for writing to him. */
+/** How to reach Ghazi: a message on the typewriter, or directly. */
 const Contact: React.FC = () => (
   <>
     <section id="contact" className="bg-paper py-section text-ink">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-gutter lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+      <div className="mx-auto grid max-w-6xl items-start gap-14 px-gutter lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div>
-          {/* A mono label like the others, but Plex Mono has no Arabic letters. */}
-          <p className="text-label text-muted">{bidi(contact.drive)}</p>
-          <h2 className="mt-3 text-h2 font-bold sm:text-h1">{bidi(contact.title)}</h2>
-          <p className="mt-5 max-w-read text-body">{bidi(contact.description)}</p>
+          <h2 className="text-h2 font-bold sm:text-h1">{bidi(contact.title)}</h2>
+          <p className="mt-5 max-w-read text-body sm:text-lead">{bidi(contact.description)}</p>
+        </div>
 
-          <ul className="mt-7 flex flex-wrap gap-2">
-            {contact.services.map((name) => (
-              <li key={name} className="rounded-sm border border-line bg-surface px-3 py-1 text-label font-medium">
-                {bidi(name)}
-              </li>
-            ))}
-          </ul>
+        <div className="mx-auto w-full max-w-[560px]">
+          <h3 className="text-h3 font-bold">{bidi(contact.write.title)}</h3>
+          {/* One of the two, by the device: with a mouse, so a keyboard too, or touch only. */}
+          <p className="mt-2 hidden text-body text-muted pointer-fine:block">{bidi(contact.write.hint)}</p>
+          <p className="mt-2 text-body text-muted pointer-fine:hidden">{bidi(contact.write.touchHint)}</p>
 
-          <p className="mt-10 max-w-read text-body">{bidi(contact.typeHint)}</p>
+          {/* Typing only: sending comes with the next step. Wider than the text on phones. */}
+          <div className="-mx-4 mt-8 sm:mx-0">
+            <PhotoTypewriter />
+          </div>
 
-          <p className="mt-6 text-small text-muted">{bidi(contact.direct)}</p>
+          <p className="mt-10 text-small text-muted">{bidi(contact.direct)}</p>
           <ul className="mt-2 flex flex-wrap gap-x-8 gap-y-3 text-body">
             <li>
               <a href={`mailto:${EMAIL}`} className={link}>
@@ -49,11 +49,6 @@ const Contact: React.FC = () => (
               </li>
             )}
           </ul>
-        </div>
-
-        {/* Typing only: sending comes with the next step. Wider than the text on phones. */}
-        <div className="-mx-4 sm:mx-auto sm:w-full sm:max-w-[560px]">
-          <PhotoTypewriter />
         </div>
       </div>
     </section>

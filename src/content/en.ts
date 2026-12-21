@@ -159,11 +159,14 @@ export const en = {
   },
   contact: {
     title: "Let's Get in Touch",
-    drive: 'What drives me: passion, creativity, achievement',
     description:
       "Got a job opportunity? Want to meet people like you? Need a website, or any help, technical or not? I'm here.",
-    services: ['Frontend', 'UI/UX', 'Performance', 'Support', 'Hosting & Domain'],
-    typeHint: "Type your message on the typewriter and send it, and I'll get back to you as soon as I can.",
+    write: {
+      title: 'Send me a quick message',
+      hint: 'Type it on the typewriter, or just use your own keyboard.',
+      // On phones and tablets, which have no keyboard of their own.
+      touchHint: "Touch the paper and start typing, or type on the machine's keys.",
+    },
     direct: 'Or contact me directly:',
     linkedInLabel: 'LinkedIn',
     // What is printed on the typewriter's paper and keys.
