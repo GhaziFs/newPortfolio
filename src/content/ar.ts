@@ -170,6 +170,7 @@ export const ar: SiteContent = {
     },
     direct: 'أو تواصل معي مباشرة:',
     linkedInLabel: 'LinkedIn',
+    linkedInUrl: 'https://www.linkedin.com/in/ghazi-suruji-104544276/',
     // What is printed on the typewriter's paper and keys.
     form: {
       name: 'الاسم:',

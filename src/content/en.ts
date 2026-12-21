@@ -169,6 +169,7 @@ export const en = {
     },
     direct: 'Or contact me directly:',
     linkedInLabel: 'LinkedIn',
+    linkedInUrl: 'https://www.linkedin.com/in/ghazi-suruji-104544276/',
     // What is printed on the typewriter's paper and keys.
     form: {
       name: 'Name:',

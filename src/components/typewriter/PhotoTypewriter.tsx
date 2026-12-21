@@ -24,7 +24,7 @@ function Layer({ files: [w480, w816, w1224, w1632], className, onReady }: { file
     <img
       src={w816}
       srcSet={`${w480} 480w, ${w816} 816w, ${w1224} 1224w, ${w1632} 1632w`}
-      sizes="(min-width: 640px) 560px, 100vw"
+      sizes="(min-width: 540px) 500px, 100vw"
       width={SIZE.width}
       height={SIZE.height}
       alt=""

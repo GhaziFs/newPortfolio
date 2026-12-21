@@ -67,7 +67,7 @@ export default function Lab() {
       </div>
 
       {/* Wider than the text on phones: edge to edge. */}
-      <div className="-mx-4 mt-10 sm:mx-auto sm:max-w-[560px]">
+      <div className="-mx-4 mt-10 sm:mx-auto sm:max-w-[500px]">
         {version === 'photo' ? <PhotoTypewriter /> : <CodeTypewriter body={body} />}
       </div>
     </main>
