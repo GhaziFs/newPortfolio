@@ -1,0 +1,335 @@
+/* The typewriter (CodeTypewriter.tsx) and its paper (Paper.tsx, shared with the photo version in
+   dev/contact-lab/). The only place in the identity where gradients and soft shadows are allowed. */
+
+/* The type: Special Elite for Latin, Noto Naskh Arabic for Arabic, as on Arabic typewriters. Both
+   from Google Fonts' catalog, hosted here. The ranges keep Latin digits and signs in Special Elite. */
+@font-face {
+  font-family: 'Typewriter';
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource/special-elite/files/special-elite-latin-400-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  unicode-range: U+0000-00FF, U+2000-200B, U+2013-2014, U+2018-201D, U+2026;
+}
+@font-face {
+  font-family: 'Typewriter';
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource-variable/noto-naskh-arabic/files/noto-naskh-arabic-arabic-wght-normal.woff2') format('woff2-variations');
+  font-weight: 400 700;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@layer components {
+  /* ---- Colors: everything the drawing uses. A set per body color. ---- */
+  .tw,
+  .tw-paper {
+    --tw-paper: #f3ecdc;
+    --tw-type: #2b2723;
+    --tw-rule: #b9ad97;
+    --tw-font: 'Typewriter', 'Courier New', monospace;
+  }
+  .tw {
+    --tw-body: #59653f;
+    --tw-metal: #b9a77c;
+    --tw-rubber: #24221f;
+    --tw-key: #efe3cd;
+    --tw-key-ink: #221f1b;
+    --tw-hole: #171613;
+    --tw-mark: #d9c79a;
+  }
+  .tw[data-body='ink'] {
+    --tw-body: #2c2c31;
+    --tw-metal: #b8b8bb;
+    --tw-key: #19191c;
+    --tw-key-ink: #f1efea;
+    --tw-hole: #0b0b0d;
+    --tw-mark: #ff4f1f;
+  }
+  .tw[data-body='signal'] {
+    --tw-body: #ff4f1f;
+    --tw-metal: #c9c6bf;
+    --tw-key: #f7f6f2;
+    --tw-key-ink: #111113;
+    --tw-hole: #161311;
+    --tw-mark: #111113;
+  }
+  .tw-body-1 { stop-color: color-mix(in oklab, var(--tw-body) 72%, white); }
+  .tw-body-2 { stop-color: var(--tw-body); }
+  .tw-body-3 { stop-color: color-mix(in oklab, var(--tw-body) 68%, black); }
+  .tw-metal-1 { stop-color: color-mix(in oklab, var(--tw-metal) 45%, white); }
+  .tw-metal-2 { stop-color: var(--tw-metal); }
+  .tw-metal-3 { stop-color: color-mix(in oklab, var(--tw-metal) 45%, black); }
+  .tw-rubber-1 { stop-color: var(--tw-rubber); }
+  .tw-rubber-2 { stop-color: color-mix(in oklab, var(--tw-rubber) 72%, white); }
+  .tw-rubber-3 { stop-color: color-mix(in oklab, var(--tw-rubber) 50%, black); }
+  .tw-metal-fill { fill: var(--tw-metal); }
+  .tw-metal-dark { fill: color-mix(in oklab, var(--tw-metal) 40%, black); }
+  .tw-hole { fill: var(--tw-hole); }
+  .tw-shade { stroke: rgb(0 0 0 / 0.45); }
+  .tw-shine { stroke: rgb(255 255 255 / 0.22); }
+  .tw-edge { stroke: color-mix(in oklab, var(--tw-body) 45%, black); stroke-width: 1.5; }
+  .tw-lip { stroke: color-mix(in oklab, var(--tw-body) 55%, black); }
+  .tw-bars { stroke: color-mix(in oklab, var(--tw-metal) 70%, black); }
+
+  /* ---- The drawing, 720 units wide. --u is one unit. ---- */
+  .tw {
+    container-type: inline-size;
+    width: 100%;
+  }
+  .tw-machine {
+    --u: calc(100cqw / 720);
+    position: relative;
+    height: calc(954 * var(--u));
+    filter: drop-shadow(0 calc(10 * var(--u)) calc(12 * var(--u)) rgb(0 0 0 / 0.28));
+  }
+  .tw-machine > *,
+  .tw-carriage > * {
+    position: absolute;
+  }
+  .tw-carriage {
+    inset: 0;
+    /* A physical direction: --slide is above 0 on the paper's left half. */
+    transform: translateX(calc(var(--slide) * 76 * var(--u)));
+    transition: transform var(--duration-press) var(--ease-press);
+  }
+  .tw-platen {
+    top: calc(436 * var(--u));
+    width: 100%;
+  }
+  .tw-bail {
+    top: calc(508 * var(--u));
+    width: 100%;
+  }
+  .tw-body {
+    top: calc(500 * var(--u));
+    width: 100%;
+  }
+  .tw-badge {
+    top: calc(615 * var(--u));
+    left: 50%;
+    height: calc(17 * var(--u));
+    translate: -50% 0;
+    color: #111113;
+  }
+  /* The bar that strikes, from the basket up to the line being typed. */
+  .tw-bar {
+    top: calc(520 * var(--u));
+    left: calc(358 * var(--u));
+    width: calc(5 * var(--u));
+    height: calc(80 * var(--u));
+    border-radius: calc(2 * var(--u));
+    background: linear-gradient(color-mix(in oklab, var(--tw-metal) 50%, white), color-mix(in oklab, var(--tw-metal) 60%, black));
+    transform-origin: bottom;
+    opacity: 0;
+    --strike: 0deg;
+  }
+
+  /* ---- Paper: 320px wide, scaled to the drawing (Paper.tsx). ---- */
+  .tw-paper {
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.07), transparent 5%, transparent 95%, rgb(0 0 0 / 0.05)), var(--tw-paper);
+  }
+  .tw-paper-code {
+    left: calc(110 * var(--u));
+    width: calc(500 * var(--u));
+    height: calc(560 * var(--u));
+    /* The last line used sits just over the bail: 112px to the message, 26px a line. */
+    top: calc((500 - (116 + var(--lines) * 26) * 1.5625) * var(--u));
+    border-radius: calc(3 * var(--u)) calc(3 * var(--u)) 0 0;
+    box-shadow: 0 0 calc(14 * var(--u)) rgb(0 0 0 / 0.22);
+    transition: top var(--duration-release) var(--ease-press);
+  }
+  .tw-sheet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 320px;
+    height: 330px;
+    transform-origin: 0 0;
+    color: var(--tw-type);
+    font: 400 16px/26px var(--tw-font);
+  }
+  .tw-count {
+    position: absolute;
+    top: 8px;
+    left: 22px;
+    font: 400 11px/14px var(--font-mono);
+    color: color-mix(in oklab, var(--tw-type) 72%, var(--tw-paper));
+  }
+  .tw-line {
+    position: absolute;
+    inset-inline: 22px;
+    top: 28px;
+    display: flex;
+    gap: 8px;
+    height: 27px;
+    border-bottom: 1px dotted var(--tw-rule);
+  }
+  .tw-line + .tw-line {
+    top: 64px;
+  }
+  .tw-line.tw-message {
+    top: 112px;
+    height: 208px;
+    border: 0;
+    background: repeating-linear-gradient(transparent 0 25px, color-mix(in oklab, var(--tw-rule) 45%, transparent) 25px 26px);
+  }
+  .tw-line[data-active]:not(.tw-message) {
+    border-bottom: 1px solid var(--color-accent);
+  }
+  .tw-label {
+    flex: none;
+    font-weight: 700;
+  }
+  .tw-slot {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  /* The shown text and the field over it must break and align their lines the same way. */
+  .tw-type {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    font: inherit;
+    line-height: 26px;
+    text-align: start;
+    unicode-bidi: plaintext;
+    white-space: pre;
+  }
+  .tw-message .tw-type {
+    height: 208px;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .tw-field {
+    display: block;
+    appearance: none;
+    resize: none;
+    border-radius: 0;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    outline: none;
+  }
+  .tw-field::selection {
+    background: rgb(255 79 31 / 0.3);
+  }
+  .tw-caret {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--gs-accent);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .tw-sheet:focus-within .tw-caret {
+    opacity: 1;
+  }
+
+  /* ---- Keys ---- */
+  .tw-keys {
+    top: calc(672 * var(--u));
+    left: calc(34 * var(--u));
+    width: calc(652 * var(--u));
+  }
+  .tw-keys > div {
+    display: flex;
+    justify-content: center;
+    height: calc(50 * var(--u));
+  }
+  .tw-key {
+    flex: none;
+    width: calc(47.5 * var(--u));
+    padding: calc(4 * var(--u)) calc(2 * var(--u));
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  /* A metal ring around a slightly hollow face, on a short stem. */
+  .tw-cap {
+    display: block;
+    height: 100%;
+    padding: calc(3.5 * var(--u));
+    border-radius: 99px;
+    background: conic-gradient(
+      from 210deg,
+      color-mix(in oklab, var(--tw-metal) 45%, white),
+      var(--tw-metal),
+      color-mix(in oklab, var(--tw-metal) 40%, black),
+      var(--tw-metal),
+      color-mix(in oklab, var(--tw-metal) 45%, white)
+    );
+    box-shadow:
+      0 calc(4 * var(--u)) 0 color-mix(in oklab, var(--tw-metal) 30%, black),
+      0 calc(7 * var(--u)) calc(6 * var(--u)) rgb(0 0 0 / 0.6);
+    transition:
+      translate var(--duration-release) var(--ease-press),
+      box-shadow var(--duration-release) var(--ease-press);
+  }
+  .tw-face {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    border-radius: inherit;
+    background: radial-gradient(circle at 50% 25%, color-mix(in oklab, var(--tw-key) 90%, white), var(--tw-key) 60%, color-mix(in oklab, var(--tw-key) 86%, black));
+    box-shadow: inset 0 calc(1.5 * var(--u)) calc(3 * var(--u)) rgb(0 0 0 / 0.35);
+    color: var(--tw-key-ink);
+    font: 700 calc(21 * var(--u)) / 1 var(--tw-font);
+  }
+  .tw-keys[data-lang='en'] .tw-face {
+    padding-top: calc(3 * var(--u));
+  }
+  .tw-action .tw-face {
+    padding-top: 0;
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+  .tw-lang {
+    width: calc(74 * var(--u));
+  }
+  .tw-lang .tw-face {
+    color: var(--gs-accent-text);
+  }
+  .tw[data-body='ink'] .tw-lang .tw-face {
+    color: #ff4f1f;
+  }
+  .tw[data-body]:not([data-body='ink']) .tw-lang .tw-face {
+    color: #c8380f;
+  }
+  .tw-space {
+    width: calc(360 * var(--u));
+  }
+  .tw-space .tw-face {
+    padding-top: 0;
+    font: 500 calc(15 * var(--u)) / 1 var(--font-sans);
+  }
+  .tw-key[data-down] .tw-cap,
+  .tw-key[data-on] .tw-cap,
+  .tw-key:active .tw-cap {
+    translate: 0 calc(4 * var(--u));
+    box-shadow:
+      0 0 0 color-mix(in oklab, var(--tw-metal) 30%, black),
+      0 calc(2 * var(--u)) calc(3 * var(--u)) rgb(0 0 0 / 0.6);
+    transition-duration: 40ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tw-carriage {
+      transform: none;
+      transition: none;
+    }
+    .tw-paper-code,
+    .tw-cap {
+      transition: none;
+    }
+  }
+}

@@ -8,12 +8,18 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/noto-naskh-arabic':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/readex-pro':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/ibm-plex-mono':
         specifier: ^5.3.2
         version: 5.3.2
+      '@fontsource/special-elite':
+        specifier: ^5.3.1
+        version: 5.3.1
       react:
         specifier: ^19.2.0
         version: 19.2.0
@@ -284,11 +290,17 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@fontsource-variable/noto-naskh-arabic@5.3.1':
+    resolution: {integrity: sha512-OEg14hjBeZtSNp92B06i1uiQBTJk33gnh7UpRFvn/aHBSaiZ51q4pvX6MbOGheSpSsAG0MUGSx5N6EzPYF70Tw==}
+
   '@fontsource-variable/readex-pro@5.3.1':
     resolution: {integrity: sha512-tYuNncdsbfN/r/LyeiU7Qytq7TmNsEVBI1sjUPvEvYdUgUxrWYt9HDNWZMZuY9uBluQN2pV3g89U2xzhb1lBWw==}
 
   '@fontsource/ibm-plex-mono@5.3.2':
     resolution: {integrity: sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==}
+
+  '@fontsource/special-elite@5.3.1':
+    resolution: {integrity: sha512-FhXVJhNc+h6NCekbrLItM74x7maX1qg0PxCYVjJ9E20a5O6qqXJcH9BMvzoZlt3Cha9+y0Yio7rTsGerK5eTQA==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1015,9 +1027,13 @@ snapshots:
   '@esbuild/win32-x64@0.25.12':
     optional: true
 
+  '@fontsource-variable/noto-naskh-arabic@5.3.1': {}
+
   '@fontsource-variable/readex-pro@5.3.1': {}
 
   '@fontsource/ibm-plex-mono@5.3.2': {}
+
+  '@fontsource/special-elite@5.3.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

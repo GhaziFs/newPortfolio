@@ -13,8 +13,7 @@ export const en = {
     menuLabel: 'Menu',
     nav: {
       about: 'About',
-      vision: 'Vision',
-      services: 'Services',
+      makkah: 'From Makkah',
       projects: 'Projects',
       testimonials: 'Clients',
       contact: 'Contact',
@@ -63,53 +62,6 @@ export const en = {
     highlight: 'From Makkah to the world',
     photoAlt: 'The Makkah clock tower seen through a dark stone arch',
     photoCaption: 'FIG. 02 — MAKKAH',
-  },
-  vision: {
-    title: 'Vision',
-    subtitle: 'A glimpse into my creative journey',
-    items: {
-      identity: {
-        title: 'Identity',
-        description: 'Developer: Ghazi',
-      },
-      process: {
-        title: 'Core Process',
-        description: 'Analysis, Planning, Design',
-      },
-      drive: {
-        title: 'Driving Force',
-        description: 'Passion, creativity, achievement',
-      },
-    },
-  },
-  services: {
-    title: 'Services I Offer',
-    items: {
-      frontend: {
-        title: 'Frontend',
-        description: 'Building modern, responsive, and scalable web applications.',
-      },
-      uiux: {
-        title: 'UI/UX',
-        description:
-          'Designing intuitive user interfaces and bringing them to life with clean, efficient code and pixel-perfect attention to detail.',
-      },
-      performance: {
-        title: 'Performance',
-        description:
-          'Analyzing and improving website performance to ensure fast load times and a smooth user experience, enhancing user engagement.',
-      },
-      support: {
-        title: 'Support',
-        description:
-          'Providing ongoing support, updates, and communication to ensure your digital product continues to evolve, resolve issues, and stay aligned with your goals.',
-      },
-      hosting: {
-        title: 'Hosting & Domain',
-        description:
-          'Setting up and managing reliable hosting and domain services with smooth configuration, security enhancements, and continuous monitoring.',
-      },
-    },
   },
   projects: {
     title: 'My Projects',
@@ -206,11 +158,22 @@ export const en = {
     },
   },
   contact: {
-    title: 'Get In Touch',
+    title: "Let's Get in Touch",
+    drive: 'What drives me: passion, creativity, achievement',
     description:
-      "I'm currently open to new opportunities and collaborations. If you have a project in mind or just want to say hello, feel free to reach out. Let's build something amazing together!",
-    cta: 'Say Hello',
+      "Got a job opportunity? Want to meet people like you? Need a website, or any help, technical or not? I'm here.",
+    services: ['Frontend', 'UI/UX', 'Performance', 'Support', 'Hosting & Domain'],
+    typeHint: "Type your message on the typewriter and send it, and I'll get back to you as soon as I can.",
+    direct: 'Or contact me directly:',
     linkedInLabel: 'LinkedIn',
+    // What is printed on the typewriter's paper and keys.
+    form: {
+      name: 'Name:',
+      email: 'Email:',
+      message: 'Message',
+      count: 'Message length',
+      space: 'space',
+    },
     copyright: 'Ghazi. All rights reserved.',
   },
 };

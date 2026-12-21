@@ -1,82 +1,69 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React from 'react';
 import { content } from '../content';
 import { bidi } from '../lib/bidi';
+import LogoMark from './brand/LogoMark';
 
 const { contact } = content;
 
-const EmailIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-    </svg>
-);
+const EMAIL = 'suruji.188@gmail.com';
+// Empty for now, so it does not show. It appears by itself once there is a real address here.
+const LINKEDIN = '#';
 
-const LinkedInIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-    </svg>
-);
+const link =
+  'font-medium text-ink underline decoration-accent decoration-2 underline-offset-8 hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text';
 
+/** What Ghazi offers and how to reach him, beside the typewriter for writing to him. */
+const Contact: React.FC = () => (
+  <>
+    <section id="contact" className="bg-paper py-section text-ink">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-gutter lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div>
+          {/* A mono label like the others, but Plex Mono has no Arabic letters. */}
+          <p className="text-label text-muted">{bidi(contact.drive)}</p>
+          <h2 className="mt-3 text-h2 font-bold sm:text-h1">{bidi(contact.title)}</h2>
+          <p className="mt-5 max-w-read text-body">{bidi(contact.description)}</p>
 
-const Contact: React.FC = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+          <ul className="mt-7 flex flex-wrap gap-2">
+            {contact.services.map((name) => (
+              <li key={name} className="rounded-sm border border-line bg-surface px-3 py-1 text-label font-medium">
+                {bidi(name)}
+              </li>
+            ))}
+          </ul>
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.2 }
-    );
+          <p className="mt-10 max-w-read text-body">{bidi(contact.typeHint)}</p>
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+          <p className="mt-6 text-small text-muted">{bidi(contact.direct)}</p>
+          <ul className="mt-2 flex flex-wrap gap-x-8 gap-y-3 text-body">
+            <li>
+              <a href={`mailto:${EMAIL}`} className={link}>
+                <bdi>{EMAIL}</bdi>
+              </a>
+            </li>
+            {!LINKEDIN.startsWith('#') && (
+              <li>
+                <a href={LINKEDIN} className={link}>
+                  {bidi(contact.linkedInLabel)}
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
 
-    return () => {
-      if (sectionRef.current) {
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        observer.unobserve(sectionRef.current);
-      }
-    };
-  }, []);
+        {/* The typewriter's place, empty until Ghazi picks one of the two in dev/contact-lab/. */}
+        <div aria-hidden="true" className="min-h-96 lg:min-h-[42rem]" />
+      </div>
+    </section>
 
-  return (
-    <footer 
-      id="contact" 
-      ref={sectionRef} 
-      className={`bg-gray-900/50 py-16 transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-16 blur-md'}`}
-    >
-      <div className="container mx-auto px-6 text-center">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          <span className="bg-clip-text text-transparent bg-linear-to-l/srgb from-teal-400 to-blue-500">
-            {bidi(contact.title)}
-          </span>
-        </h2>
-        <p className="text-gray-300 max-w-2xl mx-auto mb-8">
-          {bidi(contact.description)}
+    <footer className="border-t border-line bg-paper text-muted">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-gutter py-8">
+        <p className="text-label">
+          © {bidi(`${new Date().getFullYear()}`)} {bidi(contact.copyright)}
         </p>
-        <a href="mailto:suruji.188@gmail.com" className="inline-block bg-teal-500 text-white font-bold py-3 px-8 rounded-full hover:bg-teal-600 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-teal-500/20 mb-8">
-          {bidi(contact.cta)}
-        </a>
-        <div className="flex justify-center items-center flex-wrap gap-x-8 gap-y-4 mb-12">
-            <a href="mailto:suruji.188@gmail.com" className="flex items-center gap-3 text-gray-300 hover:text-teal-400 transition-colors duration-300 group">
-                <EmailIcon />
-                <span className="group-hover:underline">suruji.188@gmail.com</span>
-            </a>
-            <a href="#" className="text-gray-400 hover:text-teal-400 transition-colors" aria-label={contact.linkedInLabel}>
-                <LinkedInIcon />
-            </a>
-        </div>
-        <div className="border-t border-gray-800 pt-6">
-          <p className="text-gray-500 text-sm">© {new Date().getFullYear()} {bidi(contact.copyright)}</p>
-        </div>
+        <LogoMark className="h-5 w-auto text-ink" />
       </div>
     </footer>
-  );
-};
+  </>
+);
 
 export default Contact;

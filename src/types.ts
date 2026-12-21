@@ -1,11 +1,5 @@
 import React from 'react';
 
-export interface Service {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
-}
-
 export interface Skill {
   name: string;
   category: 'Frontend' | 'Backend' | 'Tools' | 'Design';

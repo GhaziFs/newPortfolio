@@ -33,3 +33,6 @@ dist-ssr
 
 # Private content notes: the repository is public.
 CONTENT-REVIEW.md
+
+# Unlicensed reference photos for the contact lab: never committed, built or published.
+dev/contact-lab/ref/

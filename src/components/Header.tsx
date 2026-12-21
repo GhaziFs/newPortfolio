@@ -9,8 +9,7 @@ const { nav, logoAlt, menuLabel } = content.header;
 
 const navLinks = [
   { href: '#about', label: nav.about },
-  { href: '#vision', label: nav.vision },
-  { href: '#services', label: nav.services },
+  { href: '#makkah', label: nav.makkah },
   { href: '#projects', label: nav.projects },
   { href: '#testimonials', label: nav.testimonials },
   { href: '#contact', label: nav.contact },
