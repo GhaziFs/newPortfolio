@@ -70,7 +70,7 @@ function Layer({ files: [w480, w816, w1224, w1632], onReady }: { files: string[]
 }
 
 const SoundIcon = ({ on }: { on: boolean }) => (
-  <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" />
     <path d={on ? 'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11' : 'm16 9.5 5 5m0-5-5 5'} />
   </svg>
@@ -201,7 +201,23 @@ export default function PhotoTypewriter() {
           <div className="ph-slot">
             <div ref={sheet} className="ph-sheet">
               <Layer files={SHEET} onReady={onReady} />
-              <Paper tw={tw} onType={onType} errors={errors} note={status === 'sent' ? form.sent : undefined} className="ph-paper" />
+              <Paper tw={tw} onType={onType} errors={errors} note={status === 'sent' ? form.sent : undefined} className="ph-paper">
+                <button
+                  type="button"
+                  aria-label={sound ? form.mute : form.unmute}
+                  title={sound ? form.mute : form.unmute}
+                  // Typing goes on where it was.
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    setSound(!sound);
+                    setSoundState(!sound);
+                    if (!sound) play('letter');
+                  }}
+                  className="ph-sound"
+                >
+                  <SoundIcon on={sound} />
+                </button>
+              </Paper>
             </div>
           </div>
           <Layer files={BAIL} onReady={onReady} />
@@ -242,7 +258,7 @@ export default function PhotoTypewriter() {
         <input ref={trap} id="tw-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+      <div className="mt-6 flex justify-center">
         <button
           ref={button}
           type="submit"
@@ -250,18 +266,6 @@ export default function PhotoTypewriter() {
           className="key-button rounded-key border border-accent bg-accent px-10 py-3 text-body font-medium text-on-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
         >
           {bidi(status === 'sent' ? form.again : status === 'sending' ? form.sending : form.send)}
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setSound(!sound);
-            setSoundState(!sound);
-            if (!sound) play('letter');
-          }}
-          className="key-button inline-flex items-center gap-2 rounded-key border border-line bg-paper px-4 py-3 text-small font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
-        >
-          <SoundIcon on={sound} />
-          {bidi(sound ? form.mute : form.unmute)}
         </button>
       </div>
     </form>

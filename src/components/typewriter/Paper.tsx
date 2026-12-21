@@ -52,6 +52,8 @@ type Props = {
   errors?: Partial<Record<Field | 'failed', string>>;
   /** Printed instead of the form, on a sheet of its own. */
   note?: string;
+  /** More on the paper, placed in its 320px. */
+  children?: React.ReactNode;
 };
 
 /**
@@ -59,7 +61,7 @@ type Props = {
  * line, see-through: a touch on the paper lands in the right field, at the right letter, and brings
  * up the phone's keyboard. Screen readers get the fields and their labels only.
  */
-export default function Paper({ tw, className = '', onType, errors = {}, note }: Props) {
+export default function Paper({ tw, className = '', onType, errors = {}, note, children }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const shown = useRef<Partial<Record<Field, HTMLDivElement | null>>>({});
   const [scale, setScale] = useState(1);
@@ -153,6 +155,7 @@ export default function Paper({ tw, className = '', onType, errors = {}, note }:
         <p role="status" className="tw-note">
           {note && bidi(note)}
         </p>
+        {children}
         <span aria-hidden="true" className="tw-caret" style={{ transform: `translate(${mark.x}px, ${mark.y}px)`, height: mark.h }} />
       </div>
     </div>

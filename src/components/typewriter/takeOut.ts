@@ -17,6 +17,7 @@ function panel(sheet: HTMLElement, i: number, u: number) {
   copy.style.cssText = `position:absolute;inset:auto;opacity:1;width:${SIZE.width * u}px;height:${SIZE.height * u}px;left:${-SHEET.x * u}px;top:${-(SHEET.y + i * THIRD) * u}px`;
   // Only its look: no second form on the page.
   copy.querySelectorAll('input, textarea, .tw-caret').forEach((e) => e.remove());
+  copy.querySelectorAll('button').forEach((e) => (e.tabIndex = -1));
   copy.querySelectorAll('[id], [role], label').forEach((e) => ['id', 'role', 'for'].forEach((a) => e.removeAttribute(a)));
   front.append(copy);
   const back = document.createElement('div');

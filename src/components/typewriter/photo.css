@@ -97,6 +97,35 @@
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
+/* Mute, in the paper's top corner, in its ink. The icon is small, the button around it is not: it
+   takes the empty top of the sheet, above the 320px layout. */
+.ph-sound {
+  position: absolute;
+  top: -40px;
+  inset-inline-start: 4px;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  color: color-mix(in oklab, var(--tw-type) 72%, var(--tw-paper));
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.ph-sound svg {
+  width: 20px;
+  height: 20px;
+}
+.ph-sound:focus-visible {
+  outline: 2px solid var(--tw-type);
+  outline-offset: -10px;
+  border-radius: 14px;
+}
+@media (hover: hover) {
+  .ph-sound:hover {
+    color: var(--tw-type);
+  }
+}
 /* The same piece of the picture as lies under it, so at rest it does not show. */
 .ph-cap {
   position: absolute;
