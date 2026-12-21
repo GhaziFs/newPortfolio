@@ -7,9 +7,10 @@ photo's keys, and the maker's name goes, under the green metal beside it. The ph
 middle of the keys, so the body goes on below from its own pixels: the sides are pieces of the
 photo's sides, joined along their best seams, and the bottom is the frame above the keys turned over.
 
-It is saved as two layers, which together are the picture: the carriage (roller, paper, knobs, bail)
-and the body in front of it. What the body hides of the carriage is filled from the same rows of the
-photo, for when the carriage slides.
+It is saved in layers, which together are the picture. From the back: the carriage's frame (roller,
+knobs), the sheet of paper, the bail over it, and the body in front of them. The first three slide
+as one, and the sheet comes out when the message is sent. What a layer hides of the one behind it is
+filled from the same rows of the photo.
 
 Writes src/assets/contact/ and src/components/typewriter/picture.ts. Coordinates here are px of
 736-wide photos; sharper copies of the same photos work too (they are read at their size and the
@@ -479,6 +480,37 @@ outside = np.ones(hidden.shape, bool)
 outside[:, round((71 + PAD) * G):round((660.5 + PAD) * G)] = False
 carriage[hidden & outside] = 0
 
+# ---- The carriage in three: the frame, the sheet in it, and the bail over the sheet.
+gy, gx = np.mgrid[:H * G, :W * G] / G
+gx = gx - PAD
+column = carriage[:, round((60 + PAD) * G), 3]
+FRAME_TOP = (np.flatnonzero(column > 250).min() / G) - 1.5  # above it there is only paper and its shadow
+bail = (gx > 121.6) & (gx < 608.6) & (((gy > 831) & (gy < 843.2)) | ((gy > 827) & (gy < 847) & (((gx > 193.5) & (gx < 236)) | ((gx > 495) & (gx < 535.5)))))
+sheet_at = ((gy < FRAME_TOP) | ((gx > 121.6) & (gx < 608.6))) & (gy < 907)
+rod = carriage.copy()
+rod[~bail] = 0
+paper = carriage.copy()
+paper[~sheet_at] = 0
+# The paper under the bail: from just above it to just below it.
+a, b = round(825 * G), round(849 * G)
+t = (np.arange(a, b) - a)[:, None, None] / (b - a)
+across = carriage[a - 3 * G:a].mean(axis=0) * (1 - t) + carriage[b:b + 3 * G].mean(axis=0) * t
+paper[a:b] = np.where((bail & sheet_at)[a:b, :, None], across, paper[a:b])
+frame = carriage.copy()
+frame[gy < FRAME_TOP] = 0
+# The frame behind the paper goes on across it, from what shows at both sides.
+across = np.flatnonzero(sheet_at[round(800 * G)])
+x0, x1 = across[0], across[-1] + 1
+n = 15 * G  # short of the catches at both ends
+away = 4 * G  # past the paper's own shadow
+for y in range(round(FRAME_TOP * G), 907 * G):
+    d = np.arange(x1 - x0)
+    fold = lambda k: np.where(k % (2 * n) < n, k % (2 * n), 2 * n - 1 - k % (2 * n))
+    l, q = frame[y, x0 - 1 - fold(d) - away], frame[y, x1 + fold(d[::-1]) + away]
+    k = (d / (x1 - x0))[:, None]
+    k = k * k * (3 - 2 * k)
+    frame[y, x0:x1] = l * (1 - k) + q * k
+
 for f in OUT.glob('*.webp'):
     f.unlink()
 
@@ -494,7 +526,9 @@ def save(a, name, w):
 
 
 for w in (480, 816, 1224, W * G):
-    save(carriage, 'carriage', w)
+    save(frame, 'frame', w)
+    save(paper, 'sheet', w)
+    save(rod, 'bail', w)
     save(body, 'body', w)
 well = (60, 1026, W - 60, OPEN_BOTTOM)
 for name, im in (('keys', full), ('keys-blank', empty)):
@@ -502,7 +536,7 @@ for name, im in (('keys', full), ('keys-blank', empty)):
     im.save(OUT / f'{name}.webp', quality=80, method=6)
 if os.environ.get('PROOF'):  # full-size PNGs, to compare with the photo
     full.save(Path(os.environ['PROOF']) / 'full.png')
-    for name, a in (('carriage', carriage), ('body', body)):
+    for name, a in (('frame', frame), ('sheet', paper), ('bail', rod), ('body', body)):
         Image.fromarray(a.clip(0, 255).round().astype(np.uint8), 'RGBA').save(Path(os.environ['PROOF']) / f'{name}.png')
 
 place = lambda x, y: [round(KX + x * SCALE, 1), round(KY + y * SCALE, 1)]

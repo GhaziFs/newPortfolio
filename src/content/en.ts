@@ -177,6 +177,23 @@ export const en = {
       message: 'Message',
       count: 'Message length',
       space: 'space',
+      send: 'Send',
+      sending: 'One moment...',
+      // Printed on a new sheet once the message is off.
+      sent: "Your message arrived, I'll reply soon",
+      again: 'Write another message',
+      // Printed at the bottom of the paper.
+      errors: {
+        name: 'Write your name',
+        email: 'Write your email',
+        emailFormat: 'Check your email, its format is wrong',
+        message: 'Write your message',
+        failed: 'It was not sent. Try again, or email me',
+      },
+      mute: 'Mute the sound',
+      unmute: 'Turn the sound on',
+      // A field for spam robots: people never see it.
+      trap: 'Leave this field empty',
     },
     copyright: 'Ghazi. All rights reserved.',
   },

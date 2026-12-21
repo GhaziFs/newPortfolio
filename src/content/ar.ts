@@ -178,6 +178,23 @@ export const ar: SiteContent = {
       message: 'الرسالة',
       count: 'عدد حروف الرسالة',
       space: 'مسافة',
+      send: 'أرسل',
+      sending: 'لحظة...',
+      // Printed on a new sheet once the message is off.
+      sent: 'وصلت رسالتك، أرد عليك قريب',
+      again: 'اكتب رسالة ثانية',
+      // Printed at the bottom of the paper.
+      errors: {
+        name: 'اكتب اسمك',
+        email: 'اكتب بريدك',
+        emailFormat: 'تأكد من البريد، صيغته غير صحيحة',
+        message: 'اكتب رسالتك',
+        failed: 'ما انرسلت. جرّب مرة ثانية أو راسلني على البريد',
+      },
+      mute: 'اكتم الصوت',
+      unmute: 'شغّل الصوت',
+      // A field for spam robots: people never see it.
+      trap: 'اترك هذا الحقل فارغاً',
     },
     copyright: 'غازي. جميع الحقوق محفوظة.',
   },

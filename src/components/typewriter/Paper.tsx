@@ -36,17 +36,22 @@ function caretRect(text: Text, at: number, rtl: boolean) {
   if (before && before !== '\n') {
     // The end mark shares the last Arabic letter's shape, so the word ends where the mark does.
     const r = box(last ? at : at - 1);
-    if (r) return { x: back ? r.left : r.right, y: r.top, h: r.height };
+    if (r) return { x: back ? r.left : r.right, y: r.top, h: r.height, rtl: back };
   }
   const r = box(at);
-  return r && { x: rtl && value[at] !== '\n' ? r.right : r.left, y: r.top, h: r.height };
+  return r && { x: rtl && value[at] !== '\n' ? r.right : r.left, y: r.top, h: r.height, rtl };
 }
 
 type Props = {
   tw: Typewriter;
   className?: string;
-  /** How many lines of the message are used, and where the caret is across the paper (0 to 1). */
-  onType?: (state: { lines: number; x: number }) => void;
+  /** How many lines of the message are used, where the caret is across the paper (0 to 1 from the
+   *  left), and how far along its line that is (0 to 1 from where the line starts). */
+  onType?: (state: { lines: number; x: number; along: number }) => void;
+  /** What is wrong, field by field, printed at the bottom of the paper. */
+  errors?: Partial<Record<Field | 'failed', string>>;
+  /** Printed instead of the form, on a sheet of its own. */
+  note?: string;
 };
 
 /**
@@ -54,7 +59,7 @@ type Props = {
  * line, see-through: a touch on the paper lands in the right field, at the right letter, and brings
  * up the phone's keyboard. Screen readers get the fields and their labels only.
  */
-export default function Paper({ tw, className = '', onType }: Props) {
+export default function Paper({ tw, className = '', onType, errors = {}, note }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const shown = useRef<Partial<Record<Field, HTMLDivElement | null>>>({});
   const [scale, setScale] = useState(1);
@@ -86,7 +91,7 @@ export default function Paper({ tw, className = '', onType }: Props) {
     const x = (r.x - page.left) / scale;
     setMark({ x, y: (r.y - page.top) / scale, h: r.h / scale });
     const text = shown.current.message!;
-    onType?.({ lines: Math.max(1, Math.round(text.scrollHeight / LINE)), x: x / PAPER });
+    onType?.({ lines: Math.max(1, Math.round(text.scrollHeight / LINE)), x: x / PAPER, along: r.rtl ? 1 - x / PAPER : x / PAPER });
     // The paper's own position moves with the carriage; only what is typed matters here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [values, field, caret, rtl, scale, fonts]);
@@ -96,7 +101,7 @@ export default function Paper({ tw, className = '', onType }: Props) {
     const long = f === 'message';
     const direction = props.dir as 'rtl' | 'ltr';
     return (
-      <div className={`tw-line ${long ? 'tw-message' : ''}`} data-active={field === f || undefined}>
+      <div className={`tw-line ${long ? 'tw-message' : ''}`} data-active={field === f || undefined} data-wrong={!!errors[f] || undefined}>
         <label htmlFor={`tw-${f}`} className={long ? 'sr-only' : 'tw-label'}>
           {bidi(label)}
         </label>
@@ -105,7 +110,7 @@ export default function Paper({ tw, className = '', onType }: Props) {
             {values[f] + END[direction]}
           </div>
           {long ? (
-            <textarea id={`tw-${f}`} name={f} ref={ref} {...props} spellCheck={false} aria-describedby="tw-count" className="tw-type tw-field" />
+            <textarea id={`tw-${f}`} name={f} ref={ref} {...props} spellCheck={false} aria-invalid={!!errors[f] || undefined} aria-describedby={`tw-count tw-error-${f}`} className="tw-type tw-field" />
           ) : (
             <input
               id={`tw-${f}`}
@@ -118,6 +123,8 @@ export default function Paper({ tw, className = '', onType }: Props) {
               ref={ref}
               {...props}
               spellCheck={false}
+              aria-invalid={!!errors[f] || undefined}
+              aria-describedby={`tw-error-${f}`}
               className="tw-type tw-field"
             />
           )}
@@ -128,7 +135,7 @@ export default function Paper({ tw, className = '', onType }: Props) {
 
   return (
     <div ref={box} className={`tw-paper ${className}`}>
-      <div className="tw-sheet" style={{ transform: `scale(${scale})` }}>
+      <div className="tw-sheet" data-note={!!note || undefined} style={{ transform: `scale(${scale})` }}>
         <p id="tw-count" dir="ltr" className="tw-count">
           <span className="sr-only">{form.count}: </span>
           {bidi(`${values.message.length}/${MAX.message}`)}
@@ -136,6 +143,16 @@ export default function Paper({ tw, className = '', onType }: Props) {
         {line('name', form.name)}
         {line('email', form.email)}
         {line('message', form.message)}
+        <div className="tw-errors" role="alert">
+          {(Object.keys(errors) as (keyof typeof errors)[]).map((f) => (
+            <p key={f} id={`tw-error-${f}`}>
+              {bidi(errors[f]!)}
+            </p>
+          ))}
+        </div>
+        <p role="status" className="tw-note">
+          {note && bidi(note)}
+        </p>
         <span aria-hidden="true" className="tw-caret" style={{ transform: `translate(${mark.x}px, ${mark.y}px)`, height: mark.h }} />
       </div>
     </div>

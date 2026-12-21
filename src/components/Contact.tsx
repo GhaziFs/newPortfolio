@@ -24,8 +24,7 @@ const Contact: React.FC = () => (
         <p className="mt-2 hidden text-body text-muted pointer-fine:block">{bidi(contact.write.hint)}</p>
         <p className="mt-2 text-balance text-body text-muted pointer-fine:hidden">{bidi(contact.write.touchHint)}</p>
 
-        {/* Typing only: sending comes with the next step. 500px at most, where the photo is still
-            sharp. Edge to edge on phones. */}
+        {/* 500px at most, where the photo is still sharp. Edge to edge on phones. */}
         <div className="mt-8 w-[calc(100%+2rem)] max-w-[500px] text-start sm:w-full">
           <PhotoTypewriter />
         </div>

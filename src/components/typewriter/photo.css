@@ -17,6 +17,8 @@
   width: 100%;
   height: 100%;
   user-select: none;
+  /* The layers over the paper must not catch what is meant for the fields. */
+  pointer-events: none;
 }
 /* Behind the body. --slide is 0 at rest, below it for the end of an English line and above it for
    the end of an Arabic one: physical directions, as on the machine. */
@@ -30,8 +32,49 @@
 .ph-carriage[data-return] {
   transition-duration: 320ms;
 }
-.ph-body {
+.ph-slot,
+.ph-sheet {
+  position: absolute;
+  inset: 0;
+}
+/* Open above and at the sides: the sheet leaves upward. */
+.ph-slot {
+  clip-path: inset(-100vh -100vw calc((var(--height) - 890) * var(--u)) -100vw);
+}
+/* Over the machine, for the sheet once it is out (takeOut.ts). */
+.ph-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   pointer-events: none;
+  perspective: calc(1600 * var(--u));
+}
+.ph-fold,
+.ph-fold-panel,
+.ph-fold-front,
+.ph-fold-back {
+  position: absolute;
+}
+.ph-fold,
+.ph-fold-panel {
+  transform-style: preserve-3d;
+}
+.ph-fold-panel,
+.ph-fold-front,
+.ph-fold-back {
+  inset-inline: 0;
+}
+.ph-fold-front,
+.ph-fold-back {
+  inset-block: 0;
+  backface-visibility: hidden;
+}
+.ph-fold-front {
+  overflow: hidden;
+}
+.ph-fold-back {
+  background: linear-gradient(#e6dcc8, #f3ecdc 30%, #efe6d3);
+  transform: rotateX(180deg);
 }
 /* On the photo's own paper: 122 to 608 across, and 40 more for the space added at its sides. */
 .ph .ph-paper {

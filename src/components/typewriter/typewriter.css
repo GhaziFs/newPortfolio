@@ -29,6 +29,7 @@
     --tw-paper: #f3ecdc;
     --tw-type: #2b2723;
     --tw-rule: #b9ad97;
+    --tw-error: #ad2c0a;
     --tw-font: 'Typewriter', 'Courier New', monospace;
   }
   .tw {
@@ -178,6 +179,30 @@
   }
   .tw-line[data-active]:not(.tw-message) {
     border-bottom: 1px solid var(--color-accent);
+  }
+  .tw-line[data-wrong]:not(.tw-message) {
+    border-bottom: 1px solid var(--tw-error);
+  }
+  .tw-errors {
+    position: absolute;
+    inset-inline: 22px;
+    top: 324px;
+    font-size: 15px;
+    line-height: 20px;
+    color: var(--tw-error);
+  }
+  /* The answer, on a sheet without the form. */
+  .tw-note {
+    position: absolute;
+    inset-inline: 22px;
+    top: 120px;
+    font-size: 24px;
+    line-height: 40px;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .tw-sheet[data-note] > :not(.tw-note) {
+    visibility: hidden;
   }
   .tw-label {
     flex: none;

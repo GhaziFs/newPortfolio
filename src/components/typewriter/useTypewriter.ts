@@ -14,10 +14,10 @@ const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matche
  * The typing itself, shared by every drawing of the typewriter. The real form fields hold the text:
  * the drawn keys edit them, a device or phone keyboard types in them directly, and the paper shows
  * what they hold. A drawing puts `root` on its outer element, data-key on its keys, and may have a
- * .tw-bar, which strikes with every letter.
+ * .tw-bar, which strikes with every letter. `onStrike` hears every key, for the sounds.
  */
-export function useTypewriter() {
-  const root = useRef<HTMLDivElement>(null);
+export function useTypewriter<Root extends HTMLElement = HTMLDivElement>(onStrike?: (id: string) => void) {
+  const root = useRef<Root>(null);
   const fields = useRef<Partial<Record<Field, FieldElement>>>({});
   const [values, setValues] = useState<Record<Field, string>>({ name: '', email: '', message: '' });
   const [field, setField] = useState<Field>('name');
@@ -28,6 +28,8 @@ export function useTypewriter() {
   const [active, setActive] = useState(false); // in use: before that, and after leaving, the machine rests
   const composing = useRef(false);
   const struck = useRef(false); // this input event's key was already shown, from keydown
+  const heard = useRef(onStrike);
+  heard.current = onStrike;
   const timers = useRef(new Map<string, number>());
 
   useEffect(() => () => timers.current.forEach((t) => clearTimeout(t)), []);
@@ -35,6 +37,7 @@ export function useTypewriter() {
   /** Shows a key going down and up. */
   const strike = useCallback((id: string | undefined) => {
     if (!id || !root.current) return;
+    heard.current?.(id);
     const key = root.current.querySelector<HTMLElement>(`[data-key="${id}"]`);
     if (key) {
       key.dataset.down = '';
@@ -152,6 +155,16 @@ export function useTypewriter() {
     setShift(false);
   };
 
+  /** A clean sheet, from the first line. */
+  const clear = () => {
+    setValues({ name: '', email: '', message: '' });
+    setField('name');
+    setLang(prose);
+    setCaret(0);
+    setShift(false);
+    setActive(false);
+  };
+
   /** Everything a real field needs. */
   const bind = (f: Field) => ({
     ref: (el: FieldElement | null) => void (fields.current[f] = el ?? undefined),
@@ -189,7 +202,7 @@ export function useTypewriter() {
     onClick: () => tap(id),
   });
 
-  return { root, fields, values, field, caret, lang, shift, active, bind, key };
+  return { root, fields, values, field, caret, lang, shift, active, bind, key, clear };
 }
 
-export type Typewriter = ReturnType<typeof useTypewriter>;
+export type Typewriter = Omit<ReturnType<typeof useTypewriter>, 'root'>;
