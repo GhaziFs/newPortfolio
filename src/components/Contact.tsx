@@ -2,6 +2,7 @@ import React from 'react';
 import { content } from '../content';
 import { bidi } from '../lib/bidi';
 import LogoMark from './brand/LogoMark';
+import PhotoTypewriter from './typewriter/PhotoTypewriter';
 
 const { contact } = content;
 
@@ -50,8 +51,10 @@ const Contact: React.FC = () => (
           </ul>
         </div>
 
-        {/* The typewriter's place, empty until Ghazi picks one of the two in dev/contact-lab/. */}
-        <div aria-hidden="true" className="min-h-96 lg:min-h-[42rem]" />
+        {/* Typing only: sending comes with the next step. Wider than the text on phones. */}
+        <div className="-mx-4 sm:mx-auto sm:w-full sm:max-w-[560px]">
+          <PhotoTypewriter />
+        </div>
       </div>
     </section>
 

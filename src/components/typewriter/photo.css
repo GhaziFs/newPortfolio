@@ -1,4 +1,4 @@
-/* The typewriter picture and what lies over it. --u is one px of the typewriter photo. */
+/* The typewriter in its two layers, and what lies over them. --u is one px of the typewriter photo. */
 .ph {
   container-type: inline-size;
 }
@@ -6,12 +6,32 @@
   --u: calc(100cqw / var(--width));
   position: relative;
   aspect-ratio: var(--width) / var(--height);
+  transition: opacity var(--duration-slow) var(--ease-out-soft);
 }
-.ph-machine > img {
-  display: block;
+.ph-machine:not([data-ready]) {
+  opacity: 0;
+}
+.ph-machine img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
   user-select: none;
+}
+/* Behind the body. --slide is 0 at rest, below it for the end of an English line and above it for
+   the end of an Arabic one: physical directions, as on the machine. */
+.ph-carriage {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--slide) * 56 * var(--u)));
+  transition: transform var(--duration-press) var(--ease-press);
+}
+/* Back to the start of a line, or to rest: slower than a letter. */
+.ph-carriage[data-return] {
+  transition-duration: 320ms;
+}
+.ph-body {
+  pointer-events: none;
 }
 /* On the photo's own paper: 122 to 608 across, and 40 more for the space added at its sides. */
 .ph .ph-paper {
@@ -76,6 +96,10 @@
   transition-duration: 40ms;
 }
 @media (prefers-reduced-motion: reduce) {
+  .ph-carriage {
+    transform: none;
+    transition: none;
+  }
   .ph-cap {
     transition: none;
   }

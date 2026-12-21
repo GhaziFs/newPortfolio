@@ -13,12 +13,14 @@ export const LINE = 26;
 export const MESSAGE_TOP = 112;
 export const MESSAGE_LINES = 8;
 
-// Zero-width: it gives the end of the text a position to measure.
-const END = '\u200b';
+// Zero-width: it gives the end of the text a position to measure. For Arabic it is a right-to-left
+// mark, so an empty line, or one with digits only, starts on the right.
+const END = { rtl: '\u200f', ltr: '\u200b' };
 
 /** Where the caret stands in the shown text, in screen px. */
 function caretRect(text: Text, at: number, rtl: boolean) {
   const value = text.data;
+  const last = at === value.length - 1; // on the end mark
   const range = document.createRange();
   const box = (from: number) => {
     range.setStart(text, from);
@@ -33,11 +35,11 @@ function caretRect(text: Text, at: number, rtl: boolean) {
   const before = value[at - 1];
   if (before && before !== '\n') {
     // The end mark shares the last Arabic letter's shape, so the word ends where the mark does.
-    const r = box(value[at] === END ? at : at - 1);
+    const r = box(last ? at : at - 1);
     if (r) return { x: back ? r.left : r.right, y: r.top, h: r.height };
   }
   const r = box(at);
-  return r && { x: rtl && value[at] !== END && value[at] !== '\n' ? r.right : r.left, y: r.top, h: r.height };
+  return r && { x: rtl && value[at] !== '\n' ? r.right : r.left, y: r.top, h: r.height };
 }
 
 type Props = {
@@ -100,7 +102,7 @@ export default function Paper({ tw, className = '', onType }: Props) {
         </label>
         <div className="tw-slot">
           <div ref={(el) => void (shown.current[f] = el)} aria-hidden="true" dir={direction} className="tw-type">
-            {values[f] + END}
+            {values[f] + END[direction]}
           </div>
           {long ? (
             <textarea id={`tw-${f}`} name={f} ref={ref} {...props} spellCheck={false} aria-describedby="tw-count" className="tw-type tw-field" />

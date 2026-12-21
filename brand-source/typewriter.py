@@ -1,23 +1,29 @@
-"""Puts the keyboard photo's keys in the typewriter photo, as one picture.
+"""Makes the typewriter of the contact section from two licensed photos. From the project root:
 
-    python dev/contact-lab/compose.py typewriter.jpg keyboard.jpg [output folder]
+    python brand-source/typewriter.py typewriter.jpg keyboard.jpg
 
-The typewriter keeps its own pixels: only the inside of its key opening changes. The photo ends in
-the middle of the keys, so the body goes on below from its own pixels: the sides are pieces of the
+The typewriter keeps its own pixels: only the inside of its key opening changes, for the keyboard
+photo's keys, and the maker's name goes, under the green metal beside it. The photo ends in the
+middle of the keys, so the body goes on below from its own pixels: the sides are pieces of the
 photo's sides, joined along their best seams, and the bottom is the frame above the keys turned over.
 
-Writes the pictures to the output folder (dev/contact-lab/ref/, which git ignores) and the places of
-the keys to dev/contact-lab/composite.ts. Coordinates here are px of 736-wide photos; sharper copies
-of the same photos work too (they are read at their size and the result grows with them).
+It is saved as two layers, which together are the picture: the carriage (roller, paper, knobs, bail)
+and the body in front of it. What the body hides of the carriage is filled from the same rows of the
+photo, for when the carriage slides.
+
+Writes src/assets/contact/ and src/components/typewriter/picture.ts. Coordinates here are px of
+736-wide photos; sharper copies of the same photos work too (they are read at their size and the
+result grows with them).
 """
 import json
+import os
 import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-HERE = Path(__file__).parent
-OUT = Path(sys.argv[3]) if len(sys.argv) > 3 else HERE / 'ref'
+ROOT = Path(__file__).parent.parent
+OUT = ROOT / 'src/assets/contact'
 OUT.mkdir(exist_ok=True)
 rng = np.random.default_rng(4)
 
@@ -100,6 +106,53 @@ def seam(a, b):
     return np.clip(np.arange(e.shape[0])[:, None] - path[None] + 0.5, 0, 1).astype(np.float32)
 
 
+def blur(q, radius):
+    """A soft blur of one channel of numbers (PIL blurs bytes only)."""
+    t = np.arange(-int(3 * radius), int(3 * radius) + 1)
+    k = np.exp(-t ** 2 / (2 * radius ** 2))
+    k /= k.sum()
+    for axis in (0, 1):
+        pad = [(len(t) // 2,) * 2 if i == axis else (0, 0) for i in (0, 1)]
+        q = np.apply_along_axis(np.convolve, axis, np.pad(q, pad, mode='edge'), k, 'valid')
+    return q
+
+
+def without_name(a):
+    """The metal over the maker's name: a piece from beside it, brought to the light it lands in."""
+    x0, y0, x1, y1 = [v * Z for v in (307, 940, 427, 969)]
+    top, end = y0 - 14 * Z, y1 + 14 * Z  # the rows of plain metal around it are enough
+    whole, a = a, a[top:end]
+    y0, y1 = y0 - top, y1 - top
+    w, h = x1 - x0, y1 - y0
+    # The light under the name: its surroundings, joined across it.
+    known = np.ones(a.shape[:2], np.float32)
+    known[y0 + 3 * Z:y1 - 3 * Z, x0 + 4 * Z:x1 - 4 * Z] = 0
+    near = lambda q: blur(q, 9 * Z)
+    weight = np.maximum(near(known), 1e-4)
+    light = np.dstack([near(a[..., i] * known) / weight for i in range(3)])
+    grain = a - np.dstack([blur(a[..., i], 6 * Z) for i in range(3)])
+    ring = np.ones((h, w), bool)
+    ring[4 * Z:-4 * Z, 5 * Z:-5 * Z] = False
+    best = None
+    for sx in [*range(150 * Z, x0 - w, 2), *range(x1 + 4 * Z, 560 * Z - w, 2)]:
+        for sy in range(y0 - 5 * Z, y0 + 6 * Z, 1):
+            piece = grain[sy:sy + h, sx:sx + w]
+            for flip in (1, -1):
+                q = piece[:, ::flip]
+                d = ((q - grain[y0:y1, x0:x1])[ring] ** 2).mean() + abs(q.std() - grain[y0:y1, 200 * Z:300 * Z].std()) * 4
+                if best is None or d < best[0]:
+                    best = (d, q)
+    m = Image.new('L', (w, h))
+    ImageDraw.Draw(m).rounded_rectangle([3 * Z, 3 * Z, w - 4 * Z, h - 4 * Z], 6 * Z, fill=255)
+    m = np.array(m.filter(ImageFilter.GaussianBlur(1.4 * Z))).astype(np.float32)[..., None] / 255
+    out = a.copy()
+    out[y0:y1, x0:x1] = a[y0:y1, x0:x1] * (1 - m) + (light[y0:y1, x0:x1] + best[1]).clip(0, 255) * m
+    done = whole.copy()
+    done[top:end] = out
+    return done
+
+
+P = without_name(P)
 cut = cut_out(P)
 canvas = np.zeros((H * Z, W * Z, 4), np.float32)
 put(canvas, cut[:SEAM * Z], PAD * Z, 0)
@@ -367,27 +420,98 @@ def with_keys(s):
 
 
 full, empty = with_keys(sheet), with_keys(bare)
-for w in (480, 816, W * G):
+
+# ---- Two layers. The body's upper outline, from left to right: its shoulder, the left spool, the
+# type basket, the right spool, the other shoulder.
+OUTLINE = [(30, 940), (39, 922), (43, 914.5), (47, 910), (48.5, 908.7), (72.5, 908.7), (74, 903), (79, 896), (87, 889), (96, 883.5), (103.5, 881),
+           (106, 877), (111, 872), (119, 868), (129, 865.8), (139, 865.2), (151, 866), (163, 869), (170, 873), (180, 875.5), (190, 880), (198, 886), (202.5, 892), (204, 898),
+           (225, 893.5), (250, 887), (275, 881.5), (300, 877), (320, 875.3), (337.5, 875.3), (338, 869.5), (354, 869.2), (355, 875), (371, 875.5), (372, 870), (375, 868.8),
+           (391, 868.8), (393, 873), (400, 874.5), (420, 876), (450, 880), (480, 886), (505, 891.5), (527, 896.5), (528, 891), (531.5, 885.5), (538, 880.5), (548, 876), (560, 872.5),
+           (565, 869.5), (575, 866.2), (587, 865.2), (598, 865.2), (610, 867), (621, 871), (628.5, 877.5), (630.5, 883.5), (639, 885), (649, 892), (655, 900), (657, 908.7),
+           (684, 908.7), (686, 910), (692, 912.5), (697, 919), (706, 940)]
+# Raised a little, but not on the spools' round caps, so the bright rims stay with the body and the carriage takes no trace of them.
+LIFT = 1.8
+front = shape([(x, y - (0.3 if 104 < x < 172 or 562 < x < 630 else LIFT)) for x, y in OUTLINE] + [(W, 940), (W, H), (-PAD, H), (-PAD, 940)], (W * Z, H * Z), Z, (PAD, 0))
+front = np.array(Image.fromarray((front * 255).astype(np.uint8)).resize(full.size, Image.BICUBIC)).astype(np.float32) / 255
+front = (front > 0.5).astype(np.float32)  # each pixel in one layer only: together they are the picture
+
+pic = np.array(full).astype(np.float32)
+body = pic.copy()
+body[..., 3] *= front
+carriage = pic.copy()
+hidden = front > 0
+# Row by row, the hidden part goes on from what shows beside it, between the same edges: the frame,
+# the roller and the paper, whose sides are at 122 and 608.
+CUTS = [(71, 122.5), (122.5, 608), (608, 660.5)]
+for y in range(858 * G, 907 * G):
+    for a, b in CUTS:
+        x0, x1 = round((a + PAD) * G), round((b + PAD) * G)
+        h = hidden[y, x0:x1]
+        if not h.any():
+            continue
+        row = carriage[y, x0:x1]
+        shown = np.flatnonzero(~h)
+        if len(shown) < 6 * G:  # nothing left to go on from: the row above, a little darker
+            row[h] = carriage[y - 1, x0:x1][h] * (0.985, 0.985, 0.985, 1)
+            continue
+        runs = np.split(shown, np.flatnonzero(np.diff(shown) > 1) + 1)
+        runs = [q for q in runs if len(q) >= 5 * G] or [max(runs, key=len)]
+        for x in np.flatnonzero(h):
+            options = []
+            for q in runs:
+                d = q[0] - x if x < q[0] else x - q[-1]
+                n = min(len(q), 40 * G)
+                t = d % (2 * n)
+                t = t if t < n else 2 * n - 1 - t
+                options.append((d, q[0] + t if x < q[0] else q[-1] - t))
+            options.sort()
+            v = row[options[0][1]].copy()
+            if len(options) > 1:  # between two parts that show, from one to the other
+                k = options[0][0] / (options[0][0] + options[1][0])
+                v = v * (1 - k) + row[options[1][1]] * k
+            row[x] = v
+carriage[hidden & (np.arange(H * G)[:, None] >= 907 * G)] = 0
+# Row by row leaves streaks: soften the filled part, which is all soft shadow in the photo too.
+part = slice(840 * G, 907 * G)
+smooth = np.dstack([blur(carriage[part][..., i], 1.6 * G) for i in range(4)])
+carriage[part] = np.where(hidden[part][..., None], smooth, carriage[part])
+outside = np.ones(hidden.shape, bool)
+outside[:, round((71 + PAD) * G):round((660.5 + PAD) * G)] = False
+carriage[hidden & outside] = 0
+
+for f in OUT.glob('*.webp'):
+    f.unlink()
+
+
+def save(a, name, w):
+    """An RGBA layer at a width, scaled premultiplied so its edges keep their color."""
     h = round(H * w / W)
-    a = np.array(full).astype(np.float32)
     pre = np.dstack([a[..., :3] * a[..., 3:] / 255, a[..., 3]])
-    ch = np.dstack([np.array(Image.fromarray(pre[..., i]).resize((w, h), Image.LANCZOS)) for i in range(4)]) if w != full.width else pre
+    ch = np.dstack([np.array(Image.fromarray(pre[..., i]).resize((w, h), Image.LANCZOS)) for i in range(4)]) if w != a.shape[1] else pre
     al = ch[..., 3:].clip(0, 255)
     rgb = np.where(al > 0.5, ch[..., :3] * 255 / np.maximum(al, 1), 0)
-    Image.fromarray(np.dstack([rgb, al]).clip(0, 255).round().astype(np.uint8), 'RGBA').save(OUT / f'typewriter-{w}.webp', quality=86, method=6)
+    Image.fromarray(np.dstack([rgb, al]).clip(0, 255).round().astype(np.uint8), 'RGBA').save(OUT / f'{name}-{w}.webp', quality=84, method=6)
+
+
+for w in (480, 816, 1224, W * G):
+    save(carriage, 'carriage', w)
+    save(body, 'body', w)
 well = (60, 1026, W - 60, OPEN_BOTTOM)
 for name, im in (('keys', full), ('keys-blank', empty)):
-    im.crop([v * G for v in well]).convert('RGB').save(OUT / f'{name}.webp', quality=86, method=6)
-full.save(OUT / 'typewriter-full.png')
+    im = im.crop([v * G for v in well]).convert('RGB')
+    im.save(OUT / f'{name}.webp', quality=80, method=6)
+if os.environ.get('PROOF'):  # full-size PNGs, to compare with the photo
+    full.save(Path(os.environ['PROOF']) / 'full.png')
+    for name, a in (('carriage', carriage), ('body', body)):
+        Image.fromarray(a.clip(0, 255).round().astype(np.uint8), 'RGBA').save(Path(os.environ['PROOF']) / f'{name}.png')
 
 place = lambda x, y: [round(KX + x * SCALE, 1), round(KY + y * SCALE, 1)]
 spots = {i: place(float(x), float(y)) for row, ids in zip(CENTERS, IDS) for (x, y), i in zip(row, ids)}
 spots |= {n: place(x, y) for n, (x, y) in EXTRA.items()}
-(HERE / 'composite.ts').write_text(
-    '// Generated by compose.py. Units are px of the typewriter photo.\n'
+(ROOT / 'src/components/typewriter/picture.ts').write_text(
+    '// Generated by brand-source/typewriter.py. Units are px of the typewriter photo.\n'
     f'export const SIZE = {{ width: {W}, height: {H} }};\n'
     f'export const WELL = {{ x: {well[0]}, y: {well[1]}, width: {well[2] - well[0]}, height: {well[3] - well[1]} }};\n'
-    f'export const PAPER_X = {122 + PAD};\n'
     f'export const KEY = {round(60 * SCALE, 1)};\n'
     f'export const SPACE = {{ x: {place(370, 357)[0]}, y: {place(370, 357)[1]}, width: {round(516 * SCALE, 1)}, height: {round(44 * SCALE, 1)} }};\n'
     'export const SPOTS: Record<string, [number, number]> = ' + json.dumps(spots, indent=2).replace('[\n    ', '[').replace(',\n    ', ', ').replace('\n  ]', ']') + ';\n', encoding='utf-8', newline='\n')

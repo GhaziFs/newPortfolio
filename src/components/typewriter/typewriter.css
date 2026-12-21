@@ -18,6 +18,10 @@
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
 }
 
+/* Tailwind's order. This file can load before index.css, and would otherwise put components under
+   the base styles. */
+@layer theme, base, components, utilities;
+
 @layer components {
   /* ---- Colors: everything the drawing uses. A set per body color. ---- */
   .tw,

@@ -25,6 +25,7 @@ export function useTypewriter() {
   const [lang, setLang] = useState<Lang>('ar');
   const [shift, setShift] = useState(false);
   const [prose, setProse] = useState<Lang>('ar'); // the language outside the address, which is Latin
+  const [active, setActive] = useState(false); // in use: before that, and after leaving, the machine rests
   const composing = useRef(false);
   const struck = useRef(false); // this input event's key was already shown, from keydown
   const timers = useRef(new Map<string, number>());
@@ -125,6 +126,7 @@ export function useTypewriter() {
 
   /** A click or tap on a drawn key. */
   const tap = (id: string) => {
+    setActive(true);
     strike(id);
     const el = fields.current[field];
     // With a mouse the device keyboard can go on from here. On a touch screen, focusing would bring
@@ -160,8 +162,14 @@ export function useTypewriter() {
     onChange: onChange(f),
     onKeyDown: onKeyDown(f),
     onKeyUp: (e: React.KeyboardEvent) => e.key === 'Shift' && setShift(false),
-    onFocus: () => activate(f),
-    onBlur: () => setShift(false),
+    onFocus: () => {
+      setActive(true);
+      activate(f);
+    },
+    onBlur: () => {
+      setActive(false);
+      setShift(false);
+    },
     onSelect: () => field === f && setCaret(fields.current[f]?.selectionStart ?? 0),
     onCompositionStart: () => void (composing.current = true),
     onCompositionEnd: () => {
@@ -181,7 +189,7 @@ export function useTypewriter() {
     onClick: () => tap(id),
   });
 
-  return { root, fields, values, field, caret, lang, shift, bind, key };
+  return { root, fields, values, field, caret, lang, shift, active, bind, key };
 }
 
 export type Typewriter = ReturnType<typeof useTypewriter>;

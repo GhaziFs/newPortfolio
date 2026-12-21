@@ -2,7 +2,7 @@ import { useState } from 'react';
 import ThemeToggle from '../../src/components/brand/ThemeToggle';
 import CodeTypewriter, { type Body } from '../../src/components/typewriter/CodeTypewriter';
 import { bidi } from '../../src/lib/bidi';
-import PhotoTypewriter from './PhotoTypewriter';
+import PhotoTypewriter from '../../src/components/typewriter/PhotoTypewriter';
 
 // The typewriters for the contact section. Development only, never built. Ghazi picked the photo; the
 // drawn one stays here to compare. The choice is in the address: ?v=photo|code&color=...
