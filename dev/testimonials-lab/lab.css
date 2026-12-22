@@ -1,0 +1,125 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* A. The typewriter's paper and type. Its colors and font come from .tw-paper. */
+  .typed-paper {
+    background: var(--tw-paper);
+    color: var(--tw-type);
+    font-family: var(--tw-font);
+  }
+  /* Nothing is typed yet. typeOn.ts opens the clip. */
+  @media (prefers-reduced-motion: no-preference) {
+    .typed {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  /* B. A pegboard: the identity's dots, large and far apart, only between the notes. */
+  .note-board {
+    background-image: radial-gradient(var(--color-line) 2.5px, transparent 3px);
+    background-size: 24px 24px;
+    background-position: center;
+  }
+  /* Two torn ends, cut in teeth. */
+  .note-tape {
+    clip-path: polygon(0 0, 100% 0, 97% 17%, 100% 33%, 97% 50%, 100% 67%, 97% 83%, 100% 100%, 0 100%, 3% 83%, 0 67%, 3% 50%, 0 33%, 3% 17%);
+  }
+  /* Lifting: the paper goes up and its shadow stays behind, further away. */
+  .note-paper,
+  .note-shadow {
+    transition: translate var(--duration-base) var(--ease-out-soft);
+  }
+  .note-shadow {
+    translate: 6px 8px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .note:hover {
+      z-index: 1;
+    }
+    .note:hover .note-paper {
+      translate: -3px -8px;
+    }
+    .note:hover .note-shadow {
+      translate: 10px 13px;
+    }
+  }
+
+  /* C. Ruled lines, one under each line of text. */
+  .index-lines {
+    --rule: 2rem;
+    line-height: var(--rule);
+    background: repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px), var(--color-line) calc(var(--rule) - 1px) var(--rule)) 0 -0.3rem;
+  }
+  /* The stack: the back card stands higher, so its head shows over the front one. */
+  .index-stack {
+    --peek: 5.5rem;
+    padding-top: var(--peek);
+  }
+  .index-card-stacked {
+    grid-area: 1 / 1;
+    z-index: 2;
+    rotate: -0.6deg;
+  }
+  .index-card-stacked[data-front='false'] {
+    z-index: 1;
+    translate: 0 calc(var(--peek) * -1);
+    rotate: 0.8deg;
+  }
+  /* A swap, like shuffling two cards: each goes out to its own side until they are clear of each
+     other, and comes back in the other's place. */
+  .index-card-stacked[data-moved] {
+    animation: index-to-front 0.56s var(--ease-out-soft);
+  }
+  .index-card-stacked[data-moved][data-front='false'] {
+    animation-name: index-to-back;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .note-paper,
+    .note-shadow {
+      transition: none;
+    }
+    .note:hover .note-paper {
+      translate: none;
+    }
+    .note:hover .note-shadow {
+      translate: 6px 8px;
+    }
+    .index-card-stacked[data-moved] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes index-to-front {
+  0% {
+    z-index: 1;
+    translate: 0 calc(var(--peek) * -1);
+    rotate: 0.8deg;
+    animation-timing-function: ease-in;
+  }
+  49% {
+    z-index: 1;
+  }
+  50% {
+    z-index: 2;
+    translate: calc(var(--side) * 52%) calc(var(--peek) * -0.5);
+    rotate: calc(var(--side) * 3deg);
+  }
+}
+@keyframes index-to-back {
+  0% {
+    z-index: 2;
+    translate: 0 0;
+    rotate: -0.6deg;
+    animation-timing-function: ease-in;
+  }
+  49% {
+    z-index: 2;
+  }
+  50% {
+    z-index: 1;
+    translate: calc(var(--side) * 52%) calc(var(--peek) * -0.5);
+    rotate: calc(var(--side) * 3deg);
+  }
+}
