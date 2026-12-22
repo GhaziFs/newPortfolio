@@ -59,17 +59,14 @@ export const en = {
       'I worked in the Hajj season, and there I learned that technology has to be easy for everyone, whatever their language and wherever they come from.',
       'Today I work on "Minhaj", an app by the Muslim World League that serves Muslims around the world in more than one language. And our motto: From Makkah to the world.',
     ],
-    // After the first paragraph: a line, then the logos. Each logo's name is its alt text only.
+    // After the first paragraph: a line, then the logos on stickers. Each logo's name is its alt text only.
     partners: {
       label: 'Some of the Makkah organizations I worked with:',
       wadiMakkah: 'Wadi Makkah',
       kahatain: 'Kahatain',
     },
-    // The app's small logo stands before this word. It must appear in one of the paragraphs.
-    app: {
-      word: '"Minhaj"',
-      logoAlt: 'Minhaj',
-    },
+    // The app's logo, on a sticker beside the last paragraph.
+    appLogoAlt: 'Minhaj',
     // Set in bold accent. It must appear in one of the paragraphs.
     highlight: 'From Makkah to the world',
     photoAlt: 'The Makkah clock tower seen through a dark stone arch',

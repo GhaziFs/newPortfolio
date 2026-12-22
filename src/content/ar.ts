@@ -63,17 +63,14 @@ export const ar: SiteContent = {
       'اشتغلت في موسم الحج، وهناك تعلمت إن التقنية لازم تكون سهلة لكل شخص، مهما كانت لغته أو من وين جاي.',
       'اليوم أشتغل في تطبيق «منهاج» التابع لرابطة العالم الإسلامي، اللي يخدم المسلمين حول العالم بأكثر من لغة. وشعارنا: من مكة إلى العالم.',
     ],
-    // After the first paragraph: a line, then the logos. Each logo's name is its alt text only.
+    // After the first paragraph: a line, then the logos on stickers. Each logo's name is its alt text only.
     partners: {
       label: 'ومن المكاويين اللي اشتغلت معهم:',
       wadiMakkah: 'وادي مكة',
       kahatain: 'كهاتين',
     },
-    // The app's small logo stands before this word. It must appear in one of the paragraphs.
-    app: {
-      word: '«منهاج»',
-      logoAlt: 'منهاج',
-    },
+    // The app's logo, on a sticker beside the last paragraph.
+    appLogoAlt: 'منهاج',
     // Set in bold accent. It must appear in one of the paragraphs.
     highlight: 'من مكة إلى العالم',
     photoAlt: 'برج الساعة في مكة من خلال قوس حجري معتم',

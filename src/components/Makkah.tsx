@@ -36,32 +36,19 @@ function EnterOnView({ className = '', children }: { className?: string; childre
   );
 }
 
-/** A logo in the color of the text around it: the file is only a mask. Size it with className. */
-const Logo = ({ src, alt, className }: { src: string; alt: string; className: string }) => (
-  <span role="img" aria-label={alt} className={`inline-block bg-current ${className}`} style={{ mask: `url("${src}") center / contain no-repeat` }} />
+/** A logo in its own colors on a sticker, as if stuck on the wall: light in both modes, with a white
+ *  edge and a soft shadow. className sets the padding and the tilt, size the logo's own size. */
+const LogoSticker = ({ src, alt, size, className }: { src: string; alt: string; size: string; className: string }) => (
+  <span data-theme="light" className={`inline-block shrink-0 rounded-key border-4 border-sticker bg-paper shadow-md shadow-ink/25 ${className}`}>
+    <img src={src} alt={alt} loading="lazy" decoding="async" draggable={false} className={`block select-none ${size}`} />
+  </span>
 );
 
-/** The app's name with its logo before it. Shorter than the line, so the lines keep their spacing. */
-function withApp(text: string) {
-  const [before, after] = text.split(makkah.app.word);
-  if (after === undefined) return bidi(text);
-  return (
-    <>
-      {bidi(before)}
-      <span className="whitespace-nowrap">
-        <Logo src={minhaj} alt={makkah.app.logoAlt} className="me-[0.3em] size-[1.3em] align-[-0.3em]" />
-        {bidi(makkah.app.word)}
-      </span>
-      {bidi(after)}
-    </>
-  );
-}
-
-function Paragraph({ text, style }: { text: string; style: React.CSSProperties }) {
+function Paragraph({ text }: { text: string }) {
   const [before, after] = text.split(makkah.highlight);
   return (
-    <p className="enter-rise" style={style}>
-      {withApp(before)}
+    <p>
+      {bidi(before)}
       {after !== undefined && (
         <>
           <strong className="whitespace-nowrap font-bold text-accent-text">{bidi(makkah.highlight)}</strong>
@@ -72,16 +59,17 @@ function Paragraph({ text, style }: { text: string; style: React.CSSProperties }
   );
 }
 
-/** Who Ghazi worked with in Makkah. The heights differ so that the two look the same size. */
+/** Who Ghazi worked with in Makkah: the stickers follow the words on the same line, and go under
+ *  them together where there is no room. */
 const Partners = ({ style }: { style: React.CSSProperties }) => (
-  <div className="enter-rise" style={style}>
+  <div className="enter-rise flex flex-wrap items-center gap-x-4 gap-y-3" style={style}>
     <p>{bidi(makkah.partners.label)}</p>
-    <ul className="mt-3 flex items-center gap-8">
+    <ul className="flex items-center gap-3">
       <li className="flex">
-        <Logo src={wadiMakkah} alt={makkah.partners.wadiMakkah} className="h-10 w-23" />
+        <LogoSticker src={wadiMakkah} alt={makkah.partners.wadiMakkah} size="h-auto w-24" className="-rotate-3 p-2" />
       </li>
       <li className="flex">
-        <Logo src={kahatain} alt={makkah.partners.kahatain} className="h-11 w-23" />
+        <LogoSticker src={kahatain} alt={makkah.partners.kahatain} size="h-auto w-26" className="rotate-2 p-2" />
       </li>
     </ul>
   </div>
@@ -94,7 +82,7 @@ const Partners = ({ style }: { style: React.CSSProperties }) => (
 const Makkah: React.FC = () => (
   <section id="makkah" className="relative isolate overflow-hidden bg-paper pb-20 pt-10 text-ink sm:pb-24 lg:py-20">
     <h2 className="sr-only">{bidi(makkah.title)}</h2>
-    <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-gutter lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+    <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-gutter lg:grid-cols-[1fr_1.5fr] lg:gap-10 xl:grid-cols-[1fr_1.2fr] xl:gap-16">
       <EnterOnView>
         <p dir="ltr" className="enter-line w-fit font-mono text-label text-muted">
           {bidi(makkah.coordinates)}
@@ -102,7 +90,13 @@ const Makkah: React.FC = () => (
         <div className="mt-5 max-w-read space-y-5 text-body">
           {makkah.paragraphs.map((text, i) => (
             <React.Fragment key={text}>
-              <Paragraph text={text} style={delay(0.15 + i * 0.1)} />
+              {/* The last one is about the app: its logo is beside it, and under it on phones. */}
+              <div className="enter-rise items-center gap-7 sm:flex" style={delay(0.15 + i * 0.1)}>
+                <Paragraph text={text} />
+                {i === makkah.paragraphs.length - 1 && (
+                  <LogoSticker src={minhaj} alt={makkah.appLogoAlt} size="size-24" className="mt-5 rotate-[4deg] p-3 sm:mt-0" />
+                )}
+              </div>
               {i === 0 && <Partners style={delay(0.2)} />}
             </React.Fragment>
           ))}
