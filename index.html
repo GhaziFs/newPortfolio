@@ -8,6 +8,27 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/src/assets/brand/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>%SITE_TITLE%</title>
+
+    <!-- %SITE_...% values are filled in by vite.config.ts. Share platforms need absolute URLs.
+         og-image.png is built by brand-source/og-image.py. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="%SITE_TITLE%" />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="%SITE_IMAGE_ALT%" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%SITE_TITLE%" />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
+    <meta name="twitter:image:alt" content="%SITE_IMAGE_ALT%" />
+
+    <!-- Browser bar color: --gs-paper of each mode in src/index.css. Follows the device until a
+         script below (or src/lib/theme.ts) points it at the chosen mode. -->
+    <meta name="theme-color" content="#f1efea" media="(prefers-color-scheme: light)" data-mode="light" />
+    <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)" data-mode="dark" />
     <script>
       // Picks light or dark before the first paint, so the page never flashes the wrong mode.
       // A saved choice wins, otherwise the device setting. Keep in sync with src/lib/theme.ts.
@@ -15,7 +36,11 @@
         var saved = null;
         try { saved = localStorage.getItem('theme'); } catch (e) {}
         var dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var theme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+          meta.media = meta.dataset.mode === theme ? 'all' : 'not all';
+        });
       })();
     </script>
   </head>

@@ -18,9 +18,17 @@ function savedTheme(): Theme | null {
   }
 }
 
+/** Sets the page colors, and the browser bar color that goes with them. */
+function applyTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+    meta.media = meta.dataset.mode === theme ? 'all' : 'not all';
+  });
+}
+
 /** Applies a theme and remembers it as the visitor's choice. */
 export function chooseTheme(theme: Theme) {
-  document.documentElement.dataset.theme = theme;
+  applyTheme(theme);
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {
@@ -34,7 +42,7 @@ export function followSystem(onChange: (theme: Theme) => void): () => void {
   const listener = () => {
     if (savedTheme()) return;
     const theme: Theme = query.matches ? 'dark' : 'light';
-    document.documentElement.dataset.theme = theme;
+    applyTheme(theme);
     onChange(theme);
   };
   query.addEventListener('change', listener);
