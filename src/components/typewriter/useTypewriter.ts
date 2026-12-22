@@ -8,13 +8,11 @@ export const FIELDS: Field[] = ['name', 'email', 'message'];
 /** Longest text per field. The message also stops when the lines on the paper are full. */
 export const MAX: Record<Field, number> = { name: 40, email: 80, message: 240 };
 
-const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /**
  * The typing itself, shared by every drawing of the typewriter. The real form fields hold the text:
  * the drawn keys edit them, a device or phone keyboard types in them directly, and the paper shows
- * what they hold. A drawing puts `root` on its outer element, data-key on its keys, and may have a
- * .tw-bar, which strikes with every letter. `onStrike` hears every key, for the sounds.
+ * what they hold. The typewriter puts `root` on its outer element and data-key on its keys.
+ * `onStrike` hears every key, for the sounds.
  */
 export function useTypewriter<Root extends HTMLElement = HTMLDivElement>(onStrike?: (id: string) => void) {
   const root = useRef<Root>(null);
@@ -44,10 +42,6 @@ export function useTypewriter<Root extends HTMLElement = HTMLDivElement>(onStrik
       clearTimeout(timers.current.get(id));
       timers.current.set(id, window.setTimeout(() => delete key.dataset.down, 110));
     }
-    if (id === 'back' || id === 'shift' || id === 'lang' || id === 'enter' || id === 'space' || reduceMotion()) return;
-    root.current
-      .querySelector('.tw-bar')
-      ?.animate([{ transform: 'rotate(0deg)', opacity: 1 }, { transform: 'rotate(var(--strike, 60deg))', opacity: 1, offset: 0.4 }, { transform: 'rotate(0deg)', opacity: 1 }], 130);
   }, []);
 
   const speak = useCallback((l: Lang, active: Field) => {
