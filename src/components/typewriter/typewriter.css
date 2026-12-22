@@ -135,7 +135,7 @@
     outline: none;
   }
   .tw-field::selection {
-    background: rgb(255 79 31 / 0.3);
+    background: color-mix(in oklab, var(--color-accent) 30%, transparent);
   }
   .tw-caret {
     position: absolute;
