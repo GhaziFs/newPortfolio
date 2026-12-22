@@ -2,6 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { content } from '../content';
 import { bidi } from '../lib/bidi';
 import Sticker from './hero/Sticker';
+import kahatain from '../assets/makkah/kahatain.webp';
+import minhaj from '../assets/makkah/minhaj.svg';
+import wadiMakkah from '../assets/makkah/wadi-makkah.webp';
 import s480 from '../assets/sticker/makkah-sticker-480.webp';
 import s720 from '../assets/sticker/makkah-sticker-720.webp';
 import s960 from '../assets/sticker/makkah-sticker-960.webp';
@@ -33,11 +36,32 @@ function EnterOnView({ className = '', children }: { className?: string; childre
   );
 }
 
+/** A logo in the color of the text around it: the file is only a mask. Size it with className. */
+const Logo = ({ src, alt, className }: { src: string; alt: string; className: string }) => (
+  <span role="img" aria-label={alt} className={`inline-block bg-current ${className}`} style={{ mask: `url("${src}") center / contain no-repeat` }} />
+);
+
+/** The app's name with its logo before it. Shorter than the line, so the lines keep their spacing. */
+function withApp(text: string) {
+  const [before, after] = text.split(makkah.app.word);
+  if (after === undefined) return bidi(text);
+  return (
+    <>
+      {bidi(before)}
+      <span className="whitespace-nowrap">
+        <Logo src={minhaj} alt={makkah.app.logoAlt} className="me-[0.3em] size-[1.3em] align-[-0.3em]" />
+        {bidi(makkah.app.word)}
+      </span>
+      {bidi(after)}
+    </>
+  );
+}
+
 function Paragraph({ text, style }: { text: string; style: React.CSSProperties }) {
   const [before, after] = text.split(makkah.highlight);
   return (
     <p className="enter-rise" style={style}>
-      {bidi(before)}
+      {withApp(before)}
       {after !== undefined && (
         <>
           <strong className="whitespace-nowrap font-bold text-accent-text">{bidi(makkah.highlight)}</strong>
@@ -48,9 +72,24 @@ function Paragraph({ text, style }: { text: string; style: React.CSSProperties }
   );
 }
 
+/** Who Ghazi worked with in Makkah. The heights differ so that the two look the same size. */
+const Partners = ({ style }: { style: React.CSSProperties }) => (
+  <div className="enter-rise" style={style}>
+    <p>{bidi(makkah.partners.label)}</p>
+    <ul className="mt-3 flex items-center gap-8">
+      <li className="flex">
+        <Logo src={wadiMakkah} alt={makkah.partners.wadiMakkah} className="h-10 w-23" />
+      </li>
+      <li className="flex">
+        <Logo src={kahatain} alt={makkah.partners.kahatain} className="h-11 w-23" />
+      </li>
+    </ul>
+  </div>
+);
+
 /**
  * Where Ghazi comes from: the hero mirrored, and calmer. The same sticker on the other side, tilted
- * the other way, beside two paragraphs. Only as tall as its content.
+ * the other way, beside a few short paragraphs. Only as tall as its content.
  */
 const Makkah: React.FC = () => (
   <section id="makkah" className="relative isolate overflow-hidden bg-paper pb-20 pt-10 text-ink sm:pb-24 lg:py-20">
@@ -62,7 +101,10 @@ const Makkah: React.FC = () => (
         </p>
         <div className="mt-5 max-w-read space-y-5 text-body">
           {makkah.paragraphs.map((text, i) => (
-            <Paragraph key={text} text={text} style={delay(0.15 + i * 0.1)} />
+            <React.Fragment key={text}>
+              <Paragraph text={text} style={delay(0.15 + i * 0.1)} />
+              {i === 0 && <Partners style={delay(0.2)} />}
+            </React.Fragment>
           ))}
         </div>
       </EnterOnView>

@@ -59,9 +59,21 @@ export const ar: SiteContent = {
     title: 'من مكة',
     coordinates: '// 21.4225° N · 39.8262° E',
     paragraphs: [
-      'أنا مكاوي، وكل خبراتي كانت في جهات مكاوية الأصل. اشتغلت في موسم الحج، وهناك تعلمت إن التقنية لازم تكون سهلة لكل شخص، مهما كانت لغته أو من وين جاي.',
+      'أنا مكاوي، وكل خبراتي كانت في جهات مكاوية الأصل.',
+      'اشتغلت في موسم الحج، وهناك تعلمت إن التقنية لازم تكون سهلة لكل شخص، مهما كانت لغته أو من وين جاي.',
       'اليوم أشتغل في تطبيق «منهاج» التابع لرابطة العالم الإسلامي، اللي يخدم المسلمين حول العالم بأكثر من لغة. وشعارنا: من مكة إلى العالم.',
     ],
+    // After the first paragraph: a line, then the logos. Each logo's name is its alt text only.
+    partners: {
+      label: 'ومن المكاويين اللي اشتغلت معهم:',
+      wadiMakkah: 'وادي مكة',
+      kahatain: 'كهاتين',
+    },
+    // The app's small logo stands before this word. It must appear in one of the paragraphs.
+    app: {
+      word: '«منهاج»',
+      logoAlt: 'منهاج',
+    },
     // Set in bold accent. It must appear in one of the paragraphs.
     highlight: 'من مكة إلى العالم',
     photoAlt: 'برج الساعة في مكة من خلال قوس حجري معتم',

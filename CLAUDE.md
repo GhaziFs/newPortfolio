@@ -57,6 +57,7 @@
 - `src/components/brand/`: الكيكاب (`Keycap`، ومعه `KeyLayers` لأي مفتاح) والشعار المختصر (`LogoMark`) وزر الوضع (`ThemeToggle`)
 - `src/components/hero/`: الكلمة المميزة في العنوان (`HighlightWord`)، والملصق (`Sticker`) الذي يستخدمه أيضاً قسم «من مكة» (`src/components/Makkah.tsx`)
 - `src/components/projects/`: الملف الكبير (`FileCover`) ومجلد المشروع الزجاجي (`ProjectFolder`). الفتح التلقائي والإغلاق مع التمرير في `src/components/Projects.tsx`. نسخ WebP من شعارات المشاريع في `src/assets/projects/`، والأصول في `src/assets/` كما هي.
+- `src/assets/makkah/`: شعارات قسم «من مكة» بلون واحد (وادي مكة وكهاتين ومنهاج). يصنع `brand-source/partner-logos.py` الأولين، والأصول الثلاثة في `gs-brand/` خارج المشروع.
 - `src/assets/clients/`: نسخ WebP من صورتي قسم العملاء (`Testimonials.tsx`)، والأصلان في `src/assets/` كما هما.
 - `src/components/typewriter/`: الآلة الكاتبة. `useTypewriter` منطق الكتابة (الحقول الحقيقية هي مصدر النص، والمفاتيح المرسومة تعدّلها)، و`Paper` الورقة وفوقها الحقول الشفافة، و`layout` توزيع المفاتيح، و`PhotoTypewriter` الآلة المعتمدة، ومواضع مفاتيحها في `picture.ts` (يولّده السكربت)، والأصوات في `sound.ts` (Web Audio بلا ملفات)، وسحب الورقة وطيّها في `takeOut.ts`.
 - `src/assets/contact/`: صور الآلة الكاتبة: أربع طبقات (`frame-*` و`sheet-*` و`bail-*` المتحركة معاً، و`body-*` الثابتة) والمفاتيح (`keys` و`keys-blank`). **صورتا الآلة والكيبورد الأصليتان مرخّصتان، بتأكيد غازي في 21 ديسمبر 2026.** اسم المصدر لم يُسجَّل بعد. الأصلان في `gs-brand/` على جهاز غازي خارج المشروع.
