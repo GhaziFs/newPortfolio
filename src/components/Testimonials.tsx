@@ -1,84 +1,73 @@
-import React, { useRef, useEffect, useState } from 'react';
 import type { Testimonial } from '../types';
 import { content } from '../content';
 import { bidi } from '../lib/bidi';
+// WebP copies of the originals in src/assets/, small enough for a sticker.
+import ayman from '../assets/clients/ayman.webp';
+import knowledgeX from '../assets/clients/knowledgex.webp';
 
-import ayaman from "../assets/AyamanAvatar.e721099550b5f9e0e6f4.png";
-import knowldgex from "../assets/logoPrev.7f160c313d700b48045c.jpg";
+const { title, items } = content.testimonials;
 
-const { testimonials } = content;
-
-const testimonialsData: Testimonial[] = [
-  {
-    ...testimonials.items.ayman,
-    avatar: ayaman,
-  },
-  {
-    ...testimonials.items.salwa,
-    avatar: knowldgex,
-  },
+const testimonials: Testimonial[] = [
+  { ...items.ayman, avatar: ayman },
+  { ...items.salwa, avatar: knowledgeX },
 ];
 
-const TestimonialCard: React.FC<{ testimonial: Testimonial; isVisible: boolean; index: number }> = ({ testimonial, isVisible, index }) => (
-    <div 
-      className={`bg-gray-800/50 p-8 rounded-lg border border-gray-700 flex flex-col items-center text-center transition-all duration-500 hover:-translate-y-1 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-      style={{ transitionDelay: `${index * 150}ms` }}
-    >
-        <img src={testimonial.avatar} alt={testimonial.name} className="w-20 h-20 rounded-full mb-4 border-2 border-teal-400" />
-        <p className="text-gray-300 mb-6 flex-grow">{bidi(testimonial.quote)}</p>
-        <div>
-          <div className="font-bold text-white">{bidi(testimonial.name)}</div>
-          <div className="text-sm text-teal-400">{bidi(testimonial.title)}</div>
-        </div>
-    </div>
+/** A strip of tape: the section's one touch of the accent. */
+const Tape = () => <span aria-hidden="true" className="note-tape absolute -top-4 left-1/2 z-10 h-8 w-28 -translate-x-1/2 -rotate-3 bg-accent" />;
+
+/** A drawing pin seen from above. */
+const Pin = () => (
+  <span aria-hidden="true" className="absolute -top-3 left-1/2 z-10 grid size-7 -translate-x-1/2 place-items-center rounded-full border-2 border-sticker-ink bg-sticker">
+    <span className="size-2.5 rounded-full bg-sticker-ink" />
+  </span>
 );
 
-const Testimonials: React.FC = () => {
-    const sectionRef = useRef<HTMLDivElement>(null);
-    const [isVisible, setIsVisible] = useState(false);
-  
-    useEffect(() => {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            observer.unobserve(entry.target);
-          }
-        },
-        { threshold: 0.2 }
-      );
-  
-      if (sectionRef.current) {
-        observer.observe(sectionRef.current);
-      }
-  
-      return () => {
-        if (sectionRef.current) {
-          // eslint-disable-next-line react-hooks/exhaustive-deps
-          observer.unobserve(sectionRef.current);
-        }
-      };
-    }, []);
+/** One paper note with tape, then one ink note with a pin, and so on. */
+function Note({ item, index }: { item: Testimonial; index: number }) {
+  const ink = index % 2 === 1;
   return (
-    <section 
-      id="testimonials" 
-      ref={sectionRef} 
-      className={`py-20 bg-gray-900 transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-16 blur-md'}`}
-    >
-      <div className="container mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-          <span className="bg-clip-text text-transparent bg-linear-to-l/srgb from-teal-400 to-blue-500">
-            {bidi(testimonials.title)}
-          </span>
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {testimonialsData.map((testimonial, index) => (
-            <TestimonialCard key={index} testimonial={testimonial} isVisible={isVisible} index={index}/>
+    <figure className={`note relative w-full max-w-[29rem] ${ink ? 'rotate-2 lg:mt-14' : '-rotate-2'}`}>
+      <div aria-hidden="true" className="note-shadow halftone absolute inset-0 text-muted" />
+      {/* Square, and taller only when the words need it (on phones). The ink note's light edge keeps
+          it apart from the board in dark mode. */}
+      <div
+        data-theme={ink ? 'dark' : 'light'}
+        className={`note-paper relative flex aspect-square flex-col justify-between border-2 bg-surface p-6 pt-9 text-ink sm:p-8 sm:pt-10 ${ink ? 'border-ink' : 'border-line'}`}
+      >
+        {ink ? <Pin /> : <Tape />}
+        <blockquote className="text-body">{bidi(item.quote)}</blockquote>
+        <figcaption className="mt-5 pe-20">
+          <span className="block text-body font-bold">{bidi(item.name)}</span>
+          <span className="block text-label text-muted">{bidi(item.title)}</span>
+        </figcaption>
+        {/* The photo or logo as a sticker on the corner. Decorative: the name is beside it. */}
+        <img
+          src={item.avatar}
+          alt=""
+          width={288}
+          height={288}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className={`absolute -end-3 -bottom-4 size-20 rounded-key border-4 border-sticker bg-sticker object-cover shadow-sm shadow-ink/20 select-none sm:-end-5 sm:size-24 ${ink ? '-rotate-6' : 'rotate-6'}`}
+        />
+      </div>
+    </figure>
+  );
+}
+
+/** What clients say: notes stuck on a pegboard. */
+export default function Testimonials() {
+  return (
+    <section id="testimonials" className="overflow-hidden bg-paper py-section text-ink">
+      <div className="mx-auto max-w-6xl px-gutter">
+        <h2 className="text-h2 font-bold">{bidi(title)}</h2>
+        <div className="note-board -mx-3 mt-12 grid justify-items-center gap-14 rounded-card border-2 border-ink bg-surface px-5 py-12 sm:mx-0 sm:px-10 sm:py-16 lg:grid-cols-2 lg:items-start lg:gap-10">
+          {testimonials.map((item, i) => (
+            <Note key={item.name} item={item} index={i} />
           ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default Testimonials;
+}

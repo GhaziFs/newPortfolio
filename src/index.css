@@ -122,24 +122,6 @@
   /* Motion: ease-press for anything that goes down like a key, ease-out-soft for entrances. */
   --ease-press: cubic-bezier(0.3, 0.7, 0.4, 1);
   --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
-
-  /* Tailwind 3 palette values: Tailwind 4 ships slightly different shades.
-     Used by the current (pre-redesign) sections only. */
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
-  --color-gray-700: #374151;
-  --color-gray-800: #1f2937;
-  --color-gray-900: #111827;
-  --color-teal-300: #5eead4;
-  --color-teal-400: #2dd4bf;
-  --color-teal-500: #14b8a6;
-  --color-teal-600: #0d9488;
-  --color-blue-400: #60a5fa;
-  --color-blue-500: #3b82f6;
-  --color-purple-500: #a855f7;
-  --color-pink-400: #f472b6;
 }
 
 /* Custom properties resolve where they are declared, so the tokens are declared again on every
@@ -353,6 +335,34 @@
   }
   .file-item[data-flying] > .file-flyer {
     will-change: transform, opacity;
+  }
+  /* The clients' notes (src/components/Testimonials.tsx) on a pegboard: small dots, far apart, that
+     stay behind the notes. */
+  .note-board {
+    background: radial-gradient(var(--color-line) 1.5px, transparent 2px) center / 32px 32px var(--color-surface);
+  }
+  /* Tape with two torn ends, cut in teeth. */
+  .note-tape {
+    clip-path: polygon(0 0, 100% 0, 97% 17%, 100% 33%, 97% 50%, 100% 67%, 97% 83%, 100% 100%, 0 100%, 3% 83%, 0 67%, 3% 50%, 0 33%, 3% 17%);
+  }
+  .note-shadow {
+    translate: 6px 8px;
+  }
+  /* With a mouse only, never on touch: the paper lifts and its shadow stays behind, further away. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .note-paper,
+    .note-shadow {
+      transition: translate var(--duration-base) var(--ease-out-soft);
+    }
+    .note:hover {
+      z-index: 1;
+    }
+    .note:hover .note-paper {
+      translate: -3px -8px;
+    }
+    .note:hover .note-shadow {
+      translate: 10px 13px;
+    }
   }
   /* A sticker drifting with the mouse (set from Sticker.tsx). */
   .sticker-drift {
