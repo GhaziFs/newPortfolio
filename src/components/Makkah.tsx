@@ -36,10 +36,11 @@ function EnterOnView({ className = '', children }: { className?: string; childre
   );
 }
 
-/** A logo in its own colors on a sticker, as if stuck on the wall: light in both modes, with a white
- *  edge and a soft shadow. className sets the padding and the tilt, size the logo's own size. */
+/** A logo in its own colors, tilted, on light paper in both modes: it blends into the page in light
+ *  mode, and keeps the logo's dark parts readable in dark mode. className sets the padding, the tilt
+ *  and any frame, size the logo's own size. */
 const LogoSticker = ({ src, alt, size, className }: { src: string; alt: string; size: string; className: string }) => (
-  <span data-theme="light" className={`inline-block shrink-0 rounded-key border-4 border-sticker bg-paper shadow-md shadow-ink/25 ${className}`}>
+  <span data-theme="light" className={`inline-block shrink-0 rounded-key bg-paper ${className}`}>
     <img src={src} alt={alt} loading="lazy" decoding="async" draggable={false} className={`block select-none ${size}`} />
   </span>
 );
@@ -66,10 +67,10 @@ const Partners = ({ style }: { style: React.CSSProperties }) => (
     <p>{bidi(makkah.partners.label)}</p>
     <ul className="flex items-center gap-3">
       <li className="flex">
-        <LogoSticker src={wadiMakkah} alt={makkah.partners.wadiMakkah} size="h-auto w-24" className="-rotate-3 p-2" />
+        <LogoSticker src={wadiMakkah} alt={makkah.partners.wadiMakkah} size="h-auto w-26" className="-rotate-3 p-2" />
       </li>
       <li className="flex">
-        <LogoSticker src={kahatain} alt={makkah.partners.kahatain} size="h-auto w-26" className="rotate-2 p-2" />
+        <LogoSticker src={kahatain} alt={makkah.partners.kahatain} size="h-auto w-28" className="rotate-2 p-2" />
       </li>
     </ul>
   </div>
@@ -90,11 +91,11 @@ const Makkah: React.FC = () => (
         <div className="mt-5 max-w-read space-y-5 text-body">
           {makkah.paragraphs.map((text, i) => (
             <React.Fragment key={text}>
-              {/* The last one is about the app: its logo is beside it, and under it on phones. */}
+              {/* The last one is about the app: its logo is beside it, framed like a sticker, and under it on phones. */}
               <div className="enter-rise items-center gap-7 sm:flex" style={delay(0.15 + i * 0.1)}>
                 <Paragraph text={text} />
                 {i === makkah.paragraphs.length - 1 && (
-                  <LogoSticker src={minhaj} alt={makkah.appLogoAlt} size="size-24" className="mt-5 rotate-[4deg] p-3 sm:mt-0" />
+                  <LogoSticker src={minhaj} alt={makkah.appLogoAlt} size="size-24" className="mt-5 rotate-[4deg] border-4 border-sticker p-3 shadow-md shadow-ink/25 sm:mt-0" />
                 )}
               </div>
               {i === 0 && <Partners style={delay(0.2)} />}
