@@ -1,8 +1,10 @@
 import { ar } from './ar';
-import type { en } from './en';
+import type { archivedProjects, en } from './en';
 
-// en.ts holds the original copy and defines the shape every language must match.
+// en.ts defines the shape every language must match.
 export type SiteContent = typeof en;
+
+export type ArchivedProject = (typeof archivedProjects)[number];
 
 // The language the site shows.
 export const content: SiteContent = ar;

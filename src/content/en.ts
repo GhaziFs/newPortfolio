@@ -1,4 +1,4 @@
-// Original English copy. Every other language must match this shape (see index.ts).
+// English copy. Every other language must match this shape (see index.ts).
 export const en = {
   meta: {
     title: 'GhaziDev',
@@ -22,13 +22,12 @@ export const en = {
   hero: {
     photoAlt: 'Ghazi from behind, working on his laptop in a dark room lit by the screen',
     photoCaption: 'FIG. 01 — LATE-NIGHT BUILD',
-    greeting: "Hello there! 👋 I'm Ghazi",
-    headline: 'Passionate & Creative Web Developer',
+    title: "Hello, I'm Ghazi",
     description:
-      'A passionate and creative web developer with a sharp eye for design and a love for crafting digital experiences that leave a lasting impression, constantly honing my skills and staying on top of industry trends.',
+      'I love to analyze, think, design and use AI, and I try to make digital experiences that stay with you.',
     cta: 'View My Work',
-    // The headline word set as an accent sticker. It must appear in the headline.
-    highlight: 'Passionate',
+    // Set as an accent sticker. It must appear in the description.
+    highlight: 'use AI',
     keysLabel: 'Intro keys',
     keysHint: 'Try the keys, or press 1, 2 and 3 on your keyboard.',
     keys: {
@@ -74,9 +73,7 @@ export const en = {
     photoCaption: 'FIG. 02 — MAKKAH',
   },
   projects: {
-    title: 'My Projects',
-    subtitle:
-      'Here are some of my previous projects and work! Do you have some questions about these projects? Feel free to contact me.',
+    title: 'Some of my work',
     visitLink: 'Visit Project',
     repoLink: 'GitHub',
     fileCode: 'PRJ',
@@ -88,70 +85,52 @@ export const en = {
       open: 'Open the file',
     },
     items: {
-      discoverMakkah: {
-        title: 'Discover Makkah',
+      knowledgeX: {
+        title: 'KnowledgeX',
+        year: 2025,
         description:
-          'A graduation project website to guide visitors in Makkah, with instructions, services, APIs for weather, time, currency, and a helpful chatbot.',
-      },
-      jathwah: {
-        title: 'Jathwah',
-        description:
-          'A client website for the Jathwah team, detailing their mission, services, portfolio, and contact information.',
+          "A website for KnowledgeX in Arabic and English, presenting the company's identity, what it offers and its programs.",
       },
       darAlrahmah: {
         title: 'Dar Alrahamah',
+        year: 2024,
         description:
-          'A uniquely designed client website for Dar Al-Rahma Real Estate, showcasing their offerings, projects, stats, and services.',
-      },
-      alkashaf: {
-        title: 'Alkashaf',
-        description:
-          'An intelligent lexicon blog website that reveals word meanings across over 35000 entries, compiled from major Arabic dictionaries.',
-      },
-      knowledgeX: {
-        title: 'KnowledgeX',
-        description:
-          "A bilingual (Arabic/English) client website explaining the company's identity, offerings, and programs.",
-      },
-      quote: {
-        title: 'Get your quote',
-        description:
-          'A personal project that generates random quotes from influential people, with an option to share on social media.',
+          'A website for Dar Al-Rahma Real Estate, showcasing their services, projects and figures.',
       },
       osul: {
         title: 'Osul website',
+        year: 2024,
         description:
-          'A real estate project in Saudi Arabia developed with the Kerneltics team, where I served as project manager and front-end developer.',
+          'A website for a real estate project, developed with the Kerneltics team, where I was the project manager and front-end developer.',
       },
       photographer: {
         title: 'Photographer portfolio',
+        year: 2024,
         description:
-          'A professional portfolio website for a photographer, developed with the Kerneltics team where I acted as PM and front-end developer.',
+          "A professional website that shows a photographer's work, developed with the Kerneltics team, where I was the project manager and front-end developer.",
       },
-      reports: {
-        title: 'Page for displaying reports',
+      discoverMakkah: {
+        title: 'Discover Makkah',
+        year: 2023,
         description:
-          'A contribution to the Nusuk Cards project for the Hajj season, creating a clear, attractive, and fast report visualization page.',
+          'At the time of my graduation project, Makkah had no digital guide like the famous cities of the world, so I made this website to guide its visitors: instructions and services, APIs for weather, time and currency, and a chatbot that helps them.',
       },
-      todo: {
-        title: 'To do list',
+      jathwah: {
+        title: 'Jathwah',
+        year: 2023,
         description:
-          'A personal task management project (To-Do-List) with add, edit, delete functionality, separating tasks into completed and unfinished.',
+          'A website for Jathwah, a visual production company, presenting their mission, services, work and ways to contact them.',
       },
-      wadiMakkah: {
-        title: 'Wadi Makkah page',
+      quote: {
+        title: 'Get your quote',
+        year: 2023,
         description:
-          'A training project to design and create the Wadi Makkah company website pages with new ideas and a suitable design.',
-      },
-      story: {
-        title: 'Share your story',
-        description:
-          'A platform for users to publish their creative stories with a title and name. A like system highlights the most popular entries.',
+          'A personal project from my student days that shows random quotes from influential people, with an option to share them on social media.',
       },
     },
   },
   testimonials: {
-    title: 'What My Clients Say',
+    title: 'Who have I worked with?',
     items: {
       ayman: {
         quote:
@@ -168,9 +147,9 @@ export const en = {
     },
   },
   contact: {
-    title: "Let's Get in Touch",
+    title: 'Say hello, as they say',
     description:
-      "Got a job opportunity? Want to meet people like you? Need a website, or any help, technical or not? I'm here.",
+      "Got a job opportunity? Need a website, or any help, technical or not? We'd love to get to know people like you.",
     write: {
       title: 'Send me a quick message',
       hint: 'Type it on the typewriter, or just use your own keyboard.',
@@ -208,3 +187,49 @@ export const en = {
     copyright: 'Ghazi. All rights reserved.',
   },
 };
+
+// Projects that are no longer on the site, kept with all their data. Nothing shows them. The logo is
+// a path, not an import, so it stays out of the build. To bring one back, move its text to
+// projects.items above and its logo and links to src/components/Projects.tsx.
+export const archivedProjects = [
+  {
+    title: 'Alkashaf',
+    description:
+      'An intelligent lexicon blog website that reveals word meanings across over 35000 entries, compiled from major Arabic dictionaries.',
+    logo: 'src/assets/projects/alkashaf.webp',
+    liveUrl: 'https://blogs.alkashaf.com/',
+    repoUrl: '#',
+  },
+  {
+    title: 'Page for displaying reports',
+    description:
+      'A contribution to the Nusuk Cards project for the Hajj season, creating a clear, attractive, and fast report visualization page.',
+    logo: 'src/assets/projects/reports.webp',
+    liveUrl: 'https://reports1.vercel.app/',
+    repoUrl: '#',
+  },
+  {
+    title: 'To do list',
+    description:
+      'A personal task management project (To-Do-List) with add, edit, delete functionality, separating tasks into completed and unfinished.',
+    logo: 'src/assets/projects/todo.webp',
+    liveUrl: 'https://ghazi-todo-app-tset.netlify.app/',
+    repoUrl: '#',
+  },
+  {
+    title: 'Wadi Makkah page',
+    description:
+      'A training project to design and create the Wadi Makkah company website pages with new ideas and a suitable design.',
+    logo: 'src/assets/projects/wadi-makkah.webp',
+    liveUrl: 'https://summertrainner.wmitproj.com/#',
+    repoUrl: '#',
+  },
+  {
+    title: 'Share your story',
+    description:
+      'A platform for users to publish their creative stories with a title and name. A like system highlights the most popular entries.',
+    logo: 'src/assets/projects/story.webp',
+    liveUrl: '#https://github.com/Ghazi18',
+    repoUrl: '#',
+  },
+];

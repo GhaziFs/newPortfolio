@@ -21,35 +21,36 @@ function HeroText() {
     if (elem) window.scrollTo({ top: elem.offsetTop, behavior: 'smooth' });
   };
 
-  // The highlighted word sits inside the headline, where it appears in the text.
-  const [before, after] = hero.headline.includes(hero.highlight)
-    ? hero.headline.split(hero.highlight)
-    : [hero.headline, null];
+  // The highlighted words sit inside the description, where they appear in the text.
+  // What touches them (the «و» before, the comma after) stays with them at the end of a line.
+  const [before, after] = hero.description.split(hero.highlight);
+  const joinedBefore = before.match(/\S*$/)![0];
+  const joinedAfter = after?.match(/^\S*/)![0] ?? '';
 
   return (
-    // The headline is sized from this block's width, so its longer line always fits: two lines on
-    // every screen, never more than 72px.
+    // One line on every screen: the title is sized from this block's width, up to 88px.
     <div className="@container">
-      <h1 className="text-[min(4.5rem,calc(100cqi/12.2))] font-bold leading-[1.25] whitespace-nowrap">
+      <h1 className="text-[min(var(--text-display),calc(100cqi/6.6))] font-bold leading-[1.25] whitespace-nowrap">
         <span className="enter-line block" style={delay(0.08)}>
-          {bidi(hero.greeting)}
-        </span>
-        <span className="enter-line block" style={delay(0.2)}>
-          {bidi(before)}
-          {after !== null && (
-            <>
-              <HighlightWord word={hero.highlight} />
-              {bidi(after)}
-            </>
-          )}
+          {bidi(hero.title)}
         </span>
       </h1>
 
-      <p className="enter-rise mt-6 max-w-read text-body text-muted sm:text-lead" style={delay(0.35)}>
-        {bidi(hero.description)}
+      <p className="enter-rise mt-5 max-w-read text-h3 leading-[1.8] sm:text-statement lg:mt-6" style={delay(0.25)}>
+        {bidi(after === undefined ? before : before.slice(0, before.length - joinedBefore.length))}
+        {after !== undefined && (
+          <>
+            <span className="whitespace-nowrap">
+              {bidi(joinedBefore)}
+              <HighlightWord word={hero.highlight} />
+              {bidi(joinedAfter)}
+            </span>
+            {bidi(after.slice(joinedAfter.length))}
+          </>
+        )}
       </p>
 
-      <div className="enter-rise mt-8" style={delay(0.45)}>
+      <div className="enter-rise mt-9 lg:mt-10" style={delay(0.4)}>
         <a
           href="#projects"
           onClick={goToProjects}

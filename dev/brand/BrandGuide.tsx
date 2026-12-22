@@ -47,9 +47,10 @@ const READING =
   'وأؤمن أن التفاصيل الصغيرة هي التي تصنع الفرق في النهاية. أرقام للاختبار: ٢٠٢٦ و2026 و35000.';
 
 const SCALE = [
-  { cls: 'text-display font-bold', token: 'display', px: 72, sample: 'هلا، أنا غازي' },
+  { cls: 'text-display font-bold', token: 'display', px: 88, sample: 'مرحبا، أنا غازي' },
   { cls: 'text-h1 font-bold', token: 'h1', px: 52, sample: 'مطوّر واجهات' },
   { cls: 'text-h2 font-bold', token: 'h2', px: 36, sample: 'ايش أقدر أقدّم لك' },
+  { cls: 'text-statement', token: 'statement', px: 30, sample: 'أحاول أسوّي تجارب رقمية تعلق في البال.' },
   { cls: 'text-h3 font-medium', token: 'h3', px: 24, sample: 'تصميم UI/UX' },
   { cls: 'text-lead', token: 'lead', px: 22, sample: 'أحب أسوّي تجارب رقمية تعلق في البال.' },
   { cls: 'text-body', token: 'body', px: 18, sample: 'النص الأساسي لكل الفقرات.' },

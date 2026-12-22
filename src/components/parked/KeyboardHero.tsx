@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { content } from '../../content';
 import { bidi } from '../../lib/bidi';
 import { KeyLayers } from '../brand/Keycap';
-import HighlightWord from '../hero/HighlightWord';
 
 // PARKED: not used on the page. The interactive keyboard hero from phase 4, part 1, kept whole
 // until Ghazi picks an idea and a place for it (see CLAUDE.md). Its styles stay in
@@ -125,32 +124,17 @@ const KeyboardHero: React.FC = () => {
     if (elem) window.scrollTo({ top: elem.offsetTop, behavior: 'smooth' });
   };
 
-  // The highlighted word sits inside the headline, where it appears in the text.
-  const [before, after] = hero.headline.includes(hero.highlight)
-    ? hero.headline.split(hero.highlight)
-    : [hero.headline, null];
-
   return (
     <section
       ref={section}
       className="relative isolate overflow-hidden bg-paper pb-20 pt-12 text-ink sm:pb-24 lg:flex lg:min-h-[calc(100svh-4.5rem)] lg:items-center lg:py-16"
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-gutter lg:grid-cols-[1.45fr_1fr] lg:gap-12">
-        {/* The headline is sized from this column's width, so its longer line (about 11.6em with
-            the highlighted word) always fits: two lines on every screen, never more than 72px. */}
+        {/* The title is sized from this column's width, so it always fits in one line. */}
         <div className="@container">
-          <h1 className="text-[min(4.5rem,calc(100cqi/11.6))] font-bold leading-[1.25] whitespace-nowrap">
+          <h1 className="text-[min(var(--text-display),calc(100cqi/6.6))] font-bold leading-[1.25] whitespace-nowrap">
             <span className="enter-line block" style={{ '--delay': '0.08s' } as React.CSSProperties}>
-              {bidi(hero.greeting)}
-            </span>
-            <span className="enter-line block" style={{ '--delay': '0.2s' } as React.CSSProperties}>
-              {bidi(before)}
-              {after !== null && (
-                <>
-                  <HighlightWord word={hero.highlight} />
-                  {bidi(after)}
-                </>
-              )}
+              {bidi(hero.title)}
             </span>
           </h1>
 

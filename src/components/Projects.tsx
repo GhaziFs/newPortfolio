@@ -8,49 +8,15 @@ import FileCover from './projects/FileCover';
 import discoverMakkah from '../assets/projects/discover-makkah.webp';
 import jathwah from '../assets/projects/jathwah.webp';
 import daralrahmah from '../assets/daralrahmah.svg';
-import alkashaf from '../assets/projects/alkashaf.webp';
 import knowledgeX from '../assets/projects/knowledgex.webp';
 import qoute from '../assets/projects/quote.webp';
 import kerneltcs from '../assets/projects/kerneltics.webp';
-import report from '../assets/projects/reports.webp';
-import todo from '../assets/projects/todo.webp';
-import wadiMakkah from '../assets/projects/wadi-makkah.webp';
-import story from '../assets/projects/story.webp';
 
 const { projects } = content;
 
-// The order here is the order on the page.
+// The order here is the order on the page, newest first, and gives the PRJ numbers. Older projects are
+// in archivedProjects, in src/content/.
 const projectsData: Project[] = [
-  {
-    logo: discoverMakkah,
-    ...projects.items.discoverMakkah,
-    tags: [],
-    liveUrl: 'https://drive.google.com/drive/folders/1xyuEE6HOsnqzjFXB77P6gjvvcFxkHGdx',
-    repoUrl: '#',
-  },
-  {
-    // A white logo: it needs the dark sticker.
-    logo: jathwah,
-    sticker: 'dark',
-    ...projects.items.jathwah,
-    tags: [],
-    liveUrl: 'https://www.jathwah.sa/',
-    repoUrl: '#',
-  },
-  {
-    logo: daralrahmah,
-    ...projects.items.darAlrahmah,
-    tags: [],
-    liveUrl: 'https://drconsultancy.sa/',
-    repoUrl: '#',
-  },
-  {
-    logo: alkashaf,
-    ...projects.items.alkashaf,
-    tags: [],
-    liveUrl: 'https://blogs.alkashaf.com/',
-    repoUrl: '#',
-  },
   {
     logo: knowledgeX,
     ...projects.items.knowledgeX,
@@ -59,10 +25,10 @@ const projectsData: Project[] = [
     repoUrl: '#',
   },
   {
-    logo: qoute,
-    ...projects.items.quote,
+    logo: daralrahmah,
+    ...projects.items.darAlrahmah,
     tags: [],
-    liveUrl: 'https://get-quote-test.netlify.app/',
+    liveUrl: 'https://drconsultancy.sa/',
     repoUrl: '#',
   },
   {
@@ -82,31 +48,27 @@ const projectsData: Project[] = [
     repoUrl: '#',
   },
   {
-    logo: report,
-    ...projects.items.reports,
+    logo: discoverMakkah,
+    ...projects.items.discoverMakkah,
     tags: [],
-    liveUrl: 'https://reports1.vercel.app/',
+    liveUrl: 'https://drive.google.com/drive/folders/1xyuEE6HOsnqzjFXB77P6gjvvcFxkHGdx',
     repoUrl: '#',
   },
   {
-    logo: todo,
-    ...projects.items.todo,
+    // A white logo: it needs the dark sticker.
+    logo: jathwah,
+    sticker: 'dark',
+    ...projects.items.jathwah,
     tags: [],
-    liveUrl: 'https://ghazi-todo-app-tset.netlify.app/',
+    liveUrl: 'https://www.jathwah.sa/',
+    liveDown: true,
     repoUrl: '#',
   },
   {
-    logo: wadiMakkah,
-    ...projects.items.wadiMakkah,
+    logo: qoute,
+    ...projects.items.quote,
     tags: [],
-    liveUrl: 'https://summertrainner.wmitproj.com/#',
-    repoUrl: '#',
-  },
-  {
-    logo: story,
-    ...projects.items.story,
-    tags: [],
-    liveUrl: '#https://github.com/Ghazi18',
+    liveUrl: 'https://get-quote-test.netlify.app/',
     repoUrl: '#',
   },
 ];
@@ -494,7 +456,6 @@ const Projects: React.FC = () => {
           <div className="lg:flex lg:items-end lg:justify-between lg:gap-16">
             <div>
               <h2 className="text-h2 font-bold">{bidi(projects.title)}</h2>
-              <p className="mt-3 max-w-read text-body text-muted">{bidi(projects.subtitle)}</p>
             </div>
             <div className="mt-12 lg:mt-0 lg:w-80 lg:shrink-0">
               <FileCover count={projectsData.length} open={fileOpen} onClick={() => engine.current.open()} coverRef={cover} gridId={GRID_ID} />

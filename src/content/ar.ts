@@ -1,4 +1,4 @@
-import type { SiteContent } from './index';
+import type { ArchivedProject, SiteContent } from './index';
 
 // Tone rules are in CLAUDE.md: light Saudi dialect for headings and buttons,
 // simple standard Arabic for long descriptions and testimonials.
@@ -23,16 +23,15 @@ export const ar: SiteContent = {
     },
   },
   hero: {
-    greeting: 'هلا، أنا غازي',
-    headline: 'مطوّر ويب شغوف ومبدع',
+    title: 'مرحبا، أنا غازي',
     description:
-      'أحب أسوّي تجارب رقمية تعلق في البال، وعندي حس عالي بالتصميم. أطوّر مهاراتي باستمرار وأتابع كل جديد في المجال.',
+      'أحب أحلّل وأفكّر وأصمّم وأستخدم الـ AI، وأحاول أسوّي تجارب رقمية تعلق في البال.',
     cta: 'شوف أعمالي',
     photoAlt: 'غازي من الخلف يعمل على حاسوبه في غرفة معتمة، وضوء الشاشة ينير المكان',
     // A small technical label under the photo, in IBM Plex Mono, so it stays in Latin.
     photoCaption: 'FIG. 01 — LATE-NIGHT BUILD',
-    // The headline word set as an accent sticker. It must appear in the headline.
-    highlight: 'شغوف',
+    // Set as an accent sticker. It must appear in the description.
+    highlight: 'أستخدم الـ AI',
     keysLabel: 'مفاتيح التعريف',
     keysHint: 'جرّب المفاتيح، أو اضغط 1 و2 و3 من لوحة المفاتيح.',
     keys: {
@@ -78,8 +77,7 @@ export const ar: SiteContent = {
     photoCaption: 'FIG. 02 — MAKKAH',
   },
   projects: {
-    title: 'مشاريعي',
-    subtitle: 'هذه بعض مشاريعي وأعمالي السابقة! عندك أسئلة عنها؟ تواصل معي بكل راحة.',
+    title: 'شوية من أعمالي',
     visitLink: 'شوف المشروع',
     repoLink: 'GitHub',
     // Prefix of the file number on each folder (PRJ-01), in IBM Plex Mono, so it stays in Latin.
@@ -93,66 +91,52 @@ export const ar: SiteContent = {
       open: 'افتح الملف',
     },
     items: {
-      discoverMakkah: {
-        title: 'اكتشف مكة',
+      knowledgeX: {
+        title: 'KnowledgeX',
+        year: 2025,
         description:
-          'موقع لمشروع تخرج يرشد زوار مكة، فيه إرشادات وخدمات، وواجهات API للطقس والوقت والعملات، وروبوت محادثة يساعدهم.',
-      },
-      jathwah: {
-        title: 'جذوة',
-        description: 'موقع لعميل، وهو فريق جذوة، يعرض رسالتهم وخدماتهم وأعمالهم ومعلومات التواصل معهم.',
+          'موقع لشركة KnowledgeX باللغتين العربية والإنجليزية، يعرّف بهوية الشركة وما تقدمه وبرامجها.',
       },
       darAlrahmah: {
         title: 'دار الرحمة',
+        year: 2024,
         description:
-          'موقع بتصميم فريد لعميل، وهو دار الرحمة العقارية، يعرض ما يقدمونه ومشاريعهم وإحصائياتهم وخدماتهم.',
-      },
-      alkashaf: {
-        title: 'الكشاف',
-        description:
-          'مدونة لمعجم ذكي يكشف معاني الكلمات في أكثر من 35000 مدخل، مجموعة من أمهات المعاجم العربية.',
-      },
-      knowledgeX: {
-        title: 'KnowledgeX',
-        description: 'موقع لعميل باللغتين العربية والإنجليزية، يعرّف بهوية الشركة وما تقدمه وبرامجها.',
-      },
-      quote: {
-        title: 'اقتباس اليوم',
-        description:
-          'مشروع شخصي يعرض اقتباسات عشوائية لشخصيات مؤثرة، مع إمكانية مشاركتها على مواقع التواصل.',
+          'موقع لشركة دار الرحمة العقارية، يعرض خدماتهم ومشاريعهم وإحصائياتهم.',
       },
       osul: {
         title: 'موقع أصول',
+        year: 2024,
         description:
-          'مشروع عقاري في السعودية طوّرته مع فريق Kerneltics، وكنت فيه مدير المشروع ومطوّر الواجهات.',
+          'موقع لمشروع عقاري طوّرته مع فريق Kerneltics، وكنت فيه مدير المشروع ومطوّر الواجهات.',
       },
       photographer: {
         title: 'بورتفوليو مصوّر',
+        year: 2024,
         description:
           'موقع احترافي يعرض أعمال مصوّر، طوّرته مع فريق Kerneltics، وكنت فيه مدير المشروع ومطوّر الواجهات.',
       },
-      reports: {
-        title: 'صفحة عرض التقارير',
-        description: 'مساهمة في مشروع بطاقات نسك لموسم الحج، بصفحة واضحة وجذابة وسريعة لعرض التقارير.',
-      },
-      todo: {
-        title: 'قائمة المهام',
+      discoverMakkah: {
+        title: 'اكتشف مكة',
+        year: 2023,
         description:
-          'مشروع شخصي لإدارة المهام (To-Do-List)، تقدر تضيف المهام وتعدّلها وتحذفها، مع فصل المكتملة عن غير المكتملة.',
+          'وقت مشروع تخرّجي ما كان لمكة دليل إلكتروني مثل مدن العالم الشهيرة، فسوّيت هذا الموقع يرشد زوارها: إرشادات وخدمات، وواجهات API للطقس والوقت والعملات، وروبوت محادثة يساعدهم.',
       },
-      wadiMakkah: {
-        title: 'صفحة وادي مكة',
-        description: 'مشروع تدريبي لتصميم صفحات موقع شركة وادي مكة وتنفيذها، بأفكار جديدة وتصميم مناسب.',
-      },
-      story: {
-        title: 'شارك قصتك',
+      jathwah: {
+        title: 'جذوة',
+        year: 2023,
         description:
-          'منصة ينشر فيها المستخدمون قصصهم الإبداعية بعنوان واسم، مع نظام إعجاب يبرز القصص الأكثر شعبية.',
+          'موقع لشركة جذوة للإنتاج المرئي، يعرض رسالتهم وخدماتهم وأعمالهم وطرق التواصل معهم.',
+      },
+      quote: {
+        title: 'اقتباس اليوم',
+        year: 2023,
+        description:
+          'مشروع شخصي أيام الدراسة، يعرض اقتباسات عشوائية لشخصيات مؤثرة، مع إمكانية مشاركتها على مواقع التواصل.',
       },
     },
   },
   testimonials: {
-    title: 'ايش يقولوا عني',
+    title: 'اشتغلت مع مين؟',
     items: {
       ayman: {
         quote:
@@ -169,9 +153,9 @@ export const ar: SiteContent = {
     },
   },
   contact: {
-    title: 'خلنا نتواصل',
+    title: 'قلّي مرحبا، على قولتهم',
     description:
-      'عندك فرصة شغل؟ تبي تتعرف على ناس شرواك؟ تحتاج موقع، أو أي مساعدة تقنية أو غير تقنية؟ أنا موجود.',
+      'عندك فرصة شغل؟ تحتاج موقع، أو أي مساعدة تقنية أو غير تقنية؟ نبغى نتعرّف على ناس شرواك.',
     write: {
       title: 'أرسل لي رسالة سريعة',
       hint: 'اكتبها على الآلة الكاتبة، أو يمديك تكتب بكيبورد جهازك عادي.',
@@ -209,3 +193,49 @@ export const ar: SiteContent = {
     copyright: 'غازي. جميع الحقوق محفوظة.',
   },
 };
+
+// Projects that are no longer on the site, kept with all their data. Nothing shows them. The logo is
+// a path, not an import, so it stays out of the build. To bring one back, move its text to
+// projects.items above and its logo and links to src/components/Projects.tsx.
+export const archivedProjects: ArchivedProject[] = [
+  {
+    title: 'الكشاف',
+    description:
+      'مدونة لمعجم ذكي يكشف معاني الكلمات في أكثر من 35000 مدخل، مجموعة من أمهات المعاجم العربية.',
+    logo: 'src/assets/projects/alkashaf.webp',
+    liveUrl: 'https://blogs.alkashaf.com/',
+    repoUrl: '#',
+  },
+  {
+    title: 'صفحة عرض التقارير',
+    description:
+      'مساهمة في مشروع بطاقات نسك لموسم الحج، بصفحة واضحة وجذابة وسريعة لعرض التقارير.',
+    logo: 'src/assets/projects/reports.webp',
+    liveUrl: 'https://reports1.vercel.app/',
+    repoUrl: '#',
+  },
+  {
+    title: 'قائمة المهام',
+    description:
+      'مشروع شخصي لإدارة المهام (To-Do-List)، تقدر تضيف المهام وتعدّلها وتحذفها، مع فصل المكتملة عن غير المكتملة.',
+    logo: 'src/assets/projects/todo.webp',
+    liveUrl: 'https://ghazi-todo-app-tset.netlify.app/',
+    repoUrl: '#',
+  },
+  {
+    title: 'صفحة وادي مكة',
+    description:
+      'مشروع تدريبي لتصميم صفحات موقع شركة وادي مكة وتنفيذها، بأفكار جديدة وتصميم مناسب.',
+    logo: 'src/assets/projects/wadi-makkah.webp',
+    liveUrl: 'https://summertrainner.wmitproj.com/#',
+    repoUrl: '#',
+  },
+  {
+    title: 'شارك قصتك',
+    description:
+      'منصة ينشر فيها المستخدمون قصصهم الإبداعية بعنوان واسم، مع نظام إعجاب يبرز القصص الأكثر شعبية.',
+    logo: 'src/assets/projects/story.webp',
+    liveUrl: '#https://github.com/Ghazi18',
+    repoUrl: '#',
+  },
+];

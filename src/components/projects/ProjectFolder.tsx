@@ -45,9 +45,10 @@ export default function ProjectFolder({ project, index, open, onToggle, onOpen, 
   // Escape sends focus back to the folder; that focus must not open it again.
   const quiet = useRef(false);
   const code = fileCode(index);
+  const label = `${code} · ${project.year}`;
   const sheetId = `project-sheet-${index}`;
   const links = [
-    usable(project.liveUrl) && { href: project.liveUrl, label: projects.visitLink },
+    !project.liveDown && usable(project.liveUrl) && { href: project.liveUrl, label: projects.visitLink },
     usable(project.repoUrl) && { href: project.repoUrl, label: projects.repoLink },
   ].filter(Boolean) as { href: string; label: string }[];
 
@@ -77,13 +78,13 @@ export default function ProjectFolder({ project, index, open, onToggle, onOpen, 
         <div aria-hidden="true" className="halftone absolute inset-x-0 top-[12%] bottom-0 translate-x-2 translate-y-2.5 rounded-card text-muted" />
 
         {/* The tab: drawn for LTR (on the left, slanted on the right) and mirrored in RTL. */}
-        <div aria-hidden="true" className="absolute start-0 top-0 h-[15%] w-[42%]">
+        <div aria-hidden="true" className="absolute start-0 top-0 h-[15%] w-[50%]">
           <svg viewBox="0 0 100 30" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible rtl:-scale-x-100">
             <path d="M0 30V6Q0 0 6 0H78Q82 0 85 5L100 30" className="fill-line stroke-ink" strokeWidth={2} vectorEffect="non-scaling-stroke" />
           </svg>
           {/* Over the part of the tab above the back panel, on the straight side. */}
           <span className="relative flex h-[80%] items-center ps-4 font-mono text-label font-medium text-ink">
-            <span dir="ltr">{code}</span>
+            <span dir="ltr">{label}</span>
           </span>
         </div>
 
@@ -117,7 +118,7 @@ export default function ProjectFolder({ project, index, open, onToggle, onOpen, 
         <div className="pointer-events-none absolute z-10 inset-x-[6%] -top-[150%] bottom-[6%] overflow-hidden">
         <div id={sheetId} data-theme="light" className="folder-sheet folder-sheet-blur pointer-events-auto absolute inset-x-0 bottom-0 rounded-sm border-2 border-ink bg-surface px-5 pt-4 pb-8 text-ink">
           <p dir="ltr" aria-hidden="true" className="text-end font-mono text-label text-muted">
-            {code}
+            {label}
           </p>
           <h3 className="mt-1 text-body font-bold">{bidi(project.title)}</h3>
           <p className="mt-1 text-small text-muted">{bidi(project.description)}</p>
