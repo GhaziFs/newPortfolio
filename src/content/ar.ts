@@ -68,6 +68,7 @@ export const ar: SiteContent = {
       label: 'ومن المكاويين اللي اشتغلت معهم:',
       wadiMakkah: 'وادي مكة',
       kahatain: 'كهاتين',
+      evc: 'رؤية الخبراء EVC',
     },
     // The app's logo, on a sticker beside the last paragraph.
     appLogoAlt: 'منهاج',

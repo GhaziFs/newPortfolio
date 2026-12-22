@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { content } from '../content';
 import { bidi } from '../lib/bidi';
 import Sticker from './hero/Sticker';
+import evc from '../assets/makkah/evc.webp';
 import kahatain from '../assets/makkah/kahatain.webp';
 import minhaj from '../assets/makkah/minhaj.svg';
 import wadiMakkah from '../assets/makkah/wadi-makkah.webp';
@@ -60,18 +61,24 @@ function Paragraph({ text }: { text: string }) {
   );
 }
 
-/** Who Ghazi worked with in Makkah: the stickers follow the words on the same line, and go under
- *  them together where there is no room. */
+// The widths differ so that the logos look the same size.
+const partners = [
+  { src: wadiMakkah, alt: makkah.partners.wadiMakkah, size: 'w-20 sm:w-26', tilt: '-rotate-3' },
+  { src: kahatain, alt: makkah.partners.kahatain, size: 'w-22 sm:w-28', tilt: 'rotate-2' },
+  { src: evc, alt: makkah.partners.evc, size: 'w-25 sm:w-30', tilt: '-rotate-2' },
+];
+
+/** Who Ghazi worked with in Makkah: the logos follow the words, which take two lines to leave them
+ *  room. On phones they go under the words. */
 const Partners = ({ style }: { style: React.CSSProperties }) => (
-  <div className="enter-rise flex flex-wrap items-center gap-x-4 gap-y-3" style={style}>
-    <p>{bidi(makkah.partners.label)}</p>
-    <ul className="flex items-center gap-3">
-      <li className="flex">
-        <LogoSticker src={wadiMakkah} alt={makkah.partners.wadiMakkah} size="h-auto w-26" className="-rotate-3 p-2" />
-      </li>
-      <li className="flex">
-        <LogoSticker src={kahatain} alt={makkah.partners.kahatain} size="h-auto w-28" className="rotate-2 p-2" />
-      </li>
+  <div className="enter-rise items-center gap-4 sm:flex" style={style}>
+    <p className="text-balance">{bidi(makkah.partners.label)}</p>
+    <ul className="mt-3 flex shrink-0 flex-wrap items-center gap-2 sm:mt-0 sm:flex-nowrap">
+      {partners.map(({ src, alt, size, tilt }) => (
+        <li key={src} className="flex">
+          <LogoSticker src={src} alt={alt} size={`h-auto ${size}`} className={`p-1.5 ${tilt}`} />
+        </li>
+      ))}
     </ul>
   </div>
 );

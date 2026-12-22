@@ -64,6 +64,7 @@ export const en = {
       label: 'Some of the Makkah organizations I worked with:',
       wadiMakkah: 'Wadi Makkah',
       kahatain: 'Kahatain',
+      evc: 'EVC',
     },
     // The app's logo, on a sticker beside the last paragraph.
     appLogoAlt: 'Minhaj',
