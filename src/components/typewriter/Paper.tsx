@@ -137,7 +137,7 @@ export default function Paper({ tw, className = '', onType, errors = {}, note, c
 
   return (
     <div ref={box} className={`tw-paper ${className}`}>
-      <div className="tw-sheet" data-note={!!note || undefined} style={{ transform: `scale(${scale})` }}>
+      <div className="tw-sheet" data-note={!!note || undefined} style={{ transform: `scale(${scale})`, '--scale': scale } as React.CSSProperties}>
         <p id="tw-count" dir="ltr" className="tw-count">
           <span className="sr-only">{form.count}: </span>
           {bidi(`${values.message.length}/${MAX.message}`)}

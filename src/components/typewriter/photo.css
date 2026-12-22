@@ -98,13 +98,15 @@
   user-select: none;
 }
 /* Mute, in the paper's top corner, in its ink. The icon is small, the button around it is not: it
-   takes the empty top of the sheet, above the 320px layout. */
+   takes the empty top of the sheet, above the 320px layout, and is never under 44px on the screen,
+   however small the paper is drawn (--scale, from Paper.tsx). */
 .ph-sound {
+  --hit: max(56px, 44px / var(--scale, 1));
   position: absolute;
-  top: -40px;
-  inset-inline-start: 4px;
-  width: 56px;
-  height: 56px;
+  top: calc(16px - var(--hit));
+  inset-inline-start: calc(32px - var(--hit) / 2);
+  width: var(--hit);
+  height: var(--hit);
   display: grid;
   place-items: center;
   color: color-mix(in oklab, var(--tw-type) 72%, var(--tw-paper));
