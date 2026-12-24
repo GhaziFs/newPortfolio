@@ -1,8 +1,9 @@
 
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App';
-import './index.css';
+// The particles experiment. The site's own page is App.tsx with index.css, unused on this branch.
+import App from './particles/App';
+import './particles/particles.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

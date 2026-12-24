@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <!-- PNG first as the fallback; browsers that support SVG icons take the SVG listed after it. -->
@@ -25,26 +25,21 @@
     <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
     <meta name="twitter:image:alt" content="%SITE_IMAGE_ALT%" />
 
-    <!-- Browser bar color: --gs-paper of each mode in src/index.css. Follows the device until a
-         script below (or src/lib/theme.ts) points it at the chosen mode. -->
-    <meta name="theme-color" content="#f1efea" media="(prefers-color-scheme: light)" data-mode="light" />
-    <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)" data-mode="dark" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <link rel="preload" as="fetch" crossorigin="anonymous" href="/src/assets/sticker/ghazi-sticker-960.webp" />
     <script>
-      // Picks light or dark before the first paint, so the page never flashes the wrong mode.
-      // A saved choice wins, otherwise the device setting. Keep in sync with src/lib/theme.ts.
+      // The design unit, before the first paint. Keep in sync with frame() in src/particles/config.ts.
       (function () {
-        var saved = null;
-        try { saved = localStorage.getItem('theme'); } catch (e) {}
-        var dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-        var theme = dark ? 'dark' : 'light';
-        document.documentElement.dataset.theme = theme;
-        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-          meta.media = meta.dataset.mode === theme ? 'all' : 'not all';
-        });
+        var w = innerWidth - 6, h = innerHeight - 6, layout = 'wide', u = Math.min(w / 1434, h / 894);
+        if (w < 1.05 * h) { layout = 'tall'; u = Math.min(w / 384, h / 838, 1.7); }
+        else if (h < 520) { layout = 'short'; u = h / 600; }
+        var html = document.documentElement;
+        html.dataset.layout = layout;
+        html.style.setProperty('--u', u + 'px');
       })();
     </script>
   </head>
-  <body class="bg-paper text-ink antialiased">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
